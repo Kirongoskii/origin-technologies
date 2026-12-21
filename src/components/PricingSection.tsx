@@ -96,14 +96,15 @@ export function PricingSection({ onSelectScope }: PricingSectionProps) {
                   : "text-[#535862] hover:text-[#111315]"
               }`}
             >
-              Monthly Care
+              Monthly Care + AI
             </button>
           </div>
         </div>
 
         {/* Packages Grid */}
+        <div className="reveal mt-10">
         {mode === "build" ? (
-          <div className="reveal mt-10 grid grid-cols-1 border-t border-l border-[#DDD9CE] lg:grid-cols-3">
+          <div className="grid grid-cols-1 border-t border-l border-[#DDD9CE] lg:grid-cols-3">
             {PACKAGES.map((pkg) => (
               <article
                 key={pkg.id}
@@ -171,57 +172,78 @@ export function PricingSection({ onSelectScope }: PricingSectionProps) {
             ))}
           </div>
         ) : (
-          <div className="reveal mt-10 grid grid-cols-1 border-t border-l border-[#DDD9CE] lg:grid-cols-3">
-            {RETAINERS.map((ret) => (
-              <article
-                key={ret.id}
-                className="flex flex-col justify-between border-r border-b border-[#DDD9CE] bg-white p-7 sm:p-8"
-              >
-                <div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#535862]">
-                    {ret.index} / Optional Monthly Care
-                  </span>
-                  <h3 className="mt-4 text-[22px] font-semibold tracking-[-0.02em] text-[#111315]">
-                    {ret.name}
-                  </h3>
-                  <p className="mt-2 font-mono text-[19px] font-medium text-[#0F3D3E]">
-                    {ret.price}
-                  </p>
-                  <p className="mt-3 text-[14px] leading-[1.6] text-[#535862]">
-                    {ret.summary}
-                  </p>
-                  <ul className="mt-6 space-y-2.5 border-t border-[#E8E5DC] pt-6">
-                    {ret.features.map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-start gap-2.5 text-[13.5px] leading-[1.5] text-[#22262B]"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#0F3D3E]"
-                        />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    onSelectScope(
-                      "Monthly Care Retainer (KSh 3,500 – 12,000/mo)",
-                      `I'm interested in the ${ret.name} retainer (${ret.price}).`
-                    )
-                  }
-                  className="mt-8 inline-flex h-11 w-full items-center justify-center border border-[#111315] text-[13.5px] font-medium text-[#111315] transition-colors hover:bg-[#111315] hover:text-[#F7F6F2]"
+          <div>
+            <div className="grid grid-cols-1 border-t border-l border-[#DDD9CE] lg:grid-cols-3">
+              {RETAINERS.map((ret) => (
+                <article
+                  key={ret.id}
+                  className={`flex flex-col justify-between border-r border-b border-[#DDD9CE] p-7 sm:p-8 ${
+                    ret.recommended
+                      ? "bg-white border-t-2 border-t-[#0F3D3E]"
+                      : "bg-[#FBFBF9]"
+                  }`}
                 >
-                  Choose {ret.name}
-                </button>
-              </article>
-            ))}
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.12em] text-[#535862]">
+                        {ret.index} / Monthly Care
+                      </span>
+                      {ret.recommended && (
+                        <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#0F3D3E]">
+                          Recommended
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-4 text-[24px] font-semibold tracking-[-0.025em] text-[#111315]">
+                      {ret.name}
+                    </h3>
+                    <p className="mt-2 whitespace-nowrap font-mono text-[17.5px] font-medium tracking-[-0.02em] text-[#0F3D3E] xl:text-[19px]">
+                      {ret.price}
+                    </p>
+                    <p className="mt-3 text-[14px] leading-[1.6] text-[#535862]">
+                      {ret.summary}
+                    </p>
+                    <ul className="mt-6 space-y-2.5 border-t border-[#E8E5DC] pt-6">
+                      {ret.features.map((feat) => (
+                        <li
+                          key={feat}
+                          className="flex items-start gap-2.5 text-[13.5px] leading-[1.5] text-[#22262B]"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#0F3D3E]"
+                          />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onSelectScope(
+                        "Monthly Care + AI (KSh 3,500 – 25,000/mo)",
+                        `I'm interested in the ${ret.name} plan (${ret.price}).`
+                      )
+                    }
+                    className={`mt-8 inline-flex h-11 w-full items-center justify-center text-[13.5px] font-medium transition-colors ${
+                      ret.recommended
+                        ? "bg-[#0F3D3E] text-[#F7F6F2] hover:bg-[#0A2B2C]"
+                        : "border border-[#111315] bg-transparent text-[#111315] hover:bg-[#111315] hover:text-[#F7F6F2]"
+                    }`}
+                  >
+                    Choose {ret.name}
+                  </button>
+                </article>
+              ))}
+            </div>
+            <p className="mt-4 border-l-2 border-[#0F3D3E] pl-3.5 font-mono text-[12px] leading-[1.6] text-[#535862]">
+              Overage: KSh 2,500 per extra 1,000 AI chats, or connect your own API key for high-volume teams.
+            </p>
           </div>
         )}
+        </div>
 
         {/* Interactive Scope Estimator */}
         <div className="reveal mt-10 border border-[#DDD9CE] bg-white p-6 sm:p-8">
@@ -281,9 +303,9 @@ export function PricingSection({ onSelectScope }: PricingSectionProps) {
                   </strong>
                 </p>
                 <p className="mt-3 text-[12.5px] leading-[1.55] text-[#6B7280]">
-                  Optional Monthly Care &amp; Automation Retainers start from
-                  KSh 3,500 – 12,000/mo for ongoing hosting, workflow monitoring,
-                  and updates.
+                  Optional Monthly Care + AI plans range from KSh 3,500/mo
+                  (Starter Care) to KSh 8,500 – 12,000/mo (Growth + AI) and
+                  KSh 18,000 – 25,000/mo (Pro Ops + AI).
                 </p>
               </div>
 

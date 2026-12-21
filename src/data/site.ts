@@ -15,6 +15,7 @@ export interface RetainerTier {
   name: string;
   price: string;
   summary: string;
+  recommended?: boolean;
   features: string[];
 }
 
@@ -182,8 +183,8 @@ export const PACKAGES: PackageTier[] = [
       "Custom multi-page website tailored to your brand",
       "Live Supabase Postgres database for orders & leads",
       "Customer self-serve order / booking tracker",
-      "Private Admin dashboard for your team",
-      "Automated Google Sheets logging & Gmail alerts via n8n",
+      "Private Admin dashboard & Google Sheets / Gmail n8n alerts",
+      "AI Sales Assistant setup add-on available (+KSh 15,000, paired with Growth + AI)",
     ],
   },
   {
@@ -197,7 +198,7 @@ export const PACKAGES: PackageTier[] = [
     features: [
       "Everything in Professional included",
       "Interactive 3D product showcases built in Three.js",
-      "24/7 AI Sales & Support Agent (English, Swahili & Sheng)",
+      "Full 24/7 AI Sales & Support Agent + workflows built in (paired with Pro Ops + AI)",
       "Automated daily digests & rider / staff run sheets",
       "Bespoke n8n workflow & M-Pesa-ready integrations",
     ],
@@ -208,37 +209,43 @@ export const RETAINERS: RetainerTier[] = [
   {
     id: "care-starter",
     index: "01",
-    name: "Essential Care",
+    name: "Starter Care",
     price: "KSh 3,500 / mo",
-    summary: "Managed hosting, uptime checks, and monthly content or pricing updates.",
+    summary:
+      "Website hosting, uptime monitoring, backups, and minor text or price updates.",
     features: [
-      "Vercel hosting & SSL management",
-      "Up to 2 content / price updates per month",
-      "Uptime monitoring & monthly backup check",
+      "Managed Vercel hosting & SSL",
+      "Uptime monitoring & regular backups",
+      "Minor text, image, or price updates each month",
     ],
   },
   {
     id: "care-growth",
     index: "02",
-    name: "Workflows & Growth",
-    price: "KSh 7,000 / mo",
-    summary: "For Professional sites running live Supabase databases and n8n automations.",
+    name: "Growth + AI",
+    price: "KSh 8,500 – 12,000 / mo",
+    recommended: true,
+    summary:
+      "Website care plus a 24/7 AI sales assistant up to 1,000 chats/mo (English & Swahili), monthly retraining, and automated order alerts.",
     features: [
-      "Everything in Essential Care",
-      "n8n workflow monitoring & Google Sheets / Gmail maintenance",
-      "Priority WhatsApp support & monthly performance tweaks",
+      "Everything in Starter Care included",
+      "24/7 AI sales assistant up to 1,000 chats/mo (English & Swahili)",
+      "Monthly product & price retraining",
+      "Automated Google Sheets & Gmail order alerts",
     ],
   },
   {
-    id: "care-studio",
+    id: "care-pro-ops",
     index: "03",
-    name: "AI & Priority Studio",
-    price: "KSh 12,000 / mo",
-    summary: "Continuous AI prompt tuning, new workflow iterations, and same-day engineering support.",
+    name: "Pro Ops + AI",
+    price: "KSh 18,000 – 25,000 / mo",
+    summary:
+      "High-volume AI & multi-workflow operations built for busy Kenyan SMEs scaling across WhatsApp and web.",
     features: [
-      "Everything in Workflows & Growth",
-      "Gemini AI sales agent tuning & catalogue retraining",
-      "Ongoing feature additions & priority Nairobi support",
+      "Up to 3,000 – 5,000 AI chats/mo included",
+      "Multiple n8n workflows (orders, follow-ups, daily digests)",
+      "WhatsApp & web AI sales assistant",
+      "Priority Nairobi engineering support",
     ],
   },
 ];
@@ -333,6 +340,6 @@ export const PACKAGE_SELECT_OPTIONS = [
   "Starter (KSh 15,000 – 25,000)",
   "Professional (KSh 30,000 – 55,000)",
   "Premium + AI (KSh 60,000 – 100,000+)",
-  "Monthly Care Retainer (KSh 3,500 – 12,000/mo)",
+  "Monthly Care + AI (KSh 3,500 – 25,000/mo)",
   "Not sure yet — recommend a scope",
 ];
