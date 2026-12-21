@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { CaseStudy } from "@/components/CaseStudy";
 import { PricingSection } from "@/components/PricingSection";
+import { FaqSection } from "@/components/FaqSection";
 import { BriefForm } from "@/components/BriefForm";
 import {
   CAPABILITIES,
@@ -148,7 +149,7 @@ export function AgencyPage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/showcase/water-3d.png"
-                      alt="Kabudho Springs interactive 3D water showcase built by Origin Technologies"
+                      alt="Kabudho Springs commercial spring water storefront built by Origin Technologies"
                       className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
@@ -159,7 +160,7 @@ export function AgencyPage() {
                       Meadowlay Farm &amp; Kabudho Springs
                     </p>
                     <p className="font-mono text-[11px] text-[#535862]">
-                      3D Web · Supabase · n8n · Gemini AI
+                      Commercial Web · Basket · Supabase · n8n · AI
                     </p>
                   </div>
                   <a
@@ -316,7 +317,10 @@ export function AgencyPage() {
           </div>
         </section>
 
-        {/* 05 / BRIEF FORM */}
+        {/* 05 / COMMON QUESTIONS */}
+        <FaqSection />
+
+        {/* 06 / BRIEF FORM */}
         <BriefForm
           selectedPackage={selectedPackage}
           onPackageChange={setSelectedPackage}

@@ -4,10 +4,29 @@ import { useState } from "react";
 import { CASE_STUDY_SCREENS } from "@/data/site";
 
 const STACK_SPECS = [
-  { label: "Frontend & 3D", value: "Next.js 16 · Tailwind CSS · Three.js PET Bottles" },
-  { label: "Database", value: "Supabase Postgres (orders, tracking & admin)" },
-  { label: "Automations", value: "n8n → Google Sheets + instant Gmail alerts" },
-  { label: "AI Assistant", value: "Gemini 24/7 Sales Agent (English & Swahili)" },
+  {
+    label: "Storefront & Brand",
+    value: "Next.js 16 · Studio bottle photography · Multi-pack basket & WhatsApp ordering",
+  },
+  {
+    label: "Quality & Wholesale",
+    value: "KEBS-aligned mineral spread · Wholesale distributor enquiry flow",
+  },
+  {
+    label: "Database & Ops",
+    value: "Supabase Postgres · Private /admin panel · Self-serve /orders tracker",
+  },
+  {
+    label: "Automations & AI",
+    value: "n8n → Google Sheets + Gmail alerts · Gemini EN/SW 24/7 AI Agent",
+  },
+];
+
+const LIVE_ENDPOINTS = [
+  { label: "Kabudho Springs (/water)", url: "https://farm-template-origin-technologies1.vercel.app/water" },
+  { label: "Meadowlay Farm (/)", url: "https://farm-template-origin-technologies1.vercel.app/" },
+  { label: "Customer Order Tracker (/orders)", url: "https://farm-template-origin-technologies1.vercel.app/orders" },
+  { label: "Admin Dashboard (/admin)", url: "https://farm-template-origin-technologies1.vercel.app/admin" },
 ];
 
 export function CaseStudy() {
@@ -35,15 +54,20 @@ export function CaseStudy() {
             </h2>
           </div>
           <p className="max-w-[440px] text-[14.5px] leading-[1.6] text-[#A6AEB9]">
-            A complete Kenyan agribusiness &amp; spring water platform built from
-            scratch: storefront, interactive 3D bottles, self-serve customer
-            order tracker, private admin panel, and live n8n automations.
+            A live Kenyan agribusiness &amp; commercial spring water platform:
+            real studio bottle photography, multi-pack basket &amp; WhatsApp
+            ordering, KEBS-aligned quality &amp; wholesale flows, Supabase
+            Postgres, n8n alerts, and a 24/7 Gemini EN/SW AI agent.
           </p>
         </div>
 
-        {/* Interactive screen tabs */}
-        <div className="reveal mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#272B33] pb-4">
-          <div className="flex flex-wrap gap-x-6 gap-y-2" role="tablist">
+        {/* Interactive screen tabs — 2x2 grid on mobile (>=44px), clean underlined row on desktop */}
+        <div className="reveal mt-6 flex flex-col justify-between gap-4 border-b border-[#272B33] pb-4 md:flex-row md:items-center">
+          <div
+            className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-2"
+            role="tablist"
+            aria-label="Case study screens"
+          >
             {CASE_STUDY_SCREENS.map((screen) => {
               const isActive = screen.id === current.id;
               return (
@@ -53,18 +77,18 @@ export function CaseStudy() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveId(screen.id)}
-                  className={`relative pb-2 text-left text-[13px] font-medium transition-colors ${
+                  className={`relative flex min-h-[44px] items-center border px-3 text-left text-[12.5px] font-medium transition-colors sm:min-h-[36px] sm:border-0 sm:px-0 sm:pb-2 sm:text-[13px] ${
                     isActive
-                      ? "text-[#F7F6F2]"
-                      : "text-[#7F8794] hover:text-[#C5C9D0]"
+                      ? "border-[#F7F6F2] bg-[#1B1F26] text-[#F7F6F2] sm:bg-transparent"
+                      : "border-[#272B33] text-[#8E96A3] hover:text-[#D8DCE3]"
                   }`}
                 >
-                  <span className="mr-2 font-mono text-[11px] text-[#6B7380]">
+                  <span className="mr-1.5 font-mono text-[10.5px] text-[#6B7380]">
                     {screen.index}
                   </span>
-                  {screen.label}
+                  <span className="truncate">{screen.label}</span>
                   {isActive && (
-                    <span className="absolute right-0 bottom-[-17px] left-0 h-[2px] bg-[#F7F6F2]" />
+                    <span className="hidden sm:block sm:absolute sm:right-0 sm:bottom-[-17px] sm:left-0 sm:h-[2px] sm:bg-[#F7F6F2]" />
                   )}
                 </button>
               );
@@ -75,7 +99,7 @@ export function CaseStudy() {
             href={current.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-[12px] text-[#F7F6F2] underline decoration-[#535A66] underline-offset-4 transition-colors hover:decoration-[#F7F6F2]"
+            className="inline-flex min-h-[44px] items-center gap-2 font-mono text-[12px] text-[#F7F6F2] underline decoration-[#535A66] underline-offset-4 transition-colors hover:decoration-[#F7F6F2] md:min-h-0"
           >
             {current.liveLabel} ↗
           </a>
@@ -87,10 +111,10 @@ export function CaseStudy() {
           <div className="lg:col-span-8">
             <div className="overflow-hidden border border-[#2B303A] bg-[#0B0D10]">
               <div className="flex items-center justify-between border-b border-[#23272F] px-4 py-2.5">
-                <span className="font-mono text-[11px] text-[#8E96A3]">
+                <span className="truncate font-mono text-[11px] text-[#8E96A3]">
                   {current.liveUrl.replace("https://", "")}
                 </span>
-                <span className="font-mono text-[11px] text-[#7D8592]">
+                <span className="shrink-0 pl-2 font-mono text-[11px] text-[#7D8592]">
                   LIVE · VERCEL
                 </span>
               </div>
@@ -138,13 +162,13 @@ export function CaseStudy() {
                 Inspect Live Endpoints
               </p>
               <ul className="mt-3 space-y-2">
-                {CASE_STUDY_SCREENS.map((item) => (
-                  <li key={item.id}>
+                {LIVE_ENDPOINTS.map((item) => (
+                  <li key={item.url}>
                     <a
-                      href={item.liveUrl}
+                      href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between border border-[#23272F] px-3.5 py-2.5 text-[13px] text-[#D8DCE3] transition-colors hover:border-[#F7F6F2] hover:text-white"
+                      className="flex min-h-[44px] items-center justify-between border border-[#23272F] px-3.5 py-2 text-[13px] text-[#D8DCE3] transition-colors hover:border-[#F7F6F2] hover:text-white"
                     >
                       <span>{item.label}</span>
                       <span className="font-mono text-[11px] text-[#8E96A3]">

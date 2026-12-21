@@ -108,19 +108,30 @@ export const MARQUEE_ITEMS = [
 
 export const CASE_STUDY_SCREENS: CaseStudyScreen[] = [
   {
-    id: "water-3d",
+    id: "kabudho-flagship",
     index: "01",
-    label: "3D Water Showcase",
-    title: "Kabudho Springs — Interactive 3D Bottle Experience",
+    label: "Kabudho Springs",
+    title: "Kabudho Springs — Commercial Water Storefront",
     caption:
-      "Drag-to-rotate Three.js PET bottles (500 ml with live Classic/Sports cap toggle, 5 L, and 18 L dispenser) wired directly into the live order form.",
+      "Real studio bottle photography across 500 ml, 5 L, and 18 L formats with multi-pack basket selection, WhatsApp ordering, and direct Supabase checkout.",
     image: "/showcase/water-3d.png",
     liveUrl: "https://farm-template-origin-technologies1.vercel.app/water",
     liveLabel: "Open /water live",
   },
   {
-    id: "farm-home",
+    id: "kabudho-qa",
     index: "02",
+    label: "Quality & Wholesale",
+    title: "KEBS-Aligned Mineral Spread & Wholesale Flow",
+    caption:
+      "Transparent mineral composition, bottling quality standards, and a dedicated wholesale distributor enquiry flow built for Nairobi offices, shops, and events.",
+    image: "/showcase/water-qa.png",
+    liveUrl: "https://farm-template-origin-technologies1.vercel.app/water",
+    liveLabel: "Inspect quality spread",
+  },
+  {
+    id: "farm-home",
+    index: "03",
     label: "Farm Storefront",
     title: "Meadowlay Farm — Mobile-First Storefront & Ordering",
     caption:
@@ -130,26 +141,15 @@ export const CASE_STUDY_SCREENS: CaseStudyScreen[] = [
     liveLabel: "Open homepage live",
   },
   {
-    id: "admin-dash",
-    index: "03",
-    label: "Admin Dashboard",
-    title: "Private Operations & Automation Control Panel",
+    id: "admin-orders",
+    index: "04",
+    label: "Admin & Orders",
+    title: "Private Admin Dashboard & Self-Serve Order Tracker",
     caption:
-      "Protected staff dashboard for reviewing incoming orders, updating delivery statuses, and monitoring live n8n workflow triggers.",
+      "Protected staff dashboard for updating delivery statuses and monitoring n8n Google Sheets & Gmail alerts, paired with a customer /orders lookup page.",
     image: "/showcase/admin-dash.png",
     liveUrl: "https://farm-template-origin-technologies1.vercel.app/admin",
     liveLabel: "Open /admin live",
-  },
-  {
-    id: "orders-tracker",
-    index: "04",
-    label: "Order Tracker",
-    title: "Self-Serve Customer Order Lookup",
-    caption:
-      "Customers check live order status using their Order ID and phone number—cutting repetitive WhatsApp status calls for the farm team.",
-    image: "/showcase/orders-tracker.png",
-    liveUrl: "https://farm-template-origin-technologies1.vercel.app/orders",
-    liveLabel: "Open /orders live",
   },
 ];
 
@@ -342,4 +342,43 @@ export const PACKAGE_SELECT_OPTIONS = [
   "Premium + AI (KSh 60,000 – 100,000+)",
   "Monthly Care + AI (KSh 3,500 – 25,000/mo)",
   "Not sure yet — recommend a scope",
+];
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: "launch-speed",
+    question: "How fast can you launch my website or AI system?",
+    answer:
+      "Starter websites launch within 7 days. Professional builds (custom multi-page site, Supabase database, Admin dashboard, and n8n Google Sheets/Gmail alerts) take 10–14 days. Premium + AI flagship systems take 2–3 weeks depending on bespoke workflow integrations.",
+  },
+  {
+    id: "payments",
+    question: "How do payments work?",
+    answer:
+      "We keep it straightforward: 50% deposit to kick off design and engineering, and the remaining 50% on live launch once you have tested everything. Both M-Pesa and bank transfer are accepted.",
+  },
+  {
+    id: "ownership",
+    question: "Who owns the domain, code, and customer database?",
+    answer:
+      "You own 100% of your business assets—your domain name, your GitHub repository, and every row in your Supabase database and Google Sheets. There is zero lock-in.",
+  },
+  {
+    id: "ai-limits",
+    question: "How do AI chat limits and overages work?",
+    answer:
+      "Growth + AI (KSh 8,500 – 12,000/mo) covers up to 1,000 English & Swahili AI chats per month. Pro Ops + AI (KSh 18,000 – 25,000/mo) covers 3,000–5,000 chats/mo plus multiple n8n workflows. Extra volume is KSh 2,500 per additional 1,000 chats, or you can connect your own API key for high-volume teams.",
+  },
+  {
+    id: "self-updates",
+    question: "Can I update prices or products myself?",
+    answer:
+      "Yes. Depending on how your team prefers to work, we can wire a simple Admin panel or Google Sheet so you update prices and stock yourself, or we can handle all text, image, and price updates for you under Monthly Care.",
+  },
 ];

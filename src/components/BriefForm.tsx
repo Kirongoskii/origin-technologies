@@ -69,7 +69,7 @@ export function BriefForm({
           <div className="flex flex-col justify-between border-b border-[#DDD9CE] bg-[#EFECE4] p-7 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
-                05 / Book a Free Demo
+                06 / Book a Free Demo
               </p>
               <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[38px]">
                 Let&apos;s build your{" "}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CONTACT } from "@/data/site";
 
 const NAV_LINKS = [
@@ -8,17 +8,43 @@ const NAV_LINKS = [
   { href: "#services", label: "Capabilities" },
   { href: "#pricing", label: "Pricing" },
   { href: "#process", label: "Process" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let rafId = 0;
+    const updateProgress = () => {
+      rafId = 0;
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio})`;
+      }
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateProgress);
+    };
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#DDD9CE] bg-[#F7F6F2]">
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8">
         <a
           href="#top"
-          className="group flex items-center gap-3 text-[#111315] transition-opacity hover:opacity-80"
+          className="group flex min-h-[44px] items-center gap-3 text-[#111315] transition-opacity hover:opacity-80"
         >
           <span
             aria-hidden="true"
@@ -31,7 +57,7 @@ export function Navbar() {
           </span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -54,7 +80,7 @@ export function Navbar() {
           </a>
           <a
             href="#brief"
-            className="inline-flex h-9 items-center justify-center bg-[#111315] px-4 text-[13px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0F3D3E]"
+            className="inline-flex h-10 items-center justify-center bg-[#111315] px-4 text-[13px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0F3D3E]"
           >
             Start a project
           </a>
@@ -65,21 +91,33 @@ export function Navbar() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label="Toggle navigation menu"
-          className="inline-flex h-9 items-center justify-center border border-[#DDD9CE] bg-white px-3 text-[12px] font-medium text-[#111315] md:hidden"
+          className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center border border-[#DDD9CE] bg-white px-3.5 text-[13px] font-medium text-[#111315] md:hidden"
         >
           {open ? "Close" : "Menu"}
         </button>
       </div>
 
+      {/* 2px forest-teal scroll progress hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-transparent"
+      >
+        <div
+          ref={progressRef}
+          className="h-full w-full origin-left bg-[#0F3D3E]"
+          style={{ transform: "scaleX(0)" }}
+        />
+      </div>
+
       {open && (
-        <div className="border-t border-[#DDD9CE] bg-[#F7F6F2] px-5 py-5 md:hidden">
+        <div className="border-t border-[#DDD9CE] bg-[#F7F6F2] px-5 py-4 md:hidden">
           <nav className="flex flex-col divide-y divide-[#DDD9CE]">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="py-3 text-[15px] font-medium text-[#111315]"
+                className="flex min-h-[46px] items-center text-[15px] font-medium text-[#111315]"
               >
                 {link.label}
               </a>
@@ -89,7 +127,7 @@ export function Navbar() {
             <a
               href="#brief"
               onClick={() => setOpen(false)}
-              className="inline-flex h-11 items-center justify-center bg-[#111315] px-4 text-[14px] font-medium text-[#F7F6F2]"
+              className="inline-flex min-h-[46px] items-center justify-center bg-[#111315] px-4 text-[14px] font-medium text-[#F7F6F2]"
             >
               Start a project
             </a>
@@ -97,7 +135,7 @@ export function Navbar() {
               href={CONTACT.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center border border-[#111315] px-4 font-mono text-[12.5px] text-[#111315]"
+              className="inline-flex min-h-[46px] items-center justify-center border border-[#111315] px-4 font-mono text-[12.5px] text-[#111315]"
             >
               WhatsApp {CONTACT.whatsappDisplay}
             </a>

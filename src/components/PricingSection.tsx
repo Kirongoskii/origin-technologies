@@ -77,7 +77,7 @@ export function PricingSection({ onSelectScope }: PricingSectionProps) {
               role="tab"
               aria-selected={mode === "build"}
               onClick={() => setMode("build")}
-              className={`px-4 py-2 text-[13px] font-medium transition-colors ${
+              className={`min-h-[44px] px-4 py-2 text-[13px] font-medium transition-colors ${
                 mode === "build"
                   ? "bg-[#111315] text-[#F7F6F2]"
                   : "text-[#535862] hover:text-[#111315]"
@@ -90,7 +90,7 @@ export function PricingSection({ onSelectScope }: PricingSectionProps) {
               role="tab"
               aria-selected={mode === "retainer"}
               onClick={() => setMode("retainer")}
-              className={`px-4 py-2 text-[13px] font-medium transition-colors ${
+              className={`min-h-[44px] px-4 py-2 text-[13px] font-medium transition-colors ${
                 mode === "retainer"
                   ? "bg-[#111315] text-[#F7F6F2]"
                   : "text-[#535862] hover:text-[#111315]"
