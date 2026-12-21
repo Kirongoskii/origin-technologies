@@ -1,0 +1,319 @@
+"use client";
+
+import { useState } from "react";
+import {
+  BUSINESS_TYPES,
+  CONTACT,
+  PACKAGE_SELECT_OPTIONS,
+} from "@/data/site";
+
+interface BriefFormProps {
+  selectedPackage: string;
+  onPackageChange: (value: string) => void;
+  goals: string;
+  onGoalsChange: (value: string) => void;
+}
+
+export function BriefForm({
+  selectedPackage,
+  onPackageChange,
+  goals,
+  onGoalsChange,
+}: BriefFormProps) {
+  const [businessType, setBusinessType] = useState(BUSINESS_TYPES[0]);
+  const [name, setName] = useState("");
+  const [businessName, setBusinessName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const buildBriefText = () => {
+    const lines = [
+      "Hello Origin Technologies, I'd like to book a free demo / start a project:",
+      `• Name: ${name || "Not provided"}`,
+      `• Business: ${businessName || "Not provided"} (${businessType})`,
+      `• Phone / WhatsApp: ${phone || "Not provided"}`,
+      `• Package: ${selectedPackage}`,
+      `• Project Goals: ${goals || "Looking for a website & workflow demo."}`,
+    ];
+    return lines.join("\n");
+  };
+
+  const whatsappHref = `${CONTACT.whatsappUrl}?text=${encodeURIComponent(
+    buildBriefText()
+  )}`;
+  const emailHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
+    `Project Brief — ${businessName || name || "New Kenyan SME Enquiry"}`
+  )}&body=${encodeURIComponent(buildBriefText())}`;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(buildBriefText());
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <section id="brief" className="bg-[#F7F6F2] py-16 sm:py-24">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <div className="reveal grid grid-cols-1 border border-[#DDD9CE] bg-white lg:grid-cols-12">
+          {/* Left studio details */}
+          <div className="flex flex-col justify-between border-b border-[#DDD9CE] bg-[#EFECE4] p-7 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
+                05 / Book a Free Demo
+              </p>
+              <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[38px]">
+                Let&apos;s build your{" "}
+                <span className="font-serif font-normal italic text-[#0F3D3E]">
+                  next system.
+                </span>
+              </h2>
+              <p className="mt-4 text-[14.5px] leading-[1.65] text-[#454A54]">
+                Tell us what your business sells and how orders come in today.
+                We&apos;ll reply with a clear KSh quote and walk you through a
+                live demo tailored to your industry.
+              </p>
+            </div>
+
+            <dl className="mt-10 divide-y divide-[#D7D2C5] border-t border-[#D7D2C5]">
+              <div className="py-4">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]">
+                  WhatsApp Direct
+                </dt>
+                <dd className="mt-1">
+                  <a
+                    href={CONTACT.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[15px] font-medium text-[#111315] underline decoration-[#B5AFA0] underline-offset-4 hover:decoration-[#111315]"
+                  >
+                    {CONTACT.whatsappDisplay}
+                  </a>
+                </dd>
+              </div>
+              <div className="py-4">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]">
+                  Studio Email
+                </dt>
+                <dd className="mt-1">
+                  <a
+                    href={`mailto:${CONTACT.email}`}
+                    className="font-mono text-[14px] text-[#111315] underline decoration-[#B5AFA0] underline-offset-4 hover:decoration-[#111315]"
+                  >
+                    {CONTACT.email}
+                  </a>
+                </dd>
+              </div>
+              <div className="py-4">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]">
+                  Location
+                </dt>
+                <dd className="mt-1 text-[14px] text-[#111315]">
+                  Nairobi, Kenya · Serving SMEs nationwide
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          {/* Right form / confirmation */}
+          <div className="p-7 sm:p-10 lg:col-span-7">
+            {!submitted ? (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="business-type"
+                      className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                    >
+                      Business Type
+                    </label>
+                    <select
+                      id="business-type"
+                      value={businessType}
+                      onChange={(e) => setBusinessType(e.target.value)}
+                      className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] focus:border-[#0F3D3E] focus:outline-none"
+                    >
+                      {BUSINESS_TYPES.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="package-select"
+                      className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                    >
+                      Desired Package
+                    </label>
+                    <select
+                      id="package-select"
+                      value={selectedPackage}
+                      onChange={(e) => onPackageChange(e.target.value)}
+                      className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] focus:border-[#0F3D3E] focus:outline-none"
+                    >
+                      {PACKAGE_SELECT_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="client-name"
+                      className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                    >
+                      Your Name *
+                    </label>
+                    <input
+                      id="client-name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="e.g. Grace Wanjiku"
+                      className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] placeholder:text-[#989DA6] focus:border-[#0F3D3E] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="business-name"
+                      className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                    >
+                      Business Name *
+                    </label>
+                    <input
+                      id="business-name"
+                      type="text"
+                      required
+                      value={businessName}
+                      onChange={(e) => setBusinessName(e.target.value)}
+                      placeholder="e.g. Kilimani Fresh Water"
+                      className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] placeholder:text-[#989DA6] focus:border-[#0F3D3E] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="client-phone"
+                    className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                  >
+                    Phone / WhatsApp Number *
+                  </label>
+                  <input
+                    id="client-phone"
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+254 7XX XXX XXX"
+                    className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] placeholder:text-[#989DA6] focus:border-[#0F3D3E] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="project-goals"
+                    className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                  >
+                    Project Goals &amp; Notes
+                  </label>
+                  <textarea
+                    id="project-goals"
+                    rows={3}
+                    value={goals}
+                    onChange={(e) => onGoalsChange(e.target.value)}
+                    placeholder="What do you want the website, workflow, or AI assistant to handle?"
+                    className="mt-2 w-full border border-[#D4CFC3] bg-[#FBFBF9] p-3.5 text-[14px] text-[#111315] placeholder:text-[#989DA6] focus:border-[#0F3D3E] focus:outline-none"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+                  <button
+                    type="submit"
+                    className="inline-flex h-12 items-center justify-center bg-[#0F3D3E] px-6 text-[14px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0A2B2C]"
+                  >
+                    Prepare Brief &amp; Send →
+                  </button>
+                  <span className="text-[12.5px] text-[#6B7280]">
+                    Generates a pre-filled WhatsApp &amp; Email brief instantly.
+                  </span>
+                </div>
+              </form>
+            ) : (
+              <div className="space-y-6">
+                <div className="border-l-2 border-[#0F3D3E] bg-[#F7F6F2] p-5">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0F3D3E]">
+                    Brief Ready to Send
+                  </p>
+                  <h3 className="mt-1.5 text-[20px] font-semibold text-[#111315]">
+                    Thanks, {name}. Send your brief in one tap:
+                  </h3>
+                  <p className="mt-1 text-[13.5px] text-[#535862]">
+                    Choose WhatsApp for the fastest response from our Nairobi
+                    team, or send via email.
+                  </p>
+                </div>
+
+                <pre className="whitespace-pre-wrap border border-[#DDD9CE] bg-[#FBFBF9] p-4 font-mono text-[12.5px] leading-[1.6] text-[#22262B]">
+                  {buildBriefText()}
+                </pre>
+
+                <div className="flex flex-col gap-3 sm:flex-row">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-12 flex-1 items-center justify-center bg-[#0F3D3E] px-5 text-[14px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0A2B2C]"
+                  >
+                    Send on WhatsApp ({CONTACT.whatsappDisplay}) ↗
+                  </a>
+                  <a
+                    href={emailHref}
+                    className="inline-flex h-12 items-center justify-center border border-[#111315] px-5 text-[14px] font-medium text-[#111315] transition-colors hover:bg-[#111315] hover:text-[#F7F6F2]"
+                  >
+                    Send via Email
+                  </a>
+                </div>
+
+                <div className="flex items-center justify-between border-t border-[#ECE9E0] pt-4">
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="font-mono text-[12px] text-[#535862] underline underline-offset-4 hover:text-[#111315]"
+                  >
+                    {copied ? "Brief copied to clipboard" : "Copy brief text"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="font-mono text-[12px] text-[#535862] underline underline-offset-4 hover:text-[#111315]"
+                  >
+                    Edit details
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

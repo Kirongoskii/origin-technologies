@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-stone: #efece4;
+  --color-ink: #111315;
+  --color-muted: #535862;
+  --color-rule: #ddd9ce;
+  --color-accent: #0f3d3e;
+  --color-accent-dark: #0a2b2c;
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  --paper: #f7f6f2;
+  --ink: #111315;
+  --rule: #ddd9ce;
+  --accent: #0f3d3e;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Purposeful, restrained editorial motion — intentionally active even under reduced motion */
+@keyframes maskReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ruleExpand {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.anim-mask-1 {
+  animation: maskReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.anim-mask-2 {
+  animation: maskReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.anim-mask-3 {
+  animation: maskReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.anim-rule {
+  transform-origin: left center;
+  animation: ruleExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 34s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.subtle-drift {
+  animation: subtleFloat 7s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 2px solid #0f3d3e;
+  outline-offset: 2px;
+}
