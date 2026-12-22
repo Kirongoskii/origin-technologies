@@ -444,7 +444,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
       "Interactive Three.js 3D East African trade corridor blueprint globe",
       "KSh/USD Engagement Scope Estimator that pre-fills consultations",
       "AI Advisory Desk assistant for services & engagement questions",
-      "Live Supabase Client Portal (try MEA-20262011001) & /admin CRM pipeline",
+      "Live Supabase Client Portal (try MEA‑2026‑001) & /admin CRM pipeline",
     ],
     opsLinks: [
       {
