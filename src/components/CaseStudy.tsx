@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CASE_STUDY_SCREENS } from "@/data/site";
+import { FlagshipDemos } from "@/components/FlagshipDemos";
 
 const STACK_SPECS = [
   {
@@ -181,6 +182,9 @@ export function CaseStudy() {
             </div>
           </div>
         </div>
+
+        {/* New flagship live demos — Karura Table & Meridian East Africa */}
+        <FlagshipDemos />
       </div>
     </section>
   );

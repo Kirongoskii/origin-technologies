@@ -382,3 +382,80 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Yes. Depending on how your team prefers to work, we can wire a simple Admin panel or Google Sheet so you update prices and stock yourself, or we can handle all text, image, and price updates for you under Monthly Care.",
   },
 ];
+
+export interface FlagshipDemo {
+  id: string;
+  index: string;
+  sector: string;
+  name: string;
+  tagline: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  displayUrl: string;
+  liveUrl: string;
+  highlights: string[];
+  opsLinks: { label: string; url: string }[];
+}
+
+export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
+  {
+    id: "karura-table",
+    index: "05",
+    sector: "Restaurants & Cafes · Nairobi",
+    name: "Karura Table",
+    tagline: "Nairobi Restaurant & Cafe Flagship",
+    description:
+      "Full-bleed luxury hospitality design for a Karen dining room, with reservations, online ordering, and a live kitchen desk in one system.",
+    image: "/previews/karura-table-hero.webp",
+    imageAlt:
+      "Karura Table Nairobi restaurant flagship homepage with full-bleed garden dining room photography",
+    displayUrl: "restaurant-template-origin-technologies1.vercel.app",
+    liveUrl: "https://restaurant-template-origin-technologies1.vercel.app",
+    highlights: [
+      "Full-bleed luxury hospitality design with editorial photography",
+      "Interactive Three.js 3D dining room maquette synced to reservations",
+      "Takeaway & Nairobi delivery bag with zone fees and M-Pesa checkout",
+      "AI Maître D' concierge for menu pairings & bookings",
+      "Supabase backend with live /admin kitchen & reservations desk",
+    ],
+    opsLinks: [
+      {
+        label: "Ops Desk",
+        url: "https://restaurant-template-origin-technologies1.vercel.app/admin",
+      },
+    ],
+  },
+  {
+    id: "meridian-east-africa",
+    index: "06",
+    sector: "Corporate SME & Advisory · Kenya",
+    name: "Meridian East Africa",
+    tagline: "Kenyan Corporate SME & Advisory Flagship",
+    description:
+      "Swiss Editorial / Financial Press B2B design for a regional advisory firm, pairing a scope estimator with a client portal and executive CRM.",
+    image: "/previews/meridian-east-africa-hero.webp",
+    imageAlt:
+      "Meridian East Africa Swiss Editorial corporate advisory homepage with 3D East African trade corridor blueprint globe",
+    displayUrl: "corporate-sme-template.vercel.app",
+    liveUrl: "https://corporate-sme-template.vercel.app",
+    highlights: [
+      "Swiss Editorial / Financial Press B2B design system",
+      "Interactive Three.js 3D East African trade corridor blueprint globe",
+      "KSh/USD Engagement Scope Estimator that pre-fills consultations",
+      "AI Advisory Desk assistant for services & engagement questions",
+      "Live Supabase Client Portal (try MEA-2026-001) & /admin CRM pipeline",
+    ],
+    opsLinks: [
+      {
+        label: "Client Portal",
+        url: "https://corporate-sme-template.vercel.app/portal",
+      },
+      {
+        label: "CRM",
+        url: "https://corporate-sme-template.vercel.app/admin",
+      },
+    ],
+  },
+];
+

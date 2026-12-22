@@ -393,6 +393,26 @@ export function AgencyPage() {
                     Admin Dashboard ↗
                   </a>
                 </li>
+                <li>
+                  <a
+                    href="https://restaurant-template-origin-technologies1.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white"
+                  >
+                    Karura Table Restaurant ↗
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://corporate-sme-template.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white"
+                  >
+                    Meridian East Africa ↗
+                  </a>
+                </li>
               </ul>
             </div>
 
