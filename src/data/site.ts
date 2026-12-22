@@ -410,7 +410,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     image: "/previews/karura-table-hero.webp",
     imageAlt:
       "Karura Table Nairobi restaurant flagship homepage with full-bleed garden dining room photography",
-    displayUrl: "restaurant-template-origin-technologies1.vercel.app",
+    displayUrl: "karura-table · restaurant & cafe flagship",
     liveUrl: "https://restaurant-template-origin-technologies1.vercel.app",
     highlights: [
       "Full-bleed luxury hospitality design with editorial photography",
@@ -437,7 +437,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     image: "/previews/meridian-east-africa-hero.webp",
     imageAlt:
       "Meridian East Africa Swiss Editorial corporate advisory homepage with 3D East African trade corridor blueprint globe",
-    displayUrl: "corporate-sme-template.vercel.app",
+    displayUrl: "meridian-east-africa · corporate sme flagship",
     liveUrl: "https://corporate-sme-template.vercel.app",
     highlights: [
       "Swiss Editorial / Financial Press B2B design system",

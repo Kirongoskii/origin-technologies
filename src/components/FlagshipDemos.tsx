@@ -7,10 +7,12 @@ export function FlagshipDemos() {
       <div className="reveal flex flex-col justify-between gap-6 border-b border-[#272B33] pb-8 lg:flex-row lg:items-end">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9BA3AE]">
-            02 / Selected Work — New Flagship Live Demos
+            02 / Selected Work
+            <span className="whitespace-nowrap"> — New Flagship Live Demos</span>
           </p>
           <h3 className="mt-3 text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F7F6F2] sm:text-[38px]">
-            Karura Table{" "}
+            Karura Table
+            <br />
             <span className="font-serif font-normal italic text-[#C5C9D0]">
               &amp; Meridian East Africa
             </span>
