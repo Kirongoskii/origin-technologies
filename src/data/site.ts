@@ -410,7 +410,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     image: "/previews/karura-table-hero.webp",
     imageAlt:
       "Karura Table Nairobi restaurant flagship homepage with full-bleed garden dining room photography",
-    displayUrl: "karura-table · restaurant & cafe flagship",
+    displayUrl: "karura-table · live demo",
     liveUrl: "https://restaurant-template-origin-technologies1.vercel.app",
     highlights: [
       "Full-bleed luxury hospitality design with editorial photography",
@@ -437,14 +437,14 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     image: "/previews/meridian-east-africa-hero.webp",
     imageAlt:
       "Meridian East Africa Swiss Editorial corporate advisory homepage with 3D East African trade corridor blueprint globe",
-    displayUrl: "meridian-east-africa · corporate sme flagship",
+    displayUrl: "meridian-east-africa · live demo",
     liveUrl: "https://corporate-sme-template.vercel.app",
     highlights: [
       "Swiss Editorial / Financial Press B2B design system",
       "Interactive Three.js 3D East African trade corridor blueprint globe",
       "KSh/USD Engagement Scope Estimator that pre-fills consultations",
       "AI Advisory Desk assistant for services & engagement questions",
-      "Live Supabase Client Portal (try MEA-2026-001) & /admin CRM pipeline",
+      "Live Supabase Client Portal (try MEA-20262011001) & /admin CRM pipeline",
     ],
     opsLinks: [
       {
