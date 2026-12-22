@@ -4,16 +4,39 @@ import { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { CaseStudy } from "@/components/CaseStudy";
 import { PricingSection } from "@/components/PricingSection";
+import { PackagesSection } from "@/components/PackagesSection";
 import { FaqSection } from "@/components/FaqSection";
 import { BriefForm } from "@/components/BriefForm";
 import {
   CAPABILITIES,
   CONTACT,
+  FLAGSHIP_DEMOS,
   INDUSTRIES,
   MARQUEE_ITEMS,
   PACKAGE_SELECT_OPTIONS,
   PROCESS_STEPS,
 } from "@/data/site";
+
+const HERO_PREVIEWS = [
+  {
+    name: "Kora Studio",
+    image: "/previews/kora-studio-hero.webp",
+    alt: "Kora Studio Nairobi e-commerce flagship preview",
+    url: "https://ecommerce-template-origin-technologies1.vercel.app",
+  },
+  {
+    name: "Kibo Residences",
+    image: "/previews/kibo-residences-hero.webp",
+    alt: "Kibo Residences real estate flagship preview",
+    url: "https://real-estate-template-origin-technologies1.vercel.app",
+  },
+  {
+    name: "Lavington Dental",
+    image: "/previews/lavington-clinic-hero.webp",
+    alt: "Lavington Dental & Medical clinic flagship preview",
+    url: "https://clinic-template-origin-technologies1.vercel.app",
+  },
+];
 
 export function AgencyPage() {
   const [selectedPackage, setSelectedPackage] = useState(
@@ -42,9 +65,11 @@ export function AgencyPage() {
   }, []);
 
   const handleSelectScope = (packageLabel: string, goalsText: string) => {
-    const match = PACKAGE_SELECT_OPTIONS.find((opt) =>
-      opt.toLowerCase().includes(packageLabel.split(" ")[0].toLowerCase())
-    );
+    const match =
+      PACKAGE_SELECT_OPTIONS.find((opt) => opt === packageLabel) ??
+      PACKAGE_SELECT_OPTIONS.find((opt) =>
+        opt.toLowerCase().includes(packageLabel.split(" ")[0].toLowerCase())
+      );
     setSelectedPackage(match ?? PACKAGE_SELECT_OPTIONS[1]);
     setGoals(goalsText);
     const briefEl = document.getElementById("brief");
@@ -70,9 +95,9 @@ export function AgencyPage() {
           <div className="mt-6 grid grid-cols-1 gap-8 lg:mt-7 lg:grid-cols-12 lg:items-start lg:gap-10">
             {/* Left editorial copy */}
             <div className="lg:col-span-7">
-              <h1 className="anim-mask-1 text-[36px] font-semibold leading-[1.04] tracking-[-0.035em] text-[#111315] sm:text-[46px] lg:text-[52px]">
+              <h1 className="anim-mask-1 text-[38px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#111315] sm:text-[50px] lg:text-[58px]">
                 Websites, workflows &amp; AI agents{" "}
-                <span className="font-serif font-normal italic text-[#0F3D3E]">
+                <span className="font-serif font-normal italic tracking-[-0.015em] text-[#0F3D3E]">
                   built for Kenyan businesses.
                 </span>
               </h1>
@@ -89,13 +114,13 @@ export function AgencyPage() {
                   href="#brief"
                   className="inline-flex h-11 items-center justify-center bg-[#111315] px-6 text-[13.5px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0F3D3E]"
                 >
-                  Book a free demo
+                  Book a free 5-minute audit
                 </a>
                 <a
                   href="#work"
                   className="inline-flex h-11 items-center justify-center border border-[#111315] px-5 text-[13.5px] font-medium text-[#111315] transition-colors hover:bg-[#111315] hover:text-[#F7F6F2]"
                 >
-                  See live case study
+                  See 8 live demos
                 </a>
                 <a
                   href={CONTACT.whatsappUrl}
@@ -111,18 +136,18 @@ export function AgencyPage() {
               <div className="mt-7 grid grid-cols-3 gap-4 border-t border-[#DDD9CE] pt-4">
                 <div>
                   <p className="font-mono text-[16px] font-medium text-[#111315] sm:text-[18px]">
-                    7 days
+                    08
                   </p>
                   <p className="mt-0.5 text-[12px] text-[#535862]">
-                    Starter launch
+                    Live industry flagships
                   </p>
                 </div>
                 <div>
                   <p className="font-mono text-[16px] font-medium text-[#111315] sm:text-[18px]">
-                    KSh 15k+
+                    KSh pricing
                   </p>
                   <p className="mt-0.5 text-[12px] text-[#535862]">
-                    Transparent pricing
+                    Clear setup &amp; retainers
                   </p>
                 </div>
                 <div>
@@ -136,42 +161,67 @@ export function AgencyPage() {
               </div>
             </div>
 
-            {/* Right architectural frame — real live work */}
+            {/* Right architectural frame — index of live flagships */}
             <div className="lg:col-span-5">
-              <div className="subtle-drift border border-[#D4CFC3] bg-white p-2.5">
+              <div className="anim-mask-3 border border-[#D4CFC3] bg-white">
                 <a
-                  href="https://farm-template-origin-technologies1.vercel.app/water"
+                  href="https://safari-travel-template-origin-technologies1.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block overflow-hidden border border-[#E5E1D6] bg-[#0B0D10]"
+                  className="group block"
                 >
-                  <div className="aspect-[1024/540] w-full overflow-hidden">
+                  <div className="flex items-center justify-between border-b border-[#E5E1D6] px-3.5 py-2">
+                    <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#535862]">
+                      08 / Mara &amp; Rift Expeditions
+                    </span>
+                    <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#0F3D3E]">
+                      Live ↗
+                    </span>
+                  </div>
+                  <div className="aspect-[1440/760] w-full overflow-hidden bg-[#0B0D10]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/showcase/water-3d.png"
-                      alt="Kabudho Springs commercial spring water storefront built by Origin Technologies"
-                      className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                      src="/previews/mara-rift-hero.webp"
+                      alt="Mara & Rift Expeditions safari flagship built by Origin Technologies"
+                      width={1440}
+                      height={760}
+                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                 </a>
-                <div className="mt-2.5 flex items-center justify-between px-1 pb-0.5">
-                  <div>
-                    <p className="text-[12.5px] font-medium text-[#111315]">
-                      Meadowlay Farm &amp; Kabudho Springs
-                    </p>
-                    <p className="font-mono text-[11px] text-[#535862]">
-                      Commercial Web · Basket · Supabase · n8n · AI
-                    </p>
-                  </div>
-                  <a
-                    href="https://farm-template-origin-technologies1.vercel.app/water"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-mono text-[11.5px] text-[#0F3D3E] underline underline-offset-4"
-                  >
-                    Live ↗
-                  </a>
+                <div className="grid grid-cols-3 border-t border-[#E5E1D6]">
+                  {HERO_PREVIEWS.map((item, i) => (
+                    <a
+                      key={item.url}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`group block min-w-0 p-2 ${i > 0 ? "border-l border-[#E5E1D6]" : ""}`}
+                    >
+                      <div className="aspect-[1440/760] w-full overflow-hidden bg-[#0B0D10]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={item.image}
+                          alt={item.alt}
+                          width={1440}
+                          height={760}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                        />
+                      </div>
+                      <p className="mt-1.5 truncate text-[11px] font-medium text-[#111315] sm:text-[11.5px]">
+                        {item.name}
+                      </p>
+                    </a>
+                  ))}
                 </div>
+                <a
+                  href="#live-demos"
+                  className="flex min-h-[40px] items-center justify-between border-t border-[#E5E1D6] px-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#535862] transition-colors hover:text-[#111315]"
+                >
+                  <span>Selected work · 08 live flagships</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
               </div>
             </div>
           </div>
@@ -268,7 +318,10 @@ export function AgencyPage() {
         {/* 02 / SELECTED WORK — MATTE CHARCOAL BAND */}
         <CaseStudy />
 
-        {/* 03 / PRICING & INTERACTIVE SCOPE ESTIMATOR */}
+        {/* 03 / PACKAGES & INVESTMENT */}
+        <PackagesSection onSelectScope={handleSelectScope} />
+
+        {/* 04 / PRICING & INTERACTIVE SCOPE ESTIMATOR */}
         <PricingSection onSelectScope={handleSelectScope} />
 
         {/* 04 / PROCESS */}
@@ -280,7 +333,7 @@ export function AgencyPage() {
             <div className="reveal flex flex-col justify-between gap-4 border-b border-[#D5D0C3] pb-8 md:flex-row md:items-end">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
-                  04 / How We Work
+                  05 / How We Work
                 </p>
                 <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[40px]">
                   From first call to{" "}
@@ -333,7 +386,7 @@ export function AgencyPage() {
       <footer className="border-t border-[#23272F] bg-[#111315] py-12 text-[#F7F6F2]">
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <div className="grid grid-cols-1 gap-8 border-b border-[#23272F] pb-10 md:grid-cols-12">
-            <div className="md:col-span-5">
+            <div className="md:col-span-4">
               <div className="flex items-center gap-3">
                 <span className="flex h-6 w-6 items-center justify-center border border-[#F7F6F2] bg-[#F7F6F2] text-[11px] font-semibold text-[#111315]">
                   O
@@ -348,75 +401,30 @@ export function AgencyPage() {
               </p>
             </div>
 
-            <div className="md:col-span-3">
+            <div className="md:col-span-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7F8794]">
-                Live Showcase
+                Live Showcase · 08 Flagships
               </p>
-              <ul className="mt-3 space-y-2 text-[13.5px] text-[#C5C9D0]">
-                <li>
-                  <a
-                    href="https://farm-template-origin-technologies1.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    Meadowlay Farm ↗
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://farm-template-origin-technologies1.vercel.app/water"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    Kabudho Springs 3D ↗
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://farm-template-origin-technologies1.vercel.app/orders"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    Customer Order Tracker ↗
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://farm-template-origin-technologies1.vercel.app/admin"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    Admin Dashboard ↗
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://restaurant-template-origin-technologies1.vercel.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    Karura Table Restaurant ↗
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://corporate-sme-template.vercel.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    Meridian East Africa ↗
-                  </a>
-                </li>
+              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[13.5px] text-[#C5C9D0] md:grid-cols-2">
+                {FLAGSHIP_DEMOS.map((demo) => (
+                  <li key={demo.id} className="flex gap-2">
+                    <span className="pt-[3px] font-mono text-[10.5px] text-[#7F8794]">
+                      {demo.index}
+                    </span>
+                    <a
+                      href={demo.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-white"
+                    >
+                      {demo.name}&nbsp;↗
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            <div className="md:col-span-4">
+            <div className="md:col-span-3">
               <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7F8794]">
                 Contact Nairobi Studio
               </p>

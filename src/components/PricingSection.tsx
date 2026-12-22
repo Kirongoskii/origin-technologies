@@ -57,10 +57,10 @@ export function PricingSection({ onSelectScope }: PricingSectionProps) {
         <div className="reveal flex flex-col justify-between gap-6 border-b border-[#DDD9CE] pb-8 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
-              03 / Transparent Pricing (KSh)
+              04 / Website Build Pricing (KSh)
             </p>
             <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[42px]">
-              Clear packages built for{" "}
+              Lighter website builds{" "}
               <span className="font-serif font-normal italic text-[#0F3D3E]">
                 Kenyan SMEs.
               </span>

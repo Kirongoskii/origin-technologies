@@ -341,6 +341,10 @@ export const PACKAGE_SELECT_OPTIONS = [
   "Professional (KSh 30,000 – 55,000)",
   "Premium + AI (KSh 60,000 – 100,000+)",
   "Monthly Care + AI (KSh 3,500 – 25,000/mo)",
+  "Flagship Digital Presence (Setup KSh 65,000 – 120,000)",
+  "24/7 AI Lead & Booking Engine (Setup KSh 45,000 – 90,000)",
+  "Full Operations & Revenue Automation (Setup KSh 150,000 – 300,000+)",
+  "Free 5-Minute Site & WhatsApp Audit",
   "Not sure yet — recommend a scope",
 ];
 
@@ -383,9 +387,17 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
+export type DemoCategory =
+  | "Agribusiness"
+  | "Hospitality"
+  | "Commerce"
+  | "Property & Corporate"
+  | "Health & Wellness";
+
 export interface FlagshipDemo {
   id: string;
   index: string;
+  category: DemoCategory;
   sector: string;
   name: string;
   tagline: string;
@@ -394,31 +406,61 @@ export interface FlagshipDemo {
   imageAlt: string;
   displayUrl: string;
   liveUrl: string;
-  highlights: string[];
+  stack: string[];
   opsLinks: { label: string; url: string }[];
 }
 
+export const DEMO_CATEGORIES: ("All" | DemoCategory)[] = [
+  "All",
+  "Agribusiness",
+  "Hospitality",
+  "Commerce",
+  "Property & Corporate",
+  "Health & Wellness",
+];
+
 export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
   {
+    id: "meadowlay-farm",
+    index: "01",
+    category: "Agribusiness",
+    sector: "Farm, Dairy & Bottled Water",
+    name: "Meadowlay Farm & Kabudho Springs",
+    tagline: "Kenyan Agribusiness & Spring Water Flagship",
+    description:
+      "Pasture-raised egg storefront and commercial spring water store with multi-pack baskets, Nairobi delivery zones, and a private admin dashboard.",
+    image: "/previews/meadowlay-farm-hero.webp",
+    imageAlt:
+      "Meadowlay Farm homepage with pasture photography and egg ordering",
+    displayUrl: "meadowlay-farm · live demo",
+    liveUrl: "https://farm-template-origin-technologies1.vercel.app/",
+    stack: ["Next.js", "Three.js 3D", "Supabase", "n8n Alerts"],
+    opsLinks: [
+      {
+        label: "Kabudho Springs",
+        url: "https://farm-template-origin-technologies1.vercel.app/water",
+      },
+      {
+        label: "Admin",
+        url: "https://farm-template-origin-technologies1.vercel.app/admin",
+      },
+    ],
+  },
+  {
     id: "karura-table",
-    index: "05",
-    sector: "Restaurants & Cafes · Nairobi",
+    index: "02",
+    category: "Hospitality",
+    sector: "Fine Dining Restaurant & Cafe",
     name: "Karura Table",
     tagline: "Nairobi Restaurant & Cafe Flagship",
     description:
-      "Full-bleed luxury hospitality design for a Karen dining room, with reservations, online ordering, and a live kitchen desk in one system.",
+      "Full-bleed luxury hospitality design for a Karen dining room, with reservations, takeaway & delivery ordering, and a live kitchen desk.",
     image: "/previews/karura-table-hero.webp",
     imageAlt:
       "Karura Table Nairobi restaurant flagship homepage with full-bleed garden dining room photography",
     displayUrl: "karura-table · live demo",
     liveUrl: "https://restaurant-template-origin-technologies1.vercel.app",
-    highlights: [
-      "Full-bleed luxury hospitality design with editorial photography",
-      "Interactive Three.js 3D dining room maquette synced to reservations",
-      "Takeaway & Nairobi delivery bag with zone fees and M-Pesa checkout",
-      "AI Maître D' concierge for menu pairings & bookings",
-      "Supabase backend with live /admin kitchen & reservations desk",
-    ],
+    stack: ["3D Dining Room", "Reservations", "M-Pesa", "AI Maître D'"],
     opsLinks: [
       {
         label: "Ops Desk",
@@ -428,24 +470,19 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
   },
   {
     id: "meridian-east-africa",
-    index: "06",
-    sector: "Corporate SME & Advisory · Kenya",
+    index: "03",
+    category: "Property & Corporate",
+    sector: "Corporate SME & Advisory",
     name: "Meridian East Africa",
     tagline: "Kenyan Corporate SME & Advisory Flagship",
     description:
-      "Swiss Editorial / Financial Press B2B design for a regional advisory firm, pairing a scope estimator with a client portal and executive CRM.",
+      "Swiss Editorial B2B design for a regional advisory firm, pairing a KSh/USD scope estimator with a client portal and executive CRM.",
     image: "/previews/meridian-east-africa-hero.webp",
     imageAlt:
       "Meridian East Africa Swiss Editorial corporate advisory homepage with 3D East African trade corridor blueprint globe",
     displayUrl: "meridian-east-africa · live demo",
     liveUrl: "https://corporate-sme-template.vercel.app",
-    highlights: [
-      "Swiss Editorial / Financial Press B2B design system",
-      "Interactive Three.js 3D East African trade corridor blueprint globe",
-      "KSh/USD Engagement Scope Estimator that pre-fills consultations",
-      "AI Advisory Desk assistant for services & engagement questions",
-      "Live Supabase Client Portal (try MEA‑2026‑001) & /admin CRM pipeline",
-    ],
+    stack: ["3D Trade Globe", "Scope Estimator", "Client Portal", "CRM"],
     opsLinks: [
       {
         label: "Client Portal",
@@ -457,5 +494,206 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
       },
     ],
   },
+  {
+    id: "sora-sanctuary",
+    index: "04",
+    category: "Health & Wellness",
+    sector: "Salon, Spa & Wellness",
+    name: "Sora Sanctuary Nairobi",
+    tagline: "Holistic Spa, Hair Atelier & Botanical Wellness",
+    description:
+      "Candlelit Gigiri sanctuary with a ritual menu, membership tiers, and online reservations backed by a live bookings desk.",
+    image: "/previews/sora-sanctuary-hero.webp",
+    imageAlt:
+      "Sora Sanctuary Nairobi spa homepage with limestone arches and warm botanical interior photography",
+    displayUrl: "sora-sanctuary · live demo",
+    liveUrl: "https://salon-spa-template.vercel.app",
+    stack: ["Ritual Menu", "Memberships", "Reservations", "AI Concierge"],
+    opsLinks: [
+      {
+        label: "Bookings Desk",
+        url: "https://salon-spa-template.vercel.app/admin",
+      },
+    ],
+  },
+  {
+    id: "kora-studio",
+    index: "05",
+    category: "Commerce",
+    sector: "Kenyan E-Commerce / DTC Store",
+    name: "Kora Studio Nairobi",
+    tagline: "Handcrafted Leather, Ceramics & Woven Objects",
+    description:
+      "Editorial DTC store with studio product photography, a live shopping bag with Nairobi courier zones, M-Pesa checkout, and order tracking.",
+    image: "/previews/kora-studio-hero.webp",
+    imageAlt:
+      "Kora Studio Nairobi e-commerce homepage with handcrafted leather weekender bag photography",
+    displayUrl: "kora-studio · live demo",
+    liveUrl: "https://ecommerce-template-origin-technologies1.vercel.app",
+    stack: ["Shopping Bag", "3D Customizer", "Order Tracker", "AI Stylist"],
+    opsLinks: [
+      {
+        label: "Order Tracker",
+        url: "https://ecommerce-template-origin-technologies1.vercel.app/track",
+      },
+      {
+        label: "Orders Desk",
+        url: "https://ecommerce-template-origin-technologies1.vercel.app/admin",
+      },
+    ],
+  },
+  {
+    id: "kibo-residences",
+    index: "06",
+    category: "Property & Corporate",
+    sector: "Real Estate & Property Developers",
+    name: "Kibo Residences",
+    tagline: "Architectural Residences & Villas in Nairobi",
+    description:
+      "Basalt and limestone property developer site with a filterable listings portfolio, KSh mortgage calculator, and private viewing scheduler.",
+    image: "/previews/kibo-residences-hero.webp",
+    imageAlt:
+      "Kibo Residences real estate homepage with dusk photography of a modern Nairobi residence",
+    displayUrl: "kibo-residences · live demo",
+    liveUrl: "https://real-estate-template-origin-technologies1.vercel.app",
+    stack: ["3D Maquette", "Mortgage Calculator", "Viewings", "Sales CRM"],
+    opsLinks: [
+      {
+        label: "Sales CRM",
+        url: "https://real-estate-template-origin-technologies1.vercel.app/admin",
+      },
+    ],
+  },
+  {
+    id: "lavington-clinic",
+    index: "07",
+    category: "Health & Wellness",
+    sector: "Private Clinic & Dental Studio",
+    name: "Lavington Dental & Medical",
+    tagline: "Private Dental, Aesthetics & Family Medicine",
+    description:
+      "Calm medical-editorial clinic site with Kenyan insurance guidance, KSh treatment pricing, and online appointment booking.",
+    image: "/previews/lavington-clinic-hero.webp",
+    imageAlt:
+      "Lavington Dental & Medical clinic homepage with bright consultation room photography",
+    displayUrl: "lavington-clinic · live demo",
+    liveUrl: "https://clinic-template-origin-technologies1.vercel.app",
+    stack: ["3D Care Explorer", "Appointments", "Insurance", "Clinic Desk"],
+    opsLinks: [
+      {
+        label: "Clinic Desk",
+        url: "https://clinic-template-origin-technologies1.vercel.app/admin",
+      },
+    ],
+  },
+  {
+    id: "mara-rift",
+    index: "08",
+    category: "Hospitality",
+    sector: "Safari, Boutique Hospitality & Travel",
+    name: "Mara & Rift Expeditions",
+    tagline: "Bespoke Private Kenyan Safaris & Coast Retreats",
+    description:
+      "Editorial safari operator site with an interactive 3D Kenya circuit map, instant itinerary quotes, and expedition booking.",
+    image: "/previews/mara-rift-hero.webp",
+    imageAlt:
+      "Mara & Rift Expeditions safari homepage with golden-hour Maasai Mara landscape photography",
+    displayUrl: "mara-rift · live demo",
+    liveUrl: "https://safari-travel-template-origin-technologies1.vercel.app",
+    stack: ["3D Circuit Map", "Itinerary Quotes", "Bookings", "AI Concierge"],
+    opsLinks: [
+      {
+        label: "Expeditions Desk",
+        url: "https://safari-travel-template-origin-technologies1.vercel.app/admin",
+      },
+    ],
+  },
 ];
 
+export interface ServicePackage {
+  id: string;
+  index: string;
+  name: string;
+  subtitle: string;
+  recommended?: boolean;
+  setupLabel: string;
+  setupPrice: string;
+  setupNote?: string;
+  retainerPrice: string;
+  includes: string[];
+  bestFor: string;
+  cta: string;
+  selectOption: string;
+  goals: string;
+}
+
+export const SERVICE_PACKAGES: ServicePackage[] = [
+  {
+    id: "flagship-presence",
+    index: "01",
+    name: "Flagship Digital Presence",
+    subtitle: "Website + Live Desk",
+    setupLabel: "Setup · one-time",
+    setupPrice: "KSh 65,000 – 120,000",
+    retainerPrice: "KSh 10,000 – 15,000 / mo",
+    includes: [
+      "Custom-branded industry website adapted from our flagship templates",
+      "Mobile-first booking or ordering flow",
+      "Live /admin operations desk for your team",
+      "On-site AI concierge for visitor questions",
+      "Hosting & monthly updates",
+    ],
+    bestFor:
+      "Restaurants, salons, clinics, farms, and SMEs upgrading their digital presence.",
+    cta: "Start a Project",
+    selectOption: "Flagship Digital Presence (Setup KSh 65,000 – 120,000)",
+    goals:
+      "I'd like to discuss the Flagship Digital Presence package (Website + Live Desk) for my business.",
+  },
+  {
+    id: "ai-lead-engine",
+    index: "02",
+    name: "24/7 AI Lead & Booking Engine",
+    subtitle: "WhatsApp & Instagram AI",
+    recommended: true,
+    setupLabel: "Setup",
+    setupPrice: "KSh 45,000 – 90,000",
+    retainerPrice: "KSh 25,000 – 45,000 / mo",
+    includes: [
+      "WhatsApp & Instagram AI assistant answering FAQs 24/7",
+      "Qualifies leads, books appointments, or takes orders",
+      "Every inquiry logged into a live CRM",
+      "Instant owner alerts on new leads & bookings",
+      "Automatic follow-up on unbooked quotes after 24–48 hours",
+    ],
+    bestFor:
+      "Clinics, real estate agencies, safari operators, salons, and DTC stores losing leads to slow WhatsApp replies.",
+    cta: "Book a Free 5-Minute Site & WhatsApp Audit",
+    selectOption: "24/7 AI Lead & Booking Engine (Setup KSh 45,000 – 90,000)",
+    goals:
+      "I'd like a free 5-minute site & WhatsApp audit and to discuss the 24/7 AI Lead & Booking Engine package.",
+  },
+  {
+    id: "full-operations",
+    index: "03",
+    name: "Full Operations & Revenue Automation",
+    subtitle: "Premium · Tiers 1 & 2 included",
+    setupLabel: "Setup",
+    setupPrice: "KSh 150,000 – 300,000+",
+    retainerPrice: "KSh 50,000 – 85,000 / mo",
+    includes: [
+      "Everything in Flagship Digital Presence & AI Lead Engine",
+      "Automated invoice & receipt extraction into spreadsheets or accounting tools",
+      "M-Pesa confirmation workflows",
+      "Daily & weekly owner revenue digests",
+      "Private internal AI assistant trained on your pricing & SOPs",
+    ],
+    bestFor:
+      "Multi-branch clinics, property developers, corporate SMEs, and high-ticket safari firms.",
+    cta: "Start a Project",
+    selectOption:
+      "Full Operations & Revenue Automation (Setup KSh 150,000 – 300,000+)",
+    goals:
+      "I'd like to discuss the Full Operations & Revenue Automation package for my business.",
+  },
+];

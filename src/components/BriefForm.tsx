@@ -69,18 +69,19 @@ export function BriefForm({
           <div className="flex flex-col justify-between border-b border-[#DDD9CE] bg-[#EFECE4] p-7 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
-                06 / Book a Free Demo
+                07 / Book a Free Audit
               </p>
               <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[38px]">
-                Let&apos;s build your{" "}
+                Book your free 5-minute{" "}
                 <span className="font-serif font-normal italic text-[#0F3D3E]">
-                  next system.
+                  site &amp; WhatsApp audit.
                 </span>
               </h2>
               <p className="mt-4 text-[14.5px] leading-[1.65] text-[#454A54]">
-                Tell us what your business sells and how orders come in today.
-                We&apos;ll reply with a clear KSh quote and walk you through a
-                live demo tailored to your industry.
+                Tell us what your business sells and how enquiries come in today.
+                We&apos;ll review your website and WhatsApp response flow, reply
+                with a clear KSh quote, and walk you through a live demo tailored
+                to your industry.
               </p>
             </div>
 

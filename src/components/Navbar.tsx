@@ -6,6 +6,7 @@ import { CONTACT } from "@/data/site";
 const NAV_LINKS = [
   { href: "#work", label: "Work" },
   { href: "#services", label: "Capabilities" },
+  { href: "#packages", label: "Packages" },
   { href: "#pricing", label: "Pricing" },
   { href: "#process", label: "Process" },
   { href: "#faq", label: "FAQ" },
@@ -82,7 +83,7 @@ export function Navbar() {
             href="#brief"
             className="inline-flex h-10 items-center justify-center bg-[#111315] px-4 text-[13px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0F3D3E]"
           >
-            Start a project
+            Free audit
           </a>
         </div>
 
