@@ -6,6 +6,9 @@ interface PackagesSectionProps {
 
 export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
   return (
+    <>
+    {/* Legacy anchor: old #pricing links land on the unified packages section */}
+    <span id="pricing" aria-hidden="true" className="block" />
     <section
       id="packages"
       className="border-t border-[#DDD9CE] bg-[#F7F6F2] py-16 sm:py-24"
@@ -125,6 +128,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
         </div>
       </div>
     </section>
+    </>
   );
 }
 

@@ -1,23 +1,4 @@
-export interface PackageTier {
-  id: string;
-  index: string;
-  name: string;
-  price: string;
-  turnaround: string;
-  summary: string;
-  recommended?: boolean;
-  features: string[];
-}
 
-export interface RetainerTier {
-  id: string;
-  index: string;
-  name: string;
-  price: string;
-  summary: string;
-  recommended?: boolean;
-  features: string[];
-}
 
 export interface CaseStudyScreen {
   id: string;
@@ -28,15 +9,6 @@ export interface CaseStudyScreen {
   image: string;
   liveUrl: string;
   liveLabel: string;
-}
-
-export interface EstimatorOption {
-  id: string;
-  label: string;
-  detail: string;
-  minAdd: number;
-  maxAdd: number;
-  tierWeight: 1 | 2 | 3;
 }
 
 export const CONTACT = {
@@ -153,146 +125,6 @@ export const CASE_STUDY_SCREENS: CaseStudyScreen[] = [
   },
 ];
 
-export const PACKAGES: PackageTier[] = [
-  {
-    id: "starter",
-    index: "01",
-    name: "Starter",
-    price: "KSh 15,000 – 25,000",
-    turnaround: "7-day turnaround",
-    summary:
-      "A sharp, mobile-first business presence engineered to turn Nairobi visitors into WhatsApp enquiries.",
-    features: [
-      "Mobile-first landing page or 3–5 page business site",
-      "WhatsApp click-to-order / booking integration",
-      "Google Maps embed & local Nairobi SEO setup",
-      "Fast global hosting on Vercel Edge",
-      "Delivered and live within 7 days",
-    ],
-  },
-  {
-    id: "professional",
-    index: "02",
-    name: "Professional",
-    price: "KSh 30,000 – 55,000",
-    turnaround: "10–14 days",
-    recommended: true,
-    summary:
-      "Full website plus live database, admin panel, and automated order workflows so nothing slips through the cracks.",
-    features: [
-      "Custom multi-page website tailored to your brand",
-      "Live Supabase Postgres database for orders & leads",
-      "Customer self-serve order / booking tracker",
-      "Private Admin dashboard & Google Sheets / Gmail n8n alerts",
-      "AI Sales Assistant setup add-on available (+KSh 15,000, paired with Growth + AI)",
-    ],
-  },
-  {
-    id: "premium-ai",
-    index: "03",
-    name: "Premium + AI",
-    price: "KSh 60,000 – 100,000+",
-    turnaround: "2–3 weeks",
-    summary:
-      "Category-leading digital flagship with interactive 3D visuals, a 24/7 multilingual AI agent, and bespoke operations automations.",
-    features: [
-      "Everything in Professional included",
-      "Interactive 3D product showcases built in Three.js",
-      "Full 24/7 AI Sales & Support Agent + workflows built in (paired with Pro Ops + AI)",
-      "Automated daily digests & rider / staff run sheets",
-      "Bespoke n8n workflow & M-Pesa-ready integrations",
-    ],
-  },
-];
-
-export const RETAINERS: RetainerTier[] = [
-  {
-    id: "care-starter",
-    index: "01",
-    name: "Starter Care",
-    price: "KSh 3,500 / mo",
-    summary:
-      "Website hosting, uptime monitoring, backups, and minor text or price updates.",
-    features: [
-      "Managed Vercel hosting & SSL",
-      "Uptime monitoring & regular backups",
-      "Minor text, image, or price updates each month",
-    ],
-  },
-  {
-    id: "care-growth",
-    index: "02",
-    name: "Growth + AI",
-    price: "KSh 8,500 – 12,000 / mo",
-    recommended: true,
-    summary:
-      "Website care plus a 24/7 AI sales assistant up to 1,000 chats/mo (English & Swahili), monthly retraining, and automated order alerts.",
-    features: [
-      "Everything in Starter Care included",
-      "24/7 AI sales assistant up to 1,000 chats/mo (English & Swahili)",
-      "Monthly product & price retraining",
-      "Automated Google Sheets & Gmail order alerts",
-    ],
-  },
-  {
-    id: "care-pro-ops",
-    index: "03",
-    name: "Pro Ops + AI",
-    price: "KSh 18,000 – 25,000 / mo",
-    summary:
-      "High-volume AI & multi-workflow operations built for busy Kenyan SMEs scaling across WhatsApp and web.",
-    features: [
-      "Up to 3,000 – 5,000 AI chats/mo included",
-      "Multiple n8n workflows (orders, follow-ups, daily digests)",
-      "WhatsApp & web AI sales assistant",
-      "Priority Nairobi engineering support",
-    ],
-  },
-];
-
-export const ESTIMATOR_OPTIONS: EstimatorOption[] = [
-  {
-    id: "site",
-    label: "Custom Business Website (3–5+ pages)",
-    detail: "Mobile-first Next.js design, WhatsApp CTA, SEO & Vercel hosting",
-    minAdd: 15000,
-    maxAdd: 25000,
-    tierWeight: 1,
-  },
-  {
-    id: "db-admin",
-    label: "Supabase Database + Admin & Order Tracker",
-    detail: "Live order capture, customer lookup page & private staff dashboard",
-    minAdd: 15000,
-    maxAdd: 20000,
-    tierWeight: 2,
-  },
-  {
-    id: "n8n-alerts",
-    label: "n8n Google Sheets & Gmail Order Alerts",
-    detail: "Every new order logged to Sheets and emailed instantly",
-    minAdd: 8000,
-    maxAdd: 12000,
-    tierWeight: 2,
-  },
-  {
-    id: "three-d",
-    label: "Interactive 3D Product Showcase (Three.js)",
-    detail: "Rotatable 3D models tailored to your flagship products",
-    minAdd: 18000,
-    maxAdd: 28000,
-    tierWeight: 3,
-  },
-  {
-    id: "ai-agent",
-    label: "24/7 AI Sales Agent (English / Swahili / Sheng)",
-    detail: "Gemini + n8n assistant trained on your prices & delivery areas",
-    minAdd: 18000,
-    maxAdd: 25000,
-    tierWeight: 3,
-  },
-];
-
 export const PROCESS_STEPS = [
   {
     index: "01",
@@ -337,10 +169,6 @@ export const BUSINESS_TYPES = [
 ];
 
 export const PACKAGE_SELECT_OPTIONS = [
-  "Starter (KSh 15,000 – 25,000)",
-  "Professional (KSh 30,000 – 55,000)",
-  "Premium + AI (KSh 60,000 – 100,000+)",
-  "Monthly Care + AI (KSh 3,500 – 25,000/mo)",
   "Flagship Digital Presence (Setup KSh 65,000 – 120,000)",
   "24/7 AI Lead & Booking Engine (Setup KSh 45,000 – 90,000)",
   "Full Operations & Revenue Automation (Setup KSh 150,000 – 300,000+)",
@@ -359,7 +187,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "launch-speed",
     question: "How fast can you launch my website or AI system?",
     answer:
-      "Starter websites launch within 7 days. Professional builds (custom multi-page site, Supabase database, Admin dashboard, and n8n Google Sheets/Gmail alerts) take 10–14 days. Premium + AI flagship systems take 2–3 weeks depending on bespoke workflow integrations.",
+      "Timelines depend on the package. A Flagship Digital Presence website with its live operations desk typically launches within 2–3 weeks. For the 24/7 AI Lead & Booking Engine and Full Operations & Revenue Automation, we confirm the exact launch date during your free 5-minute site & WhatsApp audit.",
   },
   {
     id: "payments",
@@ -377,7 +205,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "ai-limits",
     question: "How do AI chat limits and overages work?",
     answer:
-      "Growth + AI (KSh 8,500 – 12,000/mo) covers up to 1,000 English & Swahili AI chats per month. Pro Ops + AI (KSh 18,000 – 25,000/mo) covers 3,000–5,000 chats/mo plus multiple n8n workflows. Extra volume is KSh 2,500 per additional 1,000 chats, or you can connect your own API key for high-volume teams.",
+      "AI usage is included in your monthly care retainer: KSh 10,000 – 15,000 / mo for Flagship Digital Presence (including the on-site AI concierge), KSh 25,000 – 45,000 / mo for the 24/7 AI Lead & Booking Engine, and KSh 50,000 – 85,000 / mo for Full Operations & Revenue Automation. We confirm your expected chat volume during the free audit, and high-volume teams can connect their own AI API key.",
   },
   {
     id: "self-updates",

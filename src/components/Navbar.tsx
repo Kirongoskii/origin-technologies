@@ -6,8 +6,7 @@ import { CONTACT } from "@/data/site";
 const NAV_LINKS = [
   { href: "#work", label: "Work" },
   { href: "#services", label: "Capabilities" },
-  { href: "#packages", label: "Packages" },
-  { href: "#pricing", label: "Pricing" },
+  { href: "#packages", label: "Packages & Pricing" },
   { href: "#process", label: "Process" },
   { href: "#faq", label: "FAQ" },
 ];

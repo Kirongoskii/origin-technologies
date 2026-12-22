@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { CaseStudy } from "@/components/CaseStudy";
-import { PricingSection } from "@/components/PricingSection";
 import { PackagesSection } from "@/components/PackagesSection";
 import { FaqSection } from "@/components/FaqSection";
 import { BriefForm } from "@/components/BriefForm";
@@ -321,9 +320,6 @@ export function AgencyPage() {
         {/* 03 / PACKAGES & INVESTMENT */}
         <PackagesSection onSelectScope={handleSelectScope} />
 
-        {/* 04 / PRICING & INTERACTIVE SCOPE ESTIMATOR */}
-        <PricingSection onSelectScope={handleSelectScope} />
-
         {/* 04 / PROCESS */}
         <section
           id="process"
@@ -333,7 +329,7 @@ export function AgencyPage() {
             <div className="reveal flex flex-col justify-between gap-4 border-b border-[#D5D0C3] pb-8 md:flex-row md:items-end">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
-                  05 / How We Work
+                  04 / How We Work
                 </p>
                 <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[40px]">
                   From first call to{" "}
