@@ -1,0 +1,87 @@
+{
+  "name": "Origin Technologies — Agency Lead Alert (Website Brief → Gmail)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "origin-agency-lead",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4a00-9000-originagency01",
+      "name": "Website Brief Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "origin-agency-lead"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Formats the Origin Technologies website brief into a Kenyan owner alert email.\nconst raw = $input.first().json;\nconst b = raw.body && typeof raw.body === 'object' ? raw.body : raw;\n\nconst goals = Array.isArray(b.goals) ? b.goals : (b.goals ? [String(b.goals)] : []);\nconst esc = (v) => String(v ?? '—').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n\nconst receivedEat = b.received_at_eat || new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Nairobi', dateStyle: 'medium', timeStyle: 'short' }).format(new Date());\nconst ref = b.reference_code || 'ORG-UNKNOWN';\nconst phoneDigits = String(b.phone || '').replace(/\\D/g, '').replace(/^0/, '254');\nconst waLink = phoneDigits ? `https://wa.me/${phoneDigits}` : '';\n\nconst rows = [\n  ['Reference', ref],\n  ['Name', b.name],\n  ['Business', b.company],\n  ['Business type', b.business_type],\n  ['Email', b.email],\n  ['Phone / WhatsApp', b.phone],\n  ['Package', b.package_tier],\n  ['Budget', b.budget_range],\n  ['Goals', goals.join(' · ')],\n  ['Message', b.message],\n  ['Source page', b.source_page],\n  ['Received (EAT)', receivedEat],\n];\n\nconst html = `\n<div style=\"font-family:Arial,Helvetica,sans-serif;max-width:620px;margin:0 auto;border:1px solid #DDD9CE;background:#F7F6F2;color:#111315\">\n  <div style=\"background:#0F3D3E;color:#F7F6F2;padding:18px 22px\">\n    <div style=\"font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.8\">Origin Technologies · New Website Lead</div>\n    <div style=\"font-size:22px;font-weight:600;margin-top:4px\">${esc(b.name)} — ${esc(b.company || 'New enquiry')}</div>\n  </div>\n  <table style=\"width:100%;border-collapse:collapse;background:#fff\">\n    ${rows.map(([k, v]) => `<tr><td style=\"padding:10px 22px;border-bottom:1px solid #ECE9E0;font-size:12px;color:#535862;width:150px;text-transform:uppercase;letter-spacing:1px\">${esc(k)}</td><td style=\"padding:10px 22px;border-bottom:1px solid #ECE9E0;font-size:14px\">${esc(v)}</td></tr>`).join('')}\n  </table>\n  <div style=\"padding:16px 22px;font-size:13px\">\n    ${b.email ? `<a href=\"mailto:${esc(b.email)}\" style=\"color:#0F3D3E\">Reply by email</a>` : ''}\n    ${waLink ? ` &nbsp;·&nbsp; <a href=\"${waLink}\" style=\"color:#0F3D3E\">Reply on WhatsApp</a>` : ''}\n  </div>\n</div>`;\n\nconst text = rows.map(([k, v]) => `${k}: ${v ?? '—'}`).join('\\n');\n\nreturn [{\n  json: {\n    reference_code: ref,\n    subject: `[Origin Lead ${ref}] ${b.name || 'New enquiry'}${b.company ? ' — ' + b.company : ''}${b.package_tier ? ' · ' + b.package_tier : ''}`,\n    html,\n    text,\n    reply_to: b.email || '',\n  }\n}];"
+      },
+      "id": "a1b2c3d4-0002-4a00-9000-originagency02",
+      "name": "Format Kenyan Lead Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "kirongobusiness@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "={{ $json.reply_to }}"
+        }
+      },
+      "id": "a1b2c3d4-0003-4a00-9000-originagency03",
+      "name": "Gmail Owner Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Website Brief Webhook": {
+      "main": [
+        [
+          {
+            "node": "Format Kenyan Lead Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Kenyan Lead Brief": {
+      "main": [
+        [
+          {
+            "node": "Gmail Owner Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Nairobi"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

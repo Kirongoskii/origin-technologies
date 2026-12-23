@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { SiteFooter } from "@/components/SiteFooter";
+import { AgentSandbox } from "@/components/AgentSandbox";
 import { CONTACT, SERVICE_PACKAGES } from "@/data/site";
 import {
   AGENT_PLAYBOOKS,
@@ -433,6 +434,9 @@ export function AutomationsPage() {
             </div>
           </div>
         </section>
+
+        {/* LIVE DEMO — INTERACTIVE AI EMPLOYEE SANDBOX */}
+        <AgentSandbox />
 
         {/* CHAPTER 02 — BUSINESS WORKFLOWS (WARM PAPER) */}
         <section

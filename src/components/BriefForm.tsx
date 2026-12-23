@@ -24,15 +24,21 @@ export function BriefForm({
   const [name, setName] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [referenceCode, setReferenceCode] = useState("");
   const [copied, setCopied] = useState(false);
 
   const buildBriefText = () => {
     const lines = [
       "Hello Origin Technologies, I'd like to book a free demo / start a project:",
+      ...(referenceCode ? [`• Reference: ${referenceCode}`] : []),
       `• Name: ${name || "Not provided"}`,
       `• Business: ${businessName || "Not provided"} (${businessType})`,
       `• Phone / WhatsApp: ${phone || "Not provided"}`,
+      `• Email: ${email || "Not provided"}`,
       `• Package: ${selectedPackage}`,
       `• Project Goals: ${goals || "Looking for a website & workflow demo."}`,
     ];
@@ -46,9 +52,57 @@ export function BriefForm({
     `Project Brief — ${businessName || name || "New Kenyan SME Enquiry"}`
   )}&body=${encodeURIComponent(buildBriefText())}`;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (sending) return;
+    const honeypot =
+      (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)
+        ?.value ?? "";
+    setSending(true);
+    setSubmitError("");
+    try {
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          company: businessName,
+          email,
+          phone,
+          business_type: businessType,
+          package_tier: selectedPackage,
+          goals: goals ? [goals] : [],
+          message: goals || "",
+          source_page:
+            typeof window !== "undefined"
+              ? window.location.pathname + window.location.search
+              : "/",
+          website: honeypot,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        reference_code?: string;
+        error?: string;
+      };
+      if (res.ok && data.ok && data.reference_code) {
+        setReferenceCode(data.reference_code);
+      } else {
+        setReferenceCode("");
+        setSubmitError(
+          data.error ||
+            "We couldn't save your brief online just now. You can still send it below on WhatsApp or email."
+        );
+      }
+    } catch {
+      setReferenceCode("");
+      setSubmitError(
+        "Network issue while saving your brief. You can still send it below on WhatsApp or email."
+      );
+    } finally {
+      setSending(false);
+      setSubmitted(true);
+    }
   };
 
   const handleCopy = async () => {
@@ -129,6 +183,10 @@ export function BriefForm({
           <div className="p-7 sm:p-10 lg:col-span-7">
             {!submitted ? (
               <form onSubmit={handleSubmit} className="space-y-5">
+                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                  <label htmlFor="brief-website">Website</label>
+                  <input id="brief-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -231,6 +289,25 @@ export function BriefForm({
 
                 <div>
                   <label
+                    htmlFor="client-email"
+                    className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                  >
+                    Email Address *
+                  </label>
+                  <input
+                    id="client-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="e.g. grace@business.co.ke"
+                    className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] placeholder:text-[#989DA6] focus:border-[#0F3D3E] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
                     htmlFor="project-goals"
                     className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
                   >
@@ -249,29 +326,62 @@ export function BriefForm({
                 <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
                   <button
                     type="submit"
-                    className="inline-flex h-12 items-center justify-center bg-[#0F3D3E] px-6 text-[14px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0A2B2C]"
+                    disabled={sending}
+                    className="inline-flex h-12 disabled:cursor-wait disabled:opacity-70 items-center justify-center bg-[#0F3D3E] px-6 text-[14px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0A2B2C]"
                   >
-                    Prepare Brief &amp; Send →
+                    {sending ? "Sending brief…" : "Send Brief & Get Reference →"}
                   </button>
                   <span className="text-[12.5px] text-[#6B7280]">
-                    Generates a pre-filled WhatsApp &amp; Email brief instantly.
+                    Saved securely to our studio pipeline with a reference code.
                   </span>
                 </div>
               </form>
             ) : (
               <div className="space-y-6">
-                <div className="border-l-2 border-[#0F3D3E] bg-[#F7F6F2] p-5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0F3D3E]">
-                    Brief Ready to Send
-                  </p>
-                  <h3 className="mt-1.5 text-[20px] font-semibold text-[#111315]">
-                    Thanks, {name}. Send your brief in one tap:
-                  </h3>
-                  <p className="mt-1 text-[13.5px] text-[#535862]">
-                    Choose WhatsApp for the fastest response from our Nairobi
-                    team, or send via email.
-                  </p>
-                </div>
+                {referenceCode ? (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="border-l-2 border-[#0F3D3E] bg-[#F7F6F2] p-5"
+                  >
+                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0F3D3E]">
+                      Brief Received · Saved to Studio Pipeline
+                    </p>
+                    <h3 className="mt-1.5 text-[20px] font-semibold text-[#111315]">
+                      Thanks, {name}. Your audit request is in.
+                    </h3>
+                    <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-[#DDD9CE] pt-3">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#535862]">
+                        Reference
+                      </span>
+                      <span
+                        data-testid="brief-reference"
+                        className="font-mono text-[20px] font-medium tracking-[0.04em] text-[#0F3D3E]"
+                      >
+                        {referenceCode}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-[13.5px] text-[#535862]">
+                      Keep this reference for follow-ups. Want a faster reply?
+                      Send the same brief on WhatsApp below.
+                    </p>
+                  </div>
+                ) : (
+                  <div
+                    role="alert"
+                    className="border-l-2 border-[#8A5A2B] bg-[#F7F6F2] p-5"
+                  >
+                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8A5A2B]">
+                      Brief Not Saved Online
+                    </p>
+                    <h3 className="mt-1.5 text-[20px] font-semibold text-[#111315]">
+                      Thanks, {name}. Send your brief in one tap:
+                    </h3>
+                    <p className="mt-1 text-[13.5px] text-[#535862]">
+                      {submitError}
+                    </p>
+                  </div>
+                )}
 
                 <pre className="whitespace-pre-wrap border border-[#DDD9CE] bg-[#FBFBF9] p-4 font-mono text-[12.5px] leading-[1.6] text-[#22262B]">
                   {buildBriefText()}
