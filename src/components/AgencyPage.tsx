@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { CaseStudy } from "@/components/CaseStudy";
 import { PackagesSection } from "@/components/PackagesSection";
 import { FaqSection } from "@/components/FaqSection";
 import { BriefForm } from "@/components/BriefForm";
+import { SiteFooter } from "@/components/SiteFooter";
 import {
   CAPABILITIES,
-  CONTACT,
-  FLAGSHIP_DEMOS,
   INDUSTRIES,
   MARQUEE_ITEMS,
   PACKAGE_SELECT_OPTIONS,
@@ -37,6 +37,47 @@ const HERO_PREVIEWS = [
   },
 ];
 
+const PACKAGE_QUERY_MAP: Record<string, { option: string; goals: string }> = {
+  flagship: {
+    option: PACKAGE_SELECT_OPTIONS[0],
+    goals:
+      "Interested in a Flagship Digital Presence website with a live operations desk and on-site AI concierge.",
+  },
+  "ai-engine": {
+    option: PACKAGE_SELECT_OPTIONS[1],
+    goals:
+      "Interested in the 24/7 AI Lead & Booking Engine (WhatsApp/Telegram bilingual AI employee, n8n alerts, and 7:00 PM EAT daily owner digest).",
+  },
+  "full-operations": {
+    option: PACKAGE_SELECT_OPTIONS[2],
+    goals:
+      "Interested in Full Operations & Revenue Automation (flagship website, custom n8n workflows, isolated AI employee, and CRM/ERP sync).",
+  },
+  audit: {
+    option: PACKAGE_SELECT_OPTIONS[3],
+    goals:
+      "I'd like a free 5-minute audit of my website, WhatsApp response flow, and automation opportunities.",
+  },
+};
+
+const AUTOMATION_HIGHLIGHTS = [
+  {
+    index: "01",
+    title: "Managed AI Employees (Hermes Agent)",
+    detail: "Isolated per-client Docker containers replying 24/7 in English & Swahili on WhatsApp & Telegram.",
+  },
+  {
+    index: "02",
+    title: "Production n8n Business Workflows",
+    detail: "Instant lead intake, 24h/72h quote follow-ups, no-show reminders, and M-Pesa/order ledger sync.",
+  },
+  {
+    index: "03",
+    title: "7:00 PM EAT Daily Owner Digest",
+    detail: "Every evening, one crisp Gmail or WhatsApp brief summarizing leads, bookings, and pending actions.",
+  },
+];
+
 export function AgencyPage() {
   const [selectedPackage, setSelectedPackage] = useState(
     PACKAGE_SELECT_OPTIONS[1]
@@ -44,7 +85,19 @@ export function AgencyPage() {
   const [goals, setGoals] = useState("");
 
   useEffect(() => {
-    const elements = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+    const params = new URLSearchParams(window.location.search);
+    const pkgKey = params.get("package");
+    if (pkgKey && PACKAGE_QUERY_MAP[pkgKey]) {
+      const mapped = PACKAGE_QUERY_MAP[pkgKey];
+      queueMicrotask(() => {
+        setSelectedPackage(mapped.option);
+        setGoals(mapped.goals);
+      });
+    }
+
+    const elements = Array.from(
+      document.querySelectorAll<HTMLElement>(".reveal")
+    );
     if (!elements.length) return;
 
     const observer = new IntersectionObserver(
@@ -83,7 +136,7 @@ export function AgencyPage() {
 
       <main>
         {/* HERO — Asymmetric Editorial Composition */}
-        <section className="mx-auto max-w-[1240px] px-5 pt-6 pb-10 sm:px-8 sm:pt-8 sm:pb-12">
+        <section className="mx-auto max-w-[1240px] px-5 pt-6 pb-10 sm:px-8 sm:pt-8 sm:pb-14">
           {/* Top coordinate hairline */}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#535862]">
             <span>Nairobi, Kenya · Digital Systems Studio</span>
@@ -91,7 +144,7 @@ export function AgencyPage() {
           </div>
           <div className="anim-rule h-[1px] w-full bg-[#DDD9CE]" />
 
-          <div className="mt-6 grid grid-cols-1 gap-8 lg:mt-7 lg:grid-cols-12 lg:items-start lg:gap-10">
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:mt-8 lg:grid-cols-12 lg:items-start lg:gap-10">
             {/* Left editorial copy */}
             <div className="lg:col-span-7">
               <h1 className="anim-mask-1 text-[38px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#111315] sm:text-[50px] lg:text-[58px]">
@@ -101,33 +154,31 @@ export function AgencyPage() {
                 </span>
               </h1>
 
-              <p className="anim-mask-2 mt-4 max-w-[540px] text-[15px] leading-[1.6] text-[#4A505A] sm:text-[16px]">
+              <p className="anim-mask-2 mt-4 max-w-[540px] text-[15px] leading-[1.65] text-[#4A505A] sm:text-[16px]">
                 Origin Technologies designs and engineers complete digital
                 operations for Nairobi SMEs—pairing fast Next.js websites and 3D
                 product showcases with Supabase databases, n8n automations, and
-                24/7 Swahili &amp; English AI sales assistants.
+                24/7 Swahili &amp; English AI employees.
               </p>
 
-              <div className="anim-mask-3 mt-6 flex flex-wrap items-center gap-4">
+              <div className="anim-mask-3 mt-6 flex flex-wrap items-center gap-3.5">
                 <a
                   href="#brief"
-                  className="inline-flex h-11 items-center justify-center bg-[#111315] px-6 text-[13.5px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0F3D3E]"
+                  className="inline-flex min-h-[46px] items-center justify-center bg-[#111315] px-6 text-[13.5px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0F3D3E]"
                 >
                   Book a free 5-minute audit
                 </a>
-                <a
-                  href="#work"
-                  className="inline-flex h-11 items-center justify-center border border-[#111315] px-5 text-[13.5px] font-medium text-[#111315] transition-colors hover:bg-[#111315] hover:text-[#F7F6F2]"
+                <Link
+                  href="/automations"
+                  className="inline-flex min-h-[46px] items-center justify-center border border-[#0F3D3E] bg-white px-5 text-[13.5px] font-medium text-[#0F3D3E] transition-colors hover:bg-[#0F3D3E] hover:text-[#F7F6F2]"
                 >
-                  See 8 live demos
-                </a>
+                  Business Automations →
+                </Link>
                 <a
-                  href={CONTACT.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-[12.5px] text-[#0F3D3E] underline decoration-[#0F3D3E]/40 underline-offset-4 hover:decoration-[#0F3D3E]"
+                  href="#live-demos"
+                  className="font-mono text-[12.5px] text-[#111315] underline decoration-[#111315]/30 underline-offset-4 transition-colors hover:text-[#0F3D3E] hover:decoration-[#0F3D3E]"
                 >
-                  WhatsApp {CONTACT.whatsappDisplay} ↗
+                  See 8 live demos ↓
                 </a>
               </div>
 
@@ -181,21 +232,21 @@ export function AgencyPage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/previews/mara-rift-hero.webp"
-                      alt="Mara & Rift Expeditions safari flagship built by Origin Technologies"
+                      alt="Mara & Rift Expeditions luxury safari website flagship"
                       width={1440}
                       height={760}
                       className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                 </a>
-                <div className="grid grid-cols-3 border-t border-[#E5E1D6]">
-                  {HERO_PREVIEWS.map((item, i) => (
+                <div className="grid grid-cols-3 divide-x divide-[#E5E1D6] border-t border-[#E5E1D6]">
+                  {HERO_PREVIEWS.map((item) => (
                     <a
-                      key={item.url}
+                      key={item.name}
                       href={item.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group block min-w-0 p-2 ${i > 0 ? "border-l border-[#E5E1D6]" : ""}`}
+                      className="group block p-2 transition-colors hover:bg-[#FAF9F6]"
                     >
                       <div className="aspect-[1440/760] w-full overflow-hidden bg-[#0B0D10]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -247,7 +298,10 @@ export function AgencyPage() {
         </div>
 
         {/* 01 / CAPABILITIES */}
-        <section id="services" className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24">
+        <section
+          id="services"
+          className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24"
+        >
           <div className="reveal flex flex-col justify-between gap-6 border-b border-[#DDD9CE] pb-8 lg:flex-row lg:items-end">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
@@ -268,39 +322,124 @@ export function AgencyPage() {
           </div>
 
           <div className="reveal mt-10 grid grid-cols-1 border-t border-l border-[#DDD9CE] md:grid-cols-3">
-            {CAPABILITIES.map((cap) => (
-              <div
-                key={cap.index}
-                className="flex flex-col justify-between border-r border-b border-[#DDD9CE] bg-white p-7 sm:p-8"
-              >
-                <div>
-                  <span className="font-mono text-[12px] text-[#0F3D3E]">
-                    {cap.index}
-                  </span>
-                  <h3 className="mt-4 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#111315]">
-                    {cap.title}
-                  </h3>
-                  <p className="mt-3 text-[14px] leading-[1.65] text-[#535862]">
-                    {cap.description}
-                  </p>
-                </div>
+            {CAPABILITIES.map((cap) => {
+              const deepLink =
+                cap.index === "02"
+                  ? { href: "/automations#workflows", label: "Explore n8n workflows" }
+                  : cap.index === "03"
+                    ? { href: "/automations#ai-agents", label: "Explore Managed AI Agents" }
+                    : { href: "#live-demos", label: "Inspect 8 live flagships" };
 
-                <ul className="mt-6 space-y-2 border-t border-[#ECE9E0] pt-5">
-                  {cap.deliverables.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-[13px] leading-[1.5] text-[#22262B]"
-                    >
+              return (
+                <div
+                  key={cap.index}
+                  className="group flex flex-col justify-between border-r border-b border-[#DDD9CE] bg-white p-7 transition-colors hover:bg-[#FCFBF8] sm:p-8"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-[12px] text-[#0F3D3E]">
+                        {cap.index}
+                      </span>
                       <span
                         aria-hidden="true"
-                        className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#111315]"
+                        className="h-[1px] w-8 bg-[#DDD9CE] transition-all duration-300 group-hover:w-12 group-hover:bg-[#0F3D3E]"
                       />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                    </div>
+                    <h3 className="mt-4 text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#111315]">
+                      {cap.title}
+                    </h3>
+                    <p className="mt-3 text-[14px] leading-[1.65] text-[#535862]">
+                      {cap.description}
+                    </p>
+                  </div>
+
+                  <div>
+                    <ul className="mt-6 space-y-2 border-t border-[#ECE9E0] pt-5">
+                      {cap.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-[13px] leading-[1.5] text-[#22262B]"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#111315]"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-5 border-t border-[#ECE9E0] pt-4">
+                      <Link
+                        href={deepLink.href}
+                        className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#0F3D3E] transition-colors hover:text-[#111315]"
+                      >
+                        <span>{deepLink.label}</span>
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Dedicated Business Automations & AI Agents Editorial Bridge */}
+          <div className="reveal mt-10 grid grid-cols-1 border border-[#272B33] bg-[#16191E] text-[#F7F6F2] lg:grid-cols-12">
+            <div className="flex flex-col justify-between border-b border-[#272B33] p-7 sm:p-9 lg:col-span-6 lg:border-r lg:border-b-0">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8FB5B0]">
+                  Dedicated Practice · Business Automations
+                </p>
+                <h3 className="mt-3 text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#F7F6F2] sm:text-[32px]">
+                  Already have a website? Add{" "}
+                  <span className="font-serif font-normal italic text-[#C5C9D0]">
+                    workflows &amp; 24/7 AI employees.
+                  </span>
+                </h3>
+                <p className="mt-3 max-w-[480px] text-[14px] leading-[1.65] text-[#A6AEB9]">
+                  Explore our dedicated Business Automations practice—isolated
+                  Hermes AI agents for WhatsApp &amp; Telegram, interactive
+                  sector playbooks, and production n8n pipelines built for
+                  Nairobi teams.
+                </p>
               </div>
-            ))}
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/automations"
+                  className="inline-flex min-h-[46px] items-center justify-center bg-[#F7F6F2] px-6 text-[13.5px] font-medium text-[#111315] transition-colors hover:bg-[#8FB5B0]"
+                >
+                  Explore Business Automations →
+                </Link>
+                <Link
+                  href="/automations#workflows"
+                  className="font-mono text-[12px] text-[#C5C9D0] underline decoration-[#C5C9D0]/40 underline-offset-4 hover:text-white"
+                >
+                  View n8n pipelines
+                </Link>
+              </div>
+            </div>
+
+            <div className="divide-y divide-[#272B33] lg:col-span-6">
+              {AUTOMATION_HIGHLIGHTS.map((item) => (
+                <div
+                  key={item.index}
+                  className="flex items-start gap-4 p-6 sm:px-8 sm:py-6"
+                >
+                  <span className="mt-0.5 font-mono text-[11.5px] text-[#8FB5B0]">
+                    {item.index}
+                  </span>
+                  <div>
+                    <h4 className="text-[15.5px] font-semibold tracking-[-0.015em] text-[#F7F6F2]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-1 text-[13.5px] leading-[1.6] text-[#A6AEB9]">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Industries strip */}
@@ -369,7 +508,8 @@ export function AgencyPage() {
         {/* 05 / COMMON QUESTIONS */}
         <FaqSection />
 
-        {/* 06 / BRIEF FORM */}
+        {/* 06 / BRIEF FORM (also reachable via /#contact) */}
+        <span id="contact" aria-hidden="true" className="block" />
         <BriefForm
           selectedPackage={selectedPackage}
           onPackageChange={setSelectedPackage}
@@ -378,82 +518,7 @@ export function AgencyPage() {
         />
       </main>
 
-      {/* FOOTER */}
-      <footer className="border-t border-[#23272F] bg-[#111315] py-12 text-[#F7F6F2]">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 gap-8 border-b border-[#23272F] pb-10 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <div className="flex items-center gap-3">
-                <span className="flex h-6 w-6 items-center justify-center border border-[#F7F6F2] bg-[#F7F6F2] text-[11px] font-semibold text-[#111315]">
-                  O
-                </span>
-                <span className="text-[15px] font-semibold tracking-[-0.015em]">
-                  Origin Technologies
-                </span>
-              </div>
-              <p className="mt-3 max-w-[340px] text-[13.5px] leading-[1.6] text-[#9BA3AE]">
-                Nairobi digital studio building websites, interactive 3D
-                experiences, business workflows, and AI agents for Kenyan SMEs.
-              </p>
-            </div>
-
-            <div className="md:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7F8794]">
-                Live Showcase · 08 Flagships
-              </p>
-              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[13.5px] text-[#C5C9D0] md:grid-cols-2">
-                {FLAGSHIP_DEMOS.map((demo) => (
-                  <li key={demo.id} className="flex gap-2">
-                    <span className="pt-[3px] font-mono text-[10.5px] text-[#7F8794]">
-                      {demo.index}
-                    </span>
-                    <a
-                      href={demo.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-white"
-                    >
-                      {demo.name}&nbsp;↗
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="md:col-span-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7F8794]">
-                Contact Nairobi Studio
-              </p>
-              <ul className="mt-3 space-y-2 font-mono text-[13px] text-[#C5C9D0]">
-                <li>
-                  <a
-                    href={CONTACT.whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    WhatsApp: {CONTACT.whatsappDisplay}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${CONTACT.email}`}
-                    className="hover:text-white"
-                  >
-                    {CONTACT.email}
-                  </a>
-                </li>
-                <li className="text-[#7F8794]">Nairobi, Kenya (EAT)</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-col justify-between gap-2 text-[12px] text-[#7F8794] sm:flex-row">
-            <p>© 2026 Origin Technologies. All rights reserved.</p>
-            <p className="font-mono">Built in Nairobi · Powered by Next.js &amp; Vercel</p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

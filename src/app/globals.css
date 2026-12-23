@@ -76,6 +76,30 @@ body {
   }
 }
 
+@keyframes signalPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes flowArrow {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(3px);
+    opacity: 1;
+  }
+}
+
 .anim-mask-1 {
   animation: maskReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
 }
@@ -105,6 +129,14 @@ body {
 
 .subtle-drift {
   animation: subtleFloat 7s ease-in-out infinite;
+}
+
+.signal-dot {
+  animation: signalPulse 2.4s ease-in-out infinite;
+}
+
+.flow-arrow {
+  animation: flowArrow 2.2s ease-in-out infinite;
 }
 
 .reveal {
