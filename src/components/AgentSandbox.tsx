@@ -563,7 +563,7 @@ function InspectorBlock({
       <div className="flex items-start justify-between gap-3">
         <p className="flex min-w-0 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#C5C9D0]">
           <span className="text-[#8FB5B0]">{index}</span>
-          <span className="truncate">{title}</span>
+          <span className="break-words">{title}</span>
         </p>
         <span
           className={`shrink-0 font-mono text-[10.5px] ${
