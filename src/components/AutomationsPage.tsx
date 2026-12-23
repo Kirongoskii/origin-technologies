@@ -53,7 +53,7 @@ export function AutomationsPage() {
       : AUTOMATION_WORKFLOWS.filter((wf) => wf.category === activeCategory);
 
   const automationPackages = SERVICE_PACKAGES.filter(
-    (pkg) => pkg.id === "ai-booking-engine" || pkg.id === "full-operations"
+    (pkg) => pkg.id === "ai-lead-engine" || pkg.id === "full-operations"
   );
 
   useEffect(() => {
@@ -656,7 +656,7 @@ export function AutomationsPage() {
             <div className="reveal mt-10 grid grid-cols-1 border-t border-l border-[#DDD9CE] lg:grid-cols-2">
               {automationPackages.map((pkg) => {
                 const queryKey =
-                  pkg.id === "ai-booking-engine"
+                  pkg.id === "ai-lead-engine"
                     ? "ai-engine"
                     : "full-operations";
                 return (
