@@ -174,7 +174,7 @@ export function BeforeAfterJourney({ onSelectScope }: BeforeAfterJourneyProps) {
                           </p>
                         </div>
                         <div className="border border-[#2A595B] bg-[#0F3D3E]/45 px-3 py-2 font-mono text-[10.5px] text-[#E6F2F0]">
-                          ✓ 9:04 PM · Slot booked &amp; saved to Supabase (#BK-904)
+                          ✓ 9:04 PM · Slot booked &amp; saved to your database (#BK-904)
                         </div>
                       </div>
                     </div>
@@ -209,7 +209,7 @@ export function BeforeAfterJourney({ onSelectScope }: BeforeAfterJourneyProps) {
                       <li className="flex items-start gap-2.5">
                         <span className="font-mono text-[#D4B475]">03</span>
                         <span>
-                          Booking appears in Supabase and your 7:00 PM EAT owner
+                          Booking appears in your database and your 7:00 PM EAT owner
                           digest.
                         </span>
                       </li>
@@ -440,7 +440,7 @@ export function BeforeAfterJourney({ onSelectScope }: BeforeAfterJourneyProps) {
                     Bilingual AI qualifies
                   </h3>
                   <p className="mt-1.5 text-[13px] leading-[1.55] text-[#A6AEB9]">
-                    Your isolated Hermes AI Employee replies in English or
+                    Your private AI employee replies in English or
                     Swahili using your real price list.
                   </p>
                 </div>
@@ -448,7 +448,7 @@ export function BeforeAfterJourney({ onSelectScope }: BeforeAfterJourneyProps) {
                   &ldquo;Karibu! Whitening ni KSh 18,000. Friday 2:30 PM &amp;
                   4:00 PM ziko open—nikuwekee gani?&rdquo;
                   <span className="mt-1.5 block font-mono text-[10px] text-[#8FB5B0]">
-                    Hermes Agent · Isolated Docker
+                    AI Employee · Private Server
                   </span>
                 </div>
               </article>
@@ -468,10 +468,10 @@ export function BeforeAfterJourney({ onSelectScope }: BeforeAfterJourneyProps) {
                     </span>
                   </div>
                   <h3 className="mt-4 text-[17px] font-semibold tracking-[-0.015em] text-[#F7F6F2]">
-                    Booking locked in Supabase
+                    Booking saved to your database
                   </h3>
                   <p className="mt-1.5 text-[13px] leading-[1.55] text-[#A6AEB9]">
-                    n8n writes the confirmed slot to Postgres and schedules a
+                    An automated workflow saves the confirmed slot to your database and schedules a
                     morning reminder.
                   </p>
                 </div>
@@ -555,7 +555,7 @@ export function BeforeAfterJourney({ onSelectScope }: BeforeAfterJourneyProps) {
               onClick={() =>
                 onSelectScope(
                   PACKAGE_SELECT_OPTIONS[1],
-                  "I'd like to set up a 24/7 bilingual WhatsApp AI Employee, Supabase booking capture, and the 7:00 PM EAT daily owner digest."
+                  "I'd like to set up a 24/7 bilingual WhatsApp AI Employee, database booking capture, and the 7:00 PM EAT daily owner digest."
                 )
               }
               className="inline-flex min-h-[46px] items-center justify-center bg-[#0F3D3E] px-6 text-[13.5px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#165456]"

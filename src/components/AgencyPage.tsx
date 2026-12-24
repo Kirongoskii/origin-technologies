@@ -51,17 +51,17 @@ const PACKAGE_QUERY_MAP: Record<string, { option: string; goals: string }> = {
   "ai-engine": {
     option: PACKAGE_SELECT_OPTIONS[1],
     goals:
-      "Interested in the 24/7 AI Lead & Booking Engine (WhatsApp/Telegram bilingual AI employee, n8n alerts, and 7:00 PM EAT daily owner digest).",
+      "Interested in the 24/7 AI Lead & Booking Engine (WhatsApp/Telegram bilingual AI employee, instant alerts, and 7:00 PM EAT daily owner digest).",
   },
   "full-operations": {
     option: PACKAGE_SELECT_OPTIONS[2],
     goals:
-      "Interested in Full Operations & Revenue Automation (flagship website, custom n8n workflows, isolated AI employee, and CRM/ERP sync).",
+      "Interested in Full Operations & Revenue Automation (flagship website, custom automated workflows, a private AI employee, and your customer & accounting records kept in sync).",
   },
   payguard: {
     option: PACKAGE_SELECT_OPTIONS[2],
     goals:
-      "Interested in Origin PayGuard (callback-verified M-Pesa Till receipts, locked void approvals, and WhatsApp rogue-number alerts) as an add-on or custom engagement.",
+      "Interested in Origin PayGuard (M-Pesa Till receipts confirmed directly by Safaricom, locked void approvals, and WhatsApp rogue-number alerts) as an add-on or custom engagement.",
   },
   audit: {
     option: PACKAGE_SELECT_OPTIONS[3],
@@ -73,13 +73,13 @@ const PACKAGE_QUERY_MAP: Record<string, { option: string; goals: string }> = {
 const AUTOMATION_HIGHLIGHTS = [
   {
     index: "01",
-    title: "Managed AI Employees (Hermes Agent)",
-    detail: "Isolated per-client Docker containers replying 24/7 in English & Swahili on WhatsApp & Telegram.",
+    title: "Managed AI Employees",
+    detail: "A private, dedicated setup for each business, replying 24/7 in English & Swahili on WhatsApp & Telegram.",
   },
   {
     index: "02",
-    title: "Production n8n Business Workflows",
-    detail: "Instant lead intake, 24h/72h quote follow-ups, no-show reminders, and M-Pesa/order ledger sync.",
+    title: "Automated Business Workflows",
+    detail: "Instant lead intake, 24h/72h quote follow-ups, no-show reminders, and M-Pesa/order records kept up to date.",
   },
   {
     index: "03",
@@ -353,7 +353,7 @@ export function AgencyPage() {
             {CAPABILITIES.map((cap) => {
               const deepLink =
                 cap.index === "02"
-                  ? { href: "/automations#workflows", label: "Explore n8n workflows" }
+                  ? { href: "/automations#workflows", label: "Explore workflows" }
                   : cap.index === "03"
                     ? { href: "/automations#ai-agents", label: "Explore Managed AI Agents" }
                     : { href: "#live-demos", label: "Inspect 8 live flagships" };
@@ -426,9 +426,9 @@ export function AgencyPage() {
                   </span>
                 </h3>
                 <p className="mt-3 max-w-[480px] text-[14px] leading-[1.65] text-[#A6AEB9]">
-                  Explore our dedicated Business Automations practice—isolated
-                  Hermes AI agents for WhatsApp &amp; Telegram, interactive
-                  sector playbooks, and production n8n pipelines built for
+                  Explore our dedicated Business Automations practice—private
+                  AI employees for WhatsApp &amp; Telegram, interactive
+                  sector playbooks, and automated business workflows built for
                   Nairobi teams.
                 </p>
               </div>
@@ -443,7 +443,7 @@ export function AgencyPage() {
                   href="/automations#workflows"
                   className="font-mono text-[12px] text-[#C5C9D0] underline decoration-[#C5C9D0]/40 underline-offset-4 hover:text-white"
                 >
-                  View n8n pipelines
+                  View workflows
                 </Link>
               </div>
             </div>

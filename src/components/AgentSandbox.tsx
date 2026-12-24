@@ -185,36 +185,53 @@ export function AgentSandbox() {
   const handoffs = history.filter((t) => t.handoff).length;
 
   const a = turn?.analysis;
-  const leadJson = a
-    ? {
-        lead_name: a.name ?? null,
-        channel: "whatsapp",
-        business: vertical.business,
-        service: a.service,
-        preferred_time: a.preferred_time,
-        ...(vertical.id === "restaurant" ? { party_size: a.party_size } : {}),
-        language_detected: a.language,
-        intent: a.intent,
-        confidence: a.confidence,
-      }
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  const leadRows: DetailRow[] | null = a
+    ? [
+        { label: "Customer", value: a.name ?? "Not given yet" },
+        { label: "Reached you via", value: "WhatsApp" },
+        { label: "Interested in", value: a.service },
+        { label: "Preferred time", value: a.preferred_time ?? "Not chosen yet" },
+        ...(vertical.id === "restaurant" && a.party_size
+          ? [{ label: "Party size", value: `${a.party_size} guests` }]
+          : []),
+        { label: "Language", value: a.language },
+        { label: "What they want", value: cap(a.intent.replace(/_/g, " ")) },
+        {
+          label: "How sure we are",
+          value:
+            a.confidence >= 0.85
+              ? "Very sure"
+              : a.confidence >= 0.6
+                ? "Fairly sure"
+                : "Needs checking",
+        },
+      ]
     : null;
 
-  const rowJson =
+  const recordRows: DetailRow[] | null =
     turn && a
-      ? {
-          id: turn.rowId,
-          customer_name: a.name ?? "WhatsApp lead",
-          service: a.service,
-          preferred_time: a.preferred_time ?? "To be confirmed",
-          status: turn.booked
-            ? "confirmed"
-            : turn.handoff
-              ? "needs_human"
-              : "lead_captured",
-          booking_ref: turn.booked ? turn.bookingRef : null,
-          source: "whatsapp_ai_agent",
-          created_at: turn.receivedAt,
-        }
+      ? [
+          { label: "Customer", value: a.name ?? "WhatsApp lead" },
+          { label: "Service", value: a.service },
+          {
+            label: "Preferred time",
+            value: a.preferred_time ?? "To be confirmed",
+          },
+          {
+            label: "Status",
+            value: turn.booked
+              ? "Confirmed"
+              : turn.handoff
+                ? "Needs your team"
+                : "Lead captured",
+          },
+          ...(turn.booked
+            ? [{ label: "Booking reference", value: turn.bookingRef }]
+            : []),
+          { label: "Source", value: "WhatsApp AI employee" },
+          { label: "Received", value: formatReceived(turn.receivedAt) },
+        ]
       : null;
 
   const stageLabel = (n: Stage, done: string, pending: string) =>
@@ -238,15 +255,15 @@ export function AgentSandbox() {
             >
               Message the AI employee yourself.{" "}
               <span className="font-serif font-normal italic text-[#0F3D3E]">
-                Watch the backend work.
+                See what happens behind the chat.
               </span>
             </h2>
           </div>
           <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-[#454A54]">
             Pick a Kenyan business, tap a test prompt or type your own message
             in English, Swahili or Sheng. The chat replies like WhatsApp while
-            the inspector shows the lead extraction, database write, owner
-            alert and evening digest updating in real time.
+            the panel beside it shows the captured lead details, the save to
+            your database, the owner alert and the evening summary updating in real time.
           </p>
         </div>
 
@@ -438,59 +455,56 @@ export function AgentSandbox() {
             <div className="flex items-center justify-between gap-3 border-b border-[#272B33] px-4 py-3 sm:px-5">
               <div>
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#8FB5B0]">
-                  Backend System Inspector
+                  Behind the Chat · Live View
                 </p>
                 <p className="mt-0.5 font-mono text-[12px] text-[#C5C9D0]">
-                  Hermes Agent → n8n → Supabase
+                  AI Employee → Automated Workflow → Your Database
                 </p>
               </div>
               <span className="border border-[#2F353E] px-2 py-1 font-mono text-[10.5px] text-[#9BA3AE]">
-                {turn ? (stage >= 4 ? "Turn complete" : "Processing…") : "Awaiting message"}
+                {turn ? (stage >= 4 ? "All done" : "Working…") : "Awaiting message"}
               </span>
             </div>
 
             <div className="flex flex-1 flex-col divide-y divide-[#23272F]">
-              {/* 1. Lead & intent */}
+              {/* 1. Captured lead details */}
               <InspectorBlock
                 index="01"
-                title="Extracted Lead & Intent"
-                status={stageLabel(1, "Extracted", "Extracting…")}
+                title="Captured Lead Details"
+                status={stageLabel(1, "Captured", "Reading…")}
                 active={stage >= 1}
               >
-                {leadJson && stage >= 1 ? (
-                  <JsonView data={leadJson} />
+                {leadRows && stage >= 1 ? (
+                  <DetailCard rows={leadRows} />
                 ) : (
-                  <Placeholder text="Send a message to see structured lead data." />
+                  <Placeholder text="Send a message to see the captured lead details." />
                 )}
               </InspectorBlock>
 
-              {/* 2. Supabase */}
+              {/* 2. Saved to database */}
               <InspectorBlock
                 index="02"
-                title={`Supabase write · ${vertical.table}`}
-                status={stageLabel(2, "INSERT ok · 201", "Writing…")}
+                title="Saved to Your Database"
+                status={stageLabel(2, "Saved", "Saving…")}
                 active={stage >= 2}
               >
-                {rowJson && stage >= 2 ? (
+                {recordRows && stage >= 2 ? (
                   <div className="sandbox-step">
                     <p className="mb-2 font-mono text-[11px] text-[#9BA3AE]">
-                      <span className="text-[#8FB5B0]">POST</span> /rest/v1/
-                      {vertical.table.replace("public.", "")}{" "}
-                      <span className="text-[#C5C9D0]">Prefer: return=representation</span>
+                      <span className="text-[#8FB5B0]">✓</span> New customer
+                      record added to {vertical.business}&apos;s database
                     </p>
-                    <JsonView data={rowJson} />
+                    <DetailCard rows={recordRows} />
                   </div>
                 ) : (
-                  <Placeholder
-                    text={`Rows land in ${vertical.table} after the agent replies.`}
-                  />
+                  <Placeholder text="The customer record is saved to your database after the AI employee replies." />
                 )}
               </InspectorBlock>
 
-              {/* 3. Owner alert + digest */}
+              {/* 3. Owner alert */}
               <InspectorBlock
                 index="03"
-                title="Owner Alert & 7:00 PM EAT Digest"
+                title="Owner Alert Sent"
                 status={stageLabel(3, "Alert sent", "Notifying…")}
                 active={stage >= 3}
               >
@@ -505,9 +519,24 @@ export function AgentSandbox() {
                           ? `Human handoff requested by ${a.name ?? "a WhatsApp lead"}. Please reply personally.`
                           : turn.booked
                             ? `New confirmed ${vertical.bookingNoun}: ${a.name ?? "WhatsApp lead"} · ${a.service} · ${a.preferred_time ?? vertical.slots[0]} · ${turn.bookingRef}`
-                            : `New lead: ${a.name ?? "WhatsApp lead"} asked about ${a.service.toLowerCase()}${a.preferred_time ? ` (${a.preferred_time})` : ""} · intent: ${a.intent.replace(/_/g, " ")}`}
+                            : `New lead: ${a.name ?? "WhatsApp lead"} asked about ${a.service.toLowerCase()}${a.preferred_time ? ` (${a.preferred_time})` : ""} · ${a.intent.replace(/_/g, " ")}`}
                       </p>
                     </div>
+                  </div>
+                ) : (
+                  <Placeholder text="The owner alert is sent right after each message." />
+                )}
+              </InspectorBlock>
+
+              {/* 4. Daily summary */}
+              <InspectorBlock
+                index="04"
+                title="7:00 PM Daily Summary"
+                status={stageLabel(4, "Updated", "Updating…")}
+                active={stage >= 4}
+              >
+                {turn && a && stage >= 3 ? (
+                  <div className="sandbox-step space-y-2.5">
                     {stage >= 4 ? (
                       <div className="sandbox-step border border-[#272B33] bg-[#16191E] px-3 py-2">
                         <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8FB5B0]">
@@ -529,14 +558,14 @@ export function AgentSandbox() {
                     )}
                   </div>
                 ) : (
-                  <Placeholder text="Owner alerts and the evening digest update after each turn." />
+                  <Placeholder text="Your 7:00 PM daily summary updates after each message." />
                 )}
               </InspectorBlock>
             </div>
 
             <p className="border-t border-[#23272F] px-4 py-2.5 font-mono text-[10.5px] leading-[1.5] text-[#7F8794] sm:px-5">
               Demo simulation: runs entirely in your browser with rule-based
-              matching. No external AI API, no real customer data is stored.
+              matching. No outside AI service is used, and no real customer data is stored.
             </p>
           </div>
         </div>
@@ -586,21 +615,34 @@ function Placeholder({ text }: { text: string }) {
   );
 }
 
-function JsonView({ data }: { data: Record<string, unknown> }) {
-  const entries = Object.entries(data);
+type DetailRow = { label: string; value: string };
+
+function DetailCard({ rows }: { rows: DetailRow[] }) {
   return (
-    <pre className="sandbox-step overflow-x-auto border border-[#272B33] bg-[#0C0E10] px-3 py-2.5 font-mono text-[11.5px] leading-[1.65] text-[#C5C9D0]">
-      {"{"}
-      {entries.map(([k, v], i) => (
-        <span key={k} className="block pl-4">
-          <span className="text-[#8FB5B0]">&quot;{k}&quot;</span>:{" "}
-          <span className={v === null ? "text-[#7F8794]" : "text-[#F1E6CF]"}>
-            {JSON.stringify(v)}
-          </span>
-          {i < entries.length - 1 ? "," : ""}
-        </span>
+    <dl className="sandbox-step divide-y divide-[#1F2329] border border-[#272B33] bg-[#0C0E10] px-3 py-1">
+      {rows.map((row) => (
+        <div
+          key={row.label}
+          className="flex items-baseline justify-between gap-3 py-1.5 text-[12px] leading-[1.5]"
+        >
+          <dt className="shrink-0 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#8FB5B0]">
+            {row.label}
+          </dt>
+          <dd className="min-w-0 break-words text-right text-[#F1E6CF]">{row.value}</dd>
+        </div>
       ))}
-      {"}"}
-    </pre>
+    </dl>
   );
+}
+
+function formatReceived(value: string) {
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleString("en-KE", {
+    day: "numeric",
+    month: "short",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "Africa/Nairobi",
+  });
 }

@@ -10,7 +10,7 @@ const COMPARISON_ROWS = [
   {
     dimension: "Who owns the audience",
     social: "Rented space — algorithm drops or account locks can freeze enquiries overnight.",
-    website: "100% yours — custom domain, live storefront, and your own Supabase customer ledger.",
+    website: "100% yours — custom domain, live storefront, and your own customer database.",
   },
   {
     dimension: "When buyers search Google",
@@ -78,7 +78,7 @@ export function WhyWebsiteSection({ onSelectScope }: WhyWebsiteSectionProps) {
               </h3>
               <p className="mt-2.5 text-[14px] leading-[1.65] text-[#4A505A]">
                 An Instagram or TikTok page can be throttled, hacked, or locked
-                without warning. Your domain, website code, and Supabase client
+                without warning. Your domain, website, and customer
                 database stay under your business name permanently.
               </p>
             </div>
@@ -98,9 +98,9 @@ export function WhyWebsiteSection({ onSelectScope }: WhyWebsiteSectionProps) {
               <div className="mt-2 flex flex-wrap gap-2 border-t border-[#E5E1D6] pt-2 font-mono text-[10.5px] text-[#535862]">
                 <span>Custom Domain</span>
                 <span aria-hidden="true">·</span>
-                <span>Postgres Lead Ledger</span>
+                <span>Your Customer Database</span>
                 <span aria-hidden="true">·</span>
-                <span>Direct Code Repo</span>
+                <span>Full Ownership</span>
               </div>
             </div>
           </article>

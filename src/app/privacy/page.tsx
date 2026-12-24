@@ -134,26 +134,26 @@ const sections: LegalSection[] = [
       <>
         <p>
           Brief form submissions are sent to our server route and saved in a
-          private database table in Supabase (PostgreSQL). The table is set so
+          private database hosted by our database provider, Supabase (PostgreSQL). The database is set up so
           that the public website can only add new enquiries; it cannot read,
           change, or delete them. Only Origin Technologies can view enquiries.
         </p>
         <p>We use these service providers to run the website and handle enquiries:</p>
         <ul>
           <li>
-            <strong>Vercel</strong> — hosts this website and its server route.
+            <strong>Vercel</strong> — our website host. Vercel hosts this website and receives form submissions.
             Like most hosting providers, it may process technical request data
             such as IP address, browser type, and time of request in server logs
             for security and reliability.
           </li>
           <li>
-            <strong>Supabase</strong> — stores brief form submissions in our
+            <strong>Supabase</strong> — our database host. Supabase stores brief form submissions in our
             database.
           </li>
           <li>
             <strong>n8n and Google (Gmail)</strong> — if we enable our optional
             owner-alert workflow, a copy of a new enquiry is forwarded through
-            our n8n automation so that we receive an email alert in Gmail.
+            our workflow tool (n8n) so that we receive an email alert in Gmail.
           </li>
           <li>
             <strong>WhatsApp (Meta) and Google (Gmail)</strong> — if you choose

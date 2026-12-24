@@ -425,7 +425,7 @@ export function BriefForm({
                     {sending ? "Sending brief…" : "Send Brief & Get Reference →"}
                   </button>
                   <span className="text-[12.5px] text-[#535862]">
-                    Saved securely to our studio pipeline with a reference code.
+                    Saved securely with our studio, along with a reference code.
                   </span>
                 </div>
               </form>
@@ -438,7 +438,7 @@ export function BriefForm({
                     className="border-l-2 border-[#0F3D3E] bg-[#F7F6F2] p-5"
                   >
                     <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0F3D3E]">
-                      Brief Received · Saved to Studio Pipeline
+                      Brief Received · Saved Securely
                     </p>
                     <h3 className="mt-1.5 text-[20px] font-semibold text-[#111315]">
                       Thanks, {name}. Your audit request is in.

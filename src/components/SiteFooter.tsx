@@ -17,7 +17,7 @@ export function SiteFooter() {
             </Link>
             <p className="mt-4 max-w-[300px] text-[13.5px] leading-[1.65] text-[#9BA3AE]">
               Nairobi digital systems studio engineering flagship websites,
-              production n8n workflows, and 24/7 Managed AI Employees for
+              automated business workflows, and 24/7 Managed AI Employees for
               Kenyan businesses.
             </p>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#C5C9D0]">
@@ -116,7 +116,7 @@ export function SiteFooter() {
             </Link>
           </nav>
           <p className="font-mono">
-            Built in Nairobi · Next.js · Supabase · n8n · Hermes AI
+            Built in Nairobi · Websites · Customer Databases · Workflows · AI Employees
           </p>
         </div>
       </div>

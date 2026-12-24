@@ -34,7 +34,7 @@ export function PayGuardTeaser() {
           </div>
           <p className="max-w-[420px] text-[14.5px] leading-[1.6] text-[#A6AEB9]">
             Built for Nairobi salons, restaurants, clinics, and multi-branch
-            retailers: verify every M-Pesa payment by Safaricom callback, lock
+            retailers: verify every M-Pesa payment with direct Safaricom confirmation, lock
             voids behind owner approval, and flag stray payment numbers on
             WhatsApp.
           </p>
@@ -82,7 +82,7 @@ export function PayGuardTeaser() {
           <article className="flex flex-col justify-between border-2 border-[#D4B475] bg-[#F7F6F2] p-6 text-[#111315]">
             <div>
               <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em]">
-                <span className="text-[#0F3D3E]">02 / Callback-Only PAID</span>
+                <span className="text-[#0F3D3E]">02 / Confirmed-Only PAID</span>
                 <span className="text-[#7D5E26]">Illustrative Example</span>
               </div>
               <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-[#111315]">
@@ -90,7 +90,7 @@ export function PayGuardTeaser() {
               </h3>
               <p className="mt-2 text-[13.5px] leading-[1.6] text-[#4A505A]">
                 Orders turn <span className="font-mono font-semibold">PAID</span>{" "}
-                only when Safaricom Daraja confirms funds hit your business
+                only when Safaricom confirms funds have reached your business
                 Till—never from an edited SMS screenshot.
               </p>
             </div>
@@ -113,7 +113,7 @@ export function PayGuardTeaser() {
                 <div className="flex justify-between">
                   <span className="text-[#535862]">VERIFICATION</span>
                   <span className="font-semibold text-[#0F3D3E]">
-                    CALLBACK CONFIRMED
+                    SAFARICOM CONFIRMED
                   </span>
                 </div>
                 <div className="flex justify-between">
@@ -124,7 +124,7 @@ export function PayGuardTeaser() {
                 </div>
               </div>
               <div className="border-t border-dashed border-[#B8B2A3] pt-2 text-center text-[9.5px] text-[#535862]">
-                SCREENSHOTS NEVER ACCEPTED · LOGGED TO LEDGER
+                SCREENSHOTS NEVER ACCEPTED · LOGGED TO YOUR RECORDS
               </div>
             </div>
           </article>
@@ -174,7 +174,7 @@ export function PayGuardTeaser() {
               Honest Scope &amp; Technical Boundaries
             </p>
             <p className="mt-2 text-[13.5px] leading-[1.65] text-[#C5C9D0]">
-              Safaricom Daraja verifies payments reaching your business&apos;s own
+              Safaricom directly confirms payments reaching your business&apos;s own
               Till or Paybill (not personal Pochi accounts). Cash-only theft
               still needs physical receipts, stock counts, or CCTV. Your
               business owns its Safaricom and Meta accounts directly—Origin
@@ -189,7 +189,7 @@ export function PayGuardTeaser() {
               Ask about PayGuard →
             </Link>
             <p className="font-mono text-[10.5px] text-[#8E96A3]">
-              Add-on to Full Operations or custom branch deployment
+              Add-on to Full Operations or custom branch setup
             </p>
           </div>
         </div>

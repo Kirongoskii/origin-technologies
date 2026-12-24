@@ -35,7 +35,7 @@ export function FlagshipDemos() {
         <p className="max-w-[440px] text-[14.5px] leading-[1.6] text-[#A6AEB9]">
           Every flagship below is live and ready to adapt for your business —
           each with premium editorial design, interactive 3D, a trained AI
-          assistant, Supabase data, and a private operations desk.
+          assistant, customer database, and a private staff dashboard.
         </p>
       </div>
 
@@ -99,7 +99,7 @@ export function FlagshipDemos() {
                   {demo.displayUrl}
                 </span>
                 <span className="shrink-0 pl-2 font-mono text-[11px] text-[#7D8592]">
-                  LIVE · VERCEL
+                  LIVE DEMO
                 </span>
               </div>
               <div className="relative aspect-[1440/760] w-full overflow-hidden bg-[#090B0E]">

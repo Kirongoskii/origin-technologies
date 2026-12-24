@@ -102,7 +102,7 @@ export function IndustryFastTrack({ onSelectScope }: IndustryFastTrackProps) {
             </h2>
           </div>
           <p className="max-w-[380px] text-[13.5px] leading-[1.6] text-[#535862]">
-            Tap your industry to jump straight to its live Vercel demo—or
+            Tap your industry to jump straight to its live demo—or
             request a tailored 5-minute audit for your business.
           </p>
         </div>

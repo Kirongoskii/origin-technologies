@@ -27,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Origin Technologies — Websites, Workflows & AI Systems | Nairobi",
   description:
-    "Nairobi-based digital studio building high-craft websites, interactive 3D showcases, Supabase & n8n business automations, and 24/7 Swahili/English AI agents for Kenyan SMEs.",
+    "Nairobi-based digital studio building high-craft websites, interactive 3D showcases, customer databases & automated business workflows, and 24/7 Swahili/English AI agents for Kenyan SMEs.",
   openGraph: {
     title: "Origin Technologies — Nairobi Digital Studio",
     description:

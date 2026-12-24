@@ -7,7 +7,7 @@ import { FlagshipDemos } from "@/components/FlagshipDemos";
 const STACK_SPECS = [
   {
     label: "Storefront & Brand",
-    value: "Next.js 16 · Studio bottle photography · Multi-pack basket & WhatsApp ordering",
+    value: "Modern mobile website · Studio bottle photography · Multi-pack basket & WhatsApp ordering",
   },
   {
     label: "Quality & Wholesale",
@@ -15,11 +15,11 @@ const STACK_SPECS = [
   },
   {
     label: "Database & Ops",
-    value: "Supabase Postgres · Private /admin panel · Self-serve /orders tracker",
+    value: "Secure customer database · Private staff dashboard · Self-serve order tracker",
   },
   {
     label: "Automations & AI",
-    value: "n8n → Google Sheets + Gmail alerts · Gemini EN/SW 24/7 AI Agent",
+    value: "Automated workflows → Google Sheets + Gmail alerts · 24/7 English/Swahili AI assistant",
   },
 ];
 
@@ -45,7 +45,7 @@ export function CaseStudy() {
         <div className="reveal flex flex-col justify-between gap-6 border-b border-[#272B33] pb-8 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9BA3AE]">
-              02 / Selected Work — Live Production System
+              02 / Selected Work — Live Working System
             </p>
             <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F7F6F2] sm:text-[42px]">
               Meadowlay Farm{" "}
@@ -57,8 +57,8 @@ export function CaseStudy() {
           <p className="max-w-[440px] text-[14.5px] leading-[1.6] text-[#A6AEB9]">
             A live Kenyan agribusiness &amp; commercial spring water platform:
             real studio bottle photography, multi-pack basket &amp; WhatsApp
-            ordering, KEBS-aligned quality &amp; wholesale flows, Supabase
-            Postgres, n8n alerts, and a 24/7 Gemini EN/SW AI agent.
+            ordering, KEBS-aligned quality &amp; wholesale flows, a secure
+            customer database, automated alerts, and a 24/7 English/Swahili AI assistant.
           </p>
         </div>
 
@@ -116,7 +116,7 @@ export function CaseStudy() {
                   {current.liveUrl.replace("https://", "")}
                 </span>
                 <span className="shrink-0 pl-2 font-mono text-[11px] text-[#7D8592]">
-                  LIVE · VERCEL
+                  LIVE DEMO
                 </span>
               </div>
               <div className="relative aspect-[1024/540] w-full bg-[#090B0E]">
@@ -142,7 +142,7 @@ export function CaseStudy() {
           <div className="flex flex-col justify-between border-t border-[#272B33] pt-6 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8E96A3]">
-                Production Stack
+                What&apos;s Inside
               </p>
               <dl className="mt-4 divide-y divide-[#23272F] border-y border-[#23272F]">
                 {STACK_SPECS.map((spec) => (
@@ -160,7 +160,7 @@ export function CaseStudy() {
 
             <div className="mt-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8E96A3]">
-                Inspect Live Endpoints
+                Open the Live Pages
               </p>
               <ul className="mt-3 space-y-2">
                 {LIVE_ENDPOINTS.map((item) => (

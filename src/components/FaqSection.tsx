@@ -30,7 +30,7 @@ export function FaqSection() {
             </h2>
             <p className="mt-4 text-[14.5px] leading-[1.6] text-[#535862]">
               Clear timelines, M-Pesa &amp; bank payment terms, full ownership of
-              your code and customer data, and transparent AI chat pricing.
+              your website and customer data, and transparent AI chat pricing.
             </p>
           </div>
 

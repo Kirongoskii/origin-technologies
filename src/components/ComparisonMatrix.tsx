@@ -9,7 +9,7 @@ const ROWS = [
     criterion: "Replies & after-hours leads",
     freelancer: "Usually the website only",
     agency: "Often billed as an extra",
-    origin: "24/7 AI employee + n8n follow-ups built in",
+    origin: "24/7 AI employee + automated follow-ups built in",
   },
   {
     criterion: "Pricing transparency",

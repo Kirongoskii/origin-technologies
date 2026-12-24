@@ -177,7 +177,7 @@ export function Navbar() {
                   <span>{link.label}</span>
                   {link.isRoute && (
                     <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#0F3D3E]">
-                      {active ? "Active" : "AI & n8n →"}
+                      {active ? "Active" : "AI & Workflows →"}
                     </span>
                   )}
                 </Link>

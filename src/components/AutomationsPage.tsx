@@ -26,13 +26,13 @@ const ARCHITECTURE_FLOW = [
   },
   {
     step: "02",
-    layer: "HERMES AI EMPLOYEE",
-    detail: "Isolated Docker · EN / SW / Sheng · Live Price & Slot Rules",
+    layer: "AI EMPLOYEE",
+    detail: "Private Server · EN / SW / Sheng · Live Price & Slot Rules",
   },
   {
     step: "03",
-    layer: "N8N + SUPABASE",
-    detail: "Lead Deduplication · Booking Sync · M-Pesa & Order Ledgers",
+    layer: "WORKFLOWS + DATABASE",
+    detail: "Duplicate-Free Leads · Bookings Updated · M-Pesa & Order Records",
   },
   {
     step: "04",
@@ -89,7 +89,7 @@ export function AutomationsPage() {
         <section className="mx-auto max-w-[1240px] px-5 pt-6 pb-12 sm:px-8 sm:pt-8 sm:pb-16">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#535862]">
             <span>Nairobi, Kenya · Business Automations</span>
-            <span>Workflows · Managed AI Employees · n8n</span>
+            <span>Workflows · Managed AI Employees</span>
           </div>
           <div className="anim-rule h-[1px] w-full bg-[#DDD9CE]" />
 
@@ -111,7 +111,7 @@ export function AutomationsPage() {
                 Slow replies, forgotten follow-ups and after-hours enquiries
                 quietly cost Kenyan SMEs bookings. Our workflows and isolated
                 24/7 Managed AI Employees answer in English and Swahili around the clock,
-                capture bookings, sync Supabase and Google Sheets, and
+                capture bookings, update your database and Google Sheets, and
                 send you a crisp owner digest every evening at 7:00 PM EAT.
               </p>
 
@@ -164,7 +164,7 @@ export function AutomationsPage() {
                 </div>
                 <div>
                   <p className="font-mono text-[15px] font-medium text-[#111315] sm:text-[17px]">
-                    Isolated Docker
+                    Private Server
                   </p>
                   <p className="mt-0.5 text-[12px] text-[#535862]">
                     100% client data ownership
@@ -178,14 +178,14 @@ export function AutomationsPage() {
               <div className="anim-mask-3 border border-[#D4CFC3] bg-white">
                 <div className="flex items-center justify-between border-b border-[#272B33] bg-[#111315] px-4 py-3 text-[#F7F6F2]">
                   <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#C5C9D0]">
-                    System Architecture · Hermes + n8n
+                    How It Works · AI Employee + Workflows
                   </span>
                   <span className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#8FB5B0]">
                     <span
                       aria-hidden="true"
                       className="signal-dot h-1.5 w-1.5 rounded-full bg-[#8FB5B0]"
                     />
-                    Production Ready
+                    Ready to Launch
                   </span>
                 </div>
 
@@ -218,7 +218,7 @@ export function AutomationsPage() {
                     href="#workflows"
                     className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0F3D3E] hover:underline"
                   >
-                    See Pipelines ↓
+                    See Workflows ↓
                   </a>
                 </div>
               </div>
@@ -228,7 +228,7 @@ export function AutomationsPage() {
 
         {/* EDITORIAL MARQUEE */}
         <div
-          aria-label="Automation stack capabilities"
+          aria-label="Automation capabilities"
           className="overflow-hidden border-y border-[#DDD9CE] bg-[#EFECE4] py-3.5"
         >
           <div className="ticker-track">
@@ -260,15 +260,15 @@ export function AutomationsPage() {
                   01 / Managed AI Agents — 24/7 AI Employees
                 </p>
                 <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F7F6F2] sm:text-[42px]">
-                  Isolated AI employees trained on{" "}
+                  Private AI employees trained on{" "}
                   <span className="font-serif font-normal italic text-[#C5C9D0]">
                     your exact business.
                   </span>
                 </h2>
               </div>
               <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-[#A6AEB9]">
-                Powered by Hermes Agent in dedicated per-client Docker
-                containers. Your AI employee connects directly to WhatsApp
+                Set up privately and dedicated to your business.
+                Your AI employee connects directly to WhatsApp
                 Business and Telegram, replies in fluent English &amp; Swahili,
                 and hands off cleanly to your human team when needed.
               </p>
@@ -373,10 +373,10 @@ export function AutomationsPage() {
                         </p>
                       </div>
 
-                      {/* Hermes Agent Reply */}
+                      {/* AI Employee Reply */}
                       <div className="border-l-2 border-[#8FB5B0] bg-[#0F3D3E]/25 p-4">
                         <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8FB5B0]">
-                          Hermes AI Employee · Instant Reply (&lt;5s)
+                          AI Employee · Instant Reply (&lt;5s)
                         </p>
                         <p className="mt-1.5 text-[14px] leading-[1.65] text-[#F7F6F2]">
                           &ldquo;{currentPlaybook.agentReply}&rdquo;
@@ -400,7 +400,7 @@ export function AutomationsPage() {
                 <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
                   <div>
                     <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#9BA3AE]">
-                      Automated Backend Actions
+                      Automatic Actions Behind the Chat
                     </p>
                     <ul className="mt-4 space-y-3 border-b border-[#272B33] pb-6">
                       {currentPlaybook.systemActions.map((action, idx) => (
@@ -418,7 +418,7 @@ export function AutomationsPage() {
 
                     <div className="mt-6">
                       <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#9BA3AE]">
-                        Human-in-the-Loop Escalation
+                        Handoff to Your Team
                       </p>
                       <p className="mt-2 text-[13.5px] leading-[1.6] text-[#A6AEB9]">
                         {currentPlaybook.handoffRule}
@@ -458,18 +458,18 @@ export function AutomationsPage() {
             <div className="reveal flex flex-col justify-between gap-6 border-b border-[#DDD9CE] pb-8 lg:flex-row lg:items-end">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
-                  02 / Business Workflows — n8n Automation Pipelines
+                  02 / Business Workflows — Automated Workflows
                 </p>
                 <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[42px]">
-                  Production n8n pipelines that{" "}
+                  Automated workflows that{" "}
                   <span className="font-serif font-normal italic text-[#0F3D3E]">
                     eliminate manual busywork.
                   </span>
                 </h2>
               </div>
               <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-[#535862]">
-                We wire your website, WhatsApp, Supabase Postgres database,
-                Google Sheets, and Gmail into reliable automated pipelines so
+                We connect your website, WhatsApp, customer database,
+                Google Sheets, and Gmail with reliable automated workflows so
                 your team stops copying rows by hand.
               </p>
             </div>
@@ -514,7 +514,7 @@ export function AutomationsPage() {
                         <span className="text-[#0F3D3E]">
                           {wf.index} / {wf.category}
                         </span>
-                        <span className="text-[#7F8794]">n8n Pipeline</span>
+                        <span className="text-[#7F8794]">Automated Workflow</span>
                       </div>
                       <h3 className="mt-3 text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#111315]">
                         {wf.title}
@@ -531,7 +531,7 @@ export function AutomationsPage() {
                     <div className="flex flex-col justify-between bg-[#FAF9F6] p-6 sm:p-8 lg:col-span-7">
                       <div>
                         <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#535862]">
-                          Pipeline Flow · Trigger → Process → Store → Alert
+                          Workflow Steps · Starts → Handles → Saves → Alerts
                         </p>
 
                         {/* 4-Stage Diagram */}
@@ -579,7 +579,7 @@ export function AutomationsPage() {
                         </ul>
                         <div className="sm:col-span-4 sm:text-right">
                           <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#7F8794]">
-                            Stack
+                            Works With
                           </p>
                           <p className="mt-1 font-mono text-[11.5px] text-[#22262B]">
                             {wf.stack.join(" · ")}
@@ -616,7 +616,7 @@ export function AutomationsPage() {
                 </h2>
               </div>
               <p className="max-w-[400px] text-[14px] leading-[1.6] text-[#535862]">
-                Your AI employee and n8n workflows plug straight into the tools
+                Your AI employee and automated workflows plug straight into the tools
                 your team already uses—WhatsApp, Gmail, Google Sheets, and your
                 website.
               </p>

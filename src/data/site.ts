@@ -25,10 +25,10 @@ export const CAPABILITIES = [
     index: "01",
     title: "Websites & 3D Product Showcases",
     description:
-      "Fast, mobile-first Next.js websites designed to earn trust and convert Kenyan buyers. From crisp multi-page company sites to interactive Three.js 3D product showcases hosted on Vercel Edge.",
+      "Fast, mobile-friendly websites designed to earn trust and convert Kenyan buyers. From crisp multi-page company sites to interactive 3D product showcases that load quickly anywhere.",
     deliverables: [
-      "Custom editorial UI built for mobile & desktop",
-      "Interactive 3D product models (Three.js)",
+      "Custom editorial design built for mobile & desktop",
+      "Interactive 3D product models",
       "Google Maps, WhatsApp click-to-order & local SEO",
     ],
   },
@@ -38,20 +38,20 @@ export const CAPABILITIES = [
     description:
       "We connect your website directly to the tools that run your daily operations—eliminating manual copy-pasting between WhatsApp messages, notebooks, and spreadsheets.",
     deliverables: [
-      "Supabase Postgres database & customer order tracker",
+      "Secure customer database & order tracker",
       "Private Admin dashboard for managing orders & status",
-      "Automated n8n pipelines to Google Sheets, Gmail & run sheets",
+      "Automated workflows to Google Sheets, Gmail & run sheets",
     ],
   },
   {
     index: "03",
     title: "24/7 AI Sales & Support Agents",
     description:
-      "Custom Gemini AI assistants trained on your exact products, prices, and delivery zones—replying naturally in English, Swahili, and Sheng while capturing real leads round the clock.",
+      "Custom AI assistants trained on your exact products, prices, and delivery zones—replying naturally in English, Swahili, and Sheng while capturing real leads round the clock.",
     deliverables: [
       "Fluent English, Swahili & Sheng customer replies",
       "Live catalogue, pricing & delivery-area knowledge",
-      "Automated daily digests & human handoff via n8n",
+      "Automated daily summaries & handoff to your team",
     ],
   },
 ];
@@ -68,14 +68,14 @@ export const INDUSTRIES = [
 ];
 
 export const MARQUEE_ITEMS = [
-  "Next.js 16",
-  "Three.js 3D Showcases",
-  "Supabase Postgres",
-  "n8n Business Automations",
-  "Gemini AI (English · Swahili · Sheng)",
-  "Google Sheets & Gmail Alerts",
-  "WhatsApp & M-Pesa-Ready Flows",
-  "Vercel Edge Hosting",
+  "WhatsApp Bookings",
+  "Direct M-Pesa Confirmation",
+  "Automated Workflows",
+  "Customer Database",
+  "AI Assistant (English · Swahili · Sheng)",
+  "Instant Owner Alerts",
+  "7:00 PM Daily Summary",
+  "Google-Ready Websites",
 ];
 
 export const CASE_STUDY_SCREENS: CaseStudyScreen[] = [
@@ -85,7 +85,7 @@ export const CASE_STUDY_SCREENS: CaseStudyScreen[] = [
     label: "Kabudho Springs",
     title: "Kabudho Springs — Commercial Water Storefront",
     caption:
-      "Real studio bottle photography across 500 ml, 5 L, and 18 L formats with multi-pack basket selection, WhatsApp ordering, and direct Supabase checkout.",
+      "Real studio bottle photography across 500 ml, 5 L, and 18 L formats with multi-pack basket selection, WhatsApp ordering, and checkout saved straight to the customer database.",
     image: "/showcase/water-3d.png",
     liveUrl: "https://farm-template-origin-technologies1.vercel.app/water",
     liveLabel: "Open /water live",
@@ -107,7 +107,7 @@ export const CASE_STUDY_SCREENS: CaseStudyScreen[] = [
     label: "Farm Storefront",
     title: "Meadowlay Farm — Mobile-First Storefront & Ordering",
     caption:
-      "Editorial product catalogue, delivery zones across Nairobi, and frictionless ordering backed by Supabase Postgres and instant n8n webhooks.",
+      "Editorial product catalogue, delivery zones across Nairobi, and frictionless ordering backed by a secure customer database and instant automated alerts.",
     image: "/showcase/farm-home.png",
     liveUrl: "https://farm-template-origin-technologies1.vercel.app/",
     liveLabel: "Open homepage live",
@@ -118,7 +118,7 @@ export const CASE_STUDY_SCREENS: CaseStudyScreen[] = [
     label: "Admin & Orders",
     title: "Private Admin Dashboard & Self-Serve Order Tracker",
     caption:
-      "Protected staff dashboard for updating delivery statuses and monitoring n8n Google Sheets & Gmail alerts, paired with a customer /orders lookup page.",
+      "Protected staff dashboard for updating delivery statuses and monitoring the Google Sheets & Gmail alerts, paired with a customer /orders lookup page.",
     image: "/showcase/admin-dash.png",
     liveUrl: "https://farm-template-origin-technologies1.vercel.app/admin",
     liveLabel: "Open /admin live",
@@ -138,14 +138,14 @@ export const PROCESS_STEPS = [
     title: "Design & Engineering",
     duration: "Days 2–6",
     description:
-      "We build your responsive Next.js site, product catalogue, and optional 3D showcase with real copy and crisp typography.",
+      "We build your mobile-friendly website, product catalogue, and optional 3D showcase with real copy and crisp typography.",
   },
   {
     index: "03",
     title: "Workflows & AI Wiring",
     duration: "Days 7–12",
     description:
-      "We connect Supabase, your Admin dashboard, Google Sheets, Gmail alerts, and your 24/7 Gemini AI assistant via n8n.",
+      "We connect your customer database, your Admin dashboard, Google Sheets, Gmail alerts, and your 24/7 AI assistant through automated workflows.",
   },
   {
     index: "04",
@@ -197,15 +197,15 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: "ownership",
-    question: "Who owns the domain, code, and customer database?",
+    question: "Who owns the domain, website, and customer database?",
     answer:
-      "You own 100% of your business assets—your domain name, your GitHub repository, and every row in your Supabase database and Google Sheets. There is zero lock-in.",
+      "You own 100% of your business assets—your domain name, your website files, and every record in your customer database and Google Sheets. There is zero lock-in.",
   },
   {
     id: "ai-limits",
     question: "How do AI chat limits and overages work?",
     answer:
-      "AI usage is included in your monthly care retainer: KSh 10,000 – 15,000 / mo for Flagship Digital Presence (including the on-site AI concierge), KSh 25,000 – 45,000 / mo for the 24/7 AI Lead & Booking Engine, and KSh 50,000 – 85,000 / mo for Full Operations & Revenue Automation. We confirm your expected chat volume during the free audit, and high-volume teams can connect their own AI API key.",
+      "AI usage is included in your monthly care retainer: KSh 10,000 – 15,000 / mo for Flagship Digital Presence (including the on-site AI concierge), KSh 25,000 – 45,000 / mo for the 24/7 AI Lead & Booking Engine, and KSh 50,000 – 85,000 / mo for Full Operations & Revenue Automation. We confirm your expected chat volume during the free audit, and high-volume teams can connect their own AI account.",
   },
   {
     id: "self-updates",
@@ -262,7 +262,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
       "Meadowlay Farm homepage with pasture photography and egg ordering",
     displayUrl: "meadowlay-farm · live demo",
     liveUrl: "https://farm-template-origin-technologies1.vercel.app/",
-    stack: ["Next.js", "Three.js 3D", "Supabase", "n8n Alerts"],
+    stack: ["Mobile Website", "3D Showcase", "Customer Database", "Instant Alerts"],
     opsLinks: [
       {
         label: "Kabudho Springs",
