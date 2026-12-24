@@ -109,7 +109,7 @@ export function AutomationsPage() {
 
               <p className="anim-mask-2 mt-5 max-w-[560px] text-[15px] leading-[1.65] text-[#4A505A] sm:text-[16px]">
                 Slow replies, forgotten follow-ups and after-hours enquiries
-                quietly cost Kenyan SMEs bookings. Our workflows and isolated
+                quietly cost Kenyan SMEs bookings. Our workflows and private
                 24/7 Managed AI Employees answer in English and Swahili around the clock,
                 capture bookings, update your database and Google Sheets, and
                 send you a crisp owner digest every evening at 7:00 PM EAT.
