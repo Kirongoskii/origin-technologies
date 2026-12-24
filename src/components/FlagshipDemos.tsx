@@ -1,10 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DEMO_CATEGORIES, FLAGSHIP_DEMOS } from "@/data/site";
 
 export function FlagshipDemos() {
   const [category, setCategory] = useState<(typeof DEMO_CATEGORIES)[number]>("All");
+
+  useEffect(() => {
+    const onSelectDemo = () => setCategory("All");
+    window.addEventListener("origin:select-demo", onSelectDemo);
+    return () => window.removeEventListener("origin:select-demo", onSelectDemo);
+  }, []);
   const demos =
     category === "All"
       ? FLAGSHIP_DEMOS
@@ -79,7 +85,7 @@ export function FlagshipDemos() {
       {/* Editorial index grid */}
       <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
         {demos.map((demo) => (
-          <article key={demo.id} className="group/card flex min-w-0 flex-col">
+          <article id={`demo-${demo.id}`} key={demo.id} className="group/card flex min-w-0 flex-col scroll-mt-24">
             {/* Framed live preview */}
             <a
               href={demo.liveUrl}

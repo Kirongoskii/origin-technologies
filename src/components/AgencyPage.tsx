@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { CaseStudy } from "@/components/CaseStudy";
+import { IndustryFastTrack } from "@/components/IndustryFastTrack";
+import { WhyWebsiteSection } from "@/components/WhyWebsiteSection";
+import { BeforeAfterJourney } from "@/components/BeforeAfterJourney";
 import { PackagesSection } from "@/components/PackagesSection";
 import { RevenueLeakCalculator } from "@/components/RevenueLeakCalculator";
 import { ComparisonMatrix } from "@/components/ComparisonMatrix";
@@ -54,6 +57,11 @@ const PACKAGE_QUERY_MAP: Record<string, { option: string; goals: string }> = {
     option: PACKAGE_SELECT_OPTIONS[2],
     goals:
       "Interested in Full Operations & Revenue Automation (flagship website, custom n8n workflows, isolated AI employee, and CRM/ERP sync).",
+  },
+  payguard: {
+    option: PACKAGE_SELECT_OPTIONS[2],
+    goals:
+      "Interested in Origin PayGuard (callback-verified M-Pesa Till receipts, locked void approvals, and WhatsApp rogue-number alerts) as an add-on or custom engagement.",
   },
   audit: {
     option: PACKAGE_SELECT_OPTIONS[3],
@@ -307,6 +315,15 @@ export function AgencyPage() {
             ))}
           </div>
         </div>
+
+        {/* PICK-YOUR-INDUSTRY FAST-TRACK STRIP */}
+        <IndustryFastTrack onSelectScope={handleSelectScope} />
+
+        {/* WHY A WEBSITE STILL MATTERS (SOCIAL VS. FLAGSHIP SITE) */}
+        <WhyWebsiteSection onSelectScope={handleSelectScope} />
+
+        {/* INTERACTIVE BEFORE / AFTER SLIDER + 9 PM CUSTOMER JOURNEY */}
+        <BeforeAfterJourney onSelectScope={handleSelectScope} />
 
         {/* 01 / CAPABILITIES */}
         <section

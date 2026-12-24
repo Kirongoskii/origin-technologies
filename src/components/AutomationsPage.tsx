@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AgentSandbox } from "@/components/AgentSandbox";
+import { PayGuardTeaser } from "@/components/PayGuardTeaser";
 import { CONTACT, SERVICE_PACKAGES } from "@/data/site";
 import {
   AGENT_PLAYBOOKS,
@@ -594,6 +595,9 @@ export function AutomationsPage() {
         </section>
 
         {/* CHAPTER 03 — ROLLOUT TIMELINE & KSH PACKAGES */}
+        {/* ORIGIN PAYGUARD TEASER */}
+        <PayGuardTeaser />
+
         <section
           id="rollout"
           className="border-b border-[#DDD9CE] bg-[#EFECE4] py-16 sm:py-24"
