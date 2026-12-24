@@ -118,18 +118,18 @@ export function BeforeAfterJourney({ onSelectScope }: BeforeAfterJourneyProps) {
             >
               {/* BASE LAYER (RIGHT SIDE — WITH ORIGIN) */}
               <div className="bg-[#0F2425] p-5 text-[#F7F6F2] sm:p-8 lg:p-10">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E4446] pb-4">
+                <div className="flex items-center justify-between gap-2 border-b border-[#1E4446] pb-3.5">
                   <div className="flex items-center gap-2.5">
                     <span
                       aria-hidden="true"
                       className="signal-dot inline-block h-2 w-2 rounded-full bg-[#D4B475]"
                     />
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#D4B475]">
-                      With Origin · Flagship Site + 24/7 AI Employee
+                    <span className="truncate font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#D4B475] sm:text-[11px]">
+                      With Origin · 24/7 AI Employee
                     </span>
                   </div>
-                  <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#9AC0BC]">
-                    Illustrative Walkthrough
+                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.08em] text-[#9AC0BC]">
+                    Illustrative
                   </span>
                 </div>
 
@@ -150,7 +150,7 @@ export function BeforeAfterJourney({ onSelectScope }: BeforeAfterJourneyProps) {
                           9:02 PM
                         </span>
                       </div>
-                      <div className="space-y-3 p-4">
+                      <div className="flex min-h-[258px] flex-col justify-between space-y-3 p-4">
                         <div className="ml-auto max-w-[85%] border border-[#2A595B] bg-[#18383A] px-3 py-2 text-[12.5px] leading-[1.45] text-[#F7F6F2]">
                           <p>
                             Hi, do you have a Saturday morning slot for a
@@ -224,15 +224,15 @@ export function BeforeAfterJourney({ onSelectScope }: BeforeAfterJourneyProps) {
                 style={{ clipPath: "inset(0 " + (100 - split) + "% 0 0)" }}
                 className="pointer-events-none absolute inset-0 bg-[#EFECE4] p-5 text-[#111315] sm:p-8 lg:p-10"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D5D0C3] pb-4">
+                <div className="flex items-center justify-between gap-2 border-b border-[#D5D0C3] pb-3.5">
                   <div className="flex items-center gap-2.5">
                     <span className="inline-block h-2 w-2 rounded-full bg-[#8A3B32]" />
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7A3028]">
-                      Without Origin · Generic Site + Manual WhatsApp
+                    <span className="truncate font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#7A3028] sm:text-[11px]">
+                      Without Origin · Manual WhatsApp
                     </span>
                   </div>
-                  <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#535862]">
-                    Illustrative Walkthrough
+                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.08em] text-[#535862]">
+                    Illustrative
                   </span>
                 </div>
 
@@ -253,7 +253,7 @@ export function BeforeAfterJourney({ onSelectScope }: BeforeAfterJourneyProps) {
                           9:02 PM
                         </span>
                       </div>
-                      <div className="space-y-3 p-4">
+                      <div className="flex min-h-[258px] flex-col justify-between space-y-3 p-4">
                         <div className="ml-auto max-w-[85%] border border-[#DDD9CE] bg-[#F7F6F2] px-3 py-2 text-[12.5px] leading-[1.45] text-[#111315]">
                           <p>
                             Hi, do you have a Saturday morning slot for a
@@ -493,12 +493,12 @@ export function BeforeAfterJourney({ onSelectScope }: BeforeAfterJourneyProps) {
               {/* Beat 04 — Isolation Effect: Crisp Warm Ivory Executive Digest Card */}
               <article className="relative flex flex-col justify-between border-2 border-[#D4B475] bg-[#F7F6F2] p-5 text-[#111315]">
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-7 items-center bg-[#111315] px-2.5 font-mono text-[11px] font-medium text-[#D4B475]">
-                      04 · 7:00 PM EAT
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex shrink-0 items-center whitespace-nowrap bg-[#111315] px-2.5 py-1 font-mono text-[10.5px] font-medium text-[#D4B475]">
+                      04 · 7:00 PM
                     </span>
-                    <span className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#7D5E26]">
-                      Illustrative Slip
+                    <span className="truncate font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#7D5E26]">
+                      Illustrative
                     </span>
                   </div>
                   <h3 className="mt-4 text-[17px] font-semibold tracking-[-0.015em] text-[#111315]">
