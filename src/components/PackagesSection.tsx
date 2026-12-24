@@ -17,7 +17,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
         <div className="reveal flex flex-col justify-between gap-6 border-b border-[#DDD9CE] pb-8 lg:flex-row lg:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
-              03 / Packages &amp; Investment (KSh)
+              05 / Packages &amp; Investment (KSh)
             </p>
             <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[42px]">
               Websites that win clients.{" "}
@@ -39,7 +39,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
               key={pkg.id}
               className={`flex min-w-0 flex-col border-r border-b border-[#DDD9CE] ${
                 pkg.recommended
-                  ? "border-t-2 border-t-[#0F3D3E] bg-white"
+                  ? "border-t-2 border-t-[#A8874F] bg-white"
                   : "bg-[#FBFBF9]"
               }`}
             >
@@ -93,6 +93,13 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                   ))}
                 </ul>
 
+                {pkg.recommended && (
+                  <p className="mt-6 border-l-2 border-[#A8874F] bg-[#F7F6F2] py-2.5 pl-4 pr-3 font-serif text-[16px] italic leading-[1.45] text-[#0F3D3E]">
+                    Often less than the cost of one full-time front-desk shift —
+                    and it works at 11 PM, on Sundays and on holidays.
+                  </p>
+                )}
+
                 <p className="mt-6 border-t border-[#E3DFD4] pt-4 text-[13px] leading-[1.55] text-[#535862]">
                   <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#0F3D3E]">
                     Best for —{" "}
@@ -116,6 +123,27 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="reveal mt-10 grid grid-cols-1 border border-[#CFC9BA] md:grid-cols-2">
+          <div className="border-b border-[#CFC9BA] p-6 sm:p-7 md:border-r md:border-b-0">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A8874F]">
+              Focused Studio Capacity
+            </p>
+            <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#22262B]">
+              We take on a small number of builds each month so every client
+              works directly with the founder — no junior handoffs.
+            </p>
+          </div>
+          <div className="bg-white p-6 sm:p-7">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0F3D3E]">
+              Low-Risk First Step
+            </p>
+            <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#22262B]">
+              Start with a free 5-minute site &amp; WhatsApp audit. Zero
+              pressure, zero obligation.
+            </p>
+          </div>
         </div>
 
         <div className="reveal mt-8 flex flex-col justify-between gap-4 border-b border-[#DDD9CE] pb-6 sm:flex-row sm:items-center">

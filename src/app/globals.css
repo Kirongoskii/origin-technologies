@@ -245,3 +245,54 @@ body {
   background-image: radial-gradient(#ddd7c8 0.8px, transparent 0.8px);
   background-size: 14px 14px;
 }
+
+/* Revenue Leak Calculator — editorial range sliders */
+.leak-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+}
+.leak-range::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(to right, #0f3d3e 0 var(--pct, 0%), #d5d0c3 var(--pct, 0%) 100%);
+}
+.leak-range::-moz-range-track {
+  height: 3px;
+  background: #d5d0c3;
+}
+.leak-range::-moz-range-progress {
+  height: 3px;
+  background: #0f3d3e;
+}
+.leak-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7.5px;
+  background: #f7f6f2;
+  border: 2px solid #0f3d3e;
+  border-radius: 0;
+  box-shadow: 0 0 0 4px rgb(168 135 79 / 0.18);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.leak-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #f7f6f2;
+  border: 2px solid #0f3d3e;
+  border-radius: 0;
+  box-shadow: 0 0 0 4px rgb(168 135 79 / 0.18);
+}
+.leak-range:hover::-webkit-slider-thumb,
+.leak-range:active::-webkit-slider-thumb {
+  background: #0f3d3e;
+  transform: scale(1.12);
+}
+.leak-range:focus-visible {
+  outline: 2px solid #0f3d3e;
+  outline-offset: 3px;
+}

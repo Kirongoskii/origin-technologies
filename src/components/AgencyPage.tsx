@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { CaseStudy } from "@/components/CaseStudy";
 import { PackagesSection } from "@/components/PackagesSection";
+import { RevenueLeakCalculator } from "@/components/RevenueLeakCalculator";
+import { ComparisonMatrix } from "@/components/ComparisonMatrix";
 import { FaqSection } from "@/components/FaqSection";
 import { BriefForm } from "@/components/BriefForm";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -136,7 +138,7 @@ export function AgencyPage() {
 
       <main id="main-content" tabIndex={-1}>
         {/* HERO — Asymmetric Editorial Composition */}
-        <section className="mx-auto max-w-[1240px] px-5 pt-6 pb-10 sm:px-8 sm:pt-8 sm:pb-14">
+        <section className="mx-auto max-w-[1240px] px-5 pt-5 pb-10 sm:px-8 sm:pt-5 sm:pb-14">
           {/* Top coordinate hairline */}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#535862]">
             <span>Nairobi, Kenya · Digital Systems Studio</span>
@@ -144,87 +146,93 @@ export function AgencyPage() {
           </div>
           <div className="anim-rule h-[1px] w-full bg-[#DDD9CE]" />
 
-          <div className="mt-6 grid grid-cols-1 gap-8 lg:mt-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-            {/* Left editorial copy */}
+          <div className="mt-5 grid grid-cols-1 gap-8 lg:mt-6 lg:grid-cols-12 lg:items-start lg:gap-10">
+            {/* Left editorial copy — PAS framing */}
             <div className="lg:col-span-7">
-              <h1 className="anim-mask-1 text-[38px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#111315] sm:text-[50px] lg:text-[58px]">
-                Websites, workflows &amp; AI agents{" "}
+              <p className="anim-mask-1 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#0F3D3E] lg:-mt-1">
+                <span aria-hidden="true" className="h-[1px] w-7 bg-[#A8874F]" />
+                For Kenyan businesses losing enquiries
+              </p>
+              <h1 className="anim-mask-1 mt-3 text-[40px] font-semibold leading-[0.98] tracking-[-0.045em] text-[#111315] sm:text-[54px] lg:text-[60px]">
+                Stop losing clients{" "}<br />{" "}
                 <span className="font-serif font-normal italic tracking-[-0.015em] text-[#0F3D3E]">
-                  built for Kenyan businesses.
+                  to slow replies.
                 </span>
               </h1>
 
-              <p className="anim-mask-2 mt-4 max-w-[540px] text-[15px] leading-[1.65] text-[#4A505A] sm:text-[16px]">
-                Origin Technologies designs and engineers complete digital
-                operations for Nairobi SMEs—pairing fast Next.js websites and 3D
-                product showcases with Supabase databases, n8n automations, and
-                24/7 Swahili &amp; English AI employees.
+              <p className="anim-mask-2 mt-4 max-w-[560px] text-[15px] leading-[1.6] text-[#4A505A] sm:text-[16px]">
+                A customer who messages at 9 PM and waits until morning often
+                books with whoever answered first. Origin Technologies builds
+                flagship websites that earn trust in seconds, plus a 24/7 AI
+                booking engine that replies on WhatsApp in English, Swahili or
+                Sheng — and logs every lead for you.
               </p>
 
-              <div className="anim-mask-3 mt-6 flex flex-wrap items-center gap-3.5">
-                <a
-                  href="#brief"
-                  className="inline-flex min-h-[46px] items-center justify-center bg-[#111315] px-6 text-[13.5px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0F3D3E]"
+              <div className="anim-mask-3 mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleSelectScope(
+                      PACKAGE_QUERY_MAP.audit.option,
+                      PACKAGE_QUERY_MAP.audit.goals
+                    )
+                  }
+                  className="group inline-flex min-h-[48px] items-center justify-center bg-[#111315] px-6 text-[14px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0F3D3E]"
                 >
-                  Book a free 5-minute audit
+                  Get Your Free 5-Min Audit
+                  <span aria-hidden="true" className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </span>
+                </button>
+                <a
+                  href="#work"
+                  className="inline-flex min-h-[48px] items-center justify-center border border-[#111315] bg-transparent px-5 text-[14px] font-medium text-[#111315] transition-colors hover:bg-[#111315] hover:text-[#F7F6F2]"
+                >
+                  See Live Demos
                 </a>
                 <Link
-                  href="/automations"
-                  className="inline-flex min-h-[46px] items-center justify-center border border-[#0F3D3E] bg-white px-5 text-[13.5px] font-medium text-[#0F3D3E] transition-colors hover:bg-[#0F3D3E] hover:text-[#F7F6F2]"
+                  href="/automations#ai-sandbox"
+                  className="font-mono text-[12.5px] text-[#0F3D3E] underline decoration-[#0F3D3E]/40 underline-offset-4 transition-colors hover:decoration-[#0F3D3E]"
                 >
-                  Business Automations →
+                  Test AI Agent →
                 </Link>
-                <a
-                  href="#live-demos"
-                  className="font-mono text-[12.5px] text-[#111315] underline decoration-[#111315]/30 underline-offset-4 transition-colors hover:text-[#0F3D3E] hover:decoration-[#0F3D3E]"
-                >
-                  See 8 live demos ↓
-                </a>
               </div>
 
-              {/* Quiet studio figures */}
-              <div className="mt-7 grid grid-cols-3 gap-4 border-t border-[#DDD9CE] pt-4">
-                <div>
-                  <p className="font-mono text-[16px] font-medium text-[#111315] sm:text-[18px]">
-                    08
-                  </p>
-                  <p className="mt-0.5 text-[12px] text-[#535862]">
-                    Live industry flagships
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-[16px] font-medium text-[#111315] sm:text-[18px]">
-                    KSh pricing
-                  </p>
-                  <p className="mt-0.5 text-[12px] text-[#535862]">
-                    Clear setup &amp; retainers
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-[16px] font-medium text-[#111315] sm:text-[18px]">
-                    24/7 AI
-                  </p>
-                  <p className="mt-0.5 text-[12px] text-[#535862]">
-                    EN · SW · Sheng
-                  </p>
-                </div>
-              </div>
+              {/* Proof-before-payment strip — verifiable facts only */}
+              <ul className="anim-mask-3 mt-6 grid grid-cols-1 divide-y divide-[#DDD9CE] border-y border-[#DDD9CE] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {[
+                  { n: "08", t: "Live industry demos you can click today" },
+                  { n: "KSh", t: "Transparent pricing, published on this page" },
+                  { n: "5 min", t: "Free audit before you commit to anything" },
+                ].map((item) => (
+                  <li key={item.n} className="flex items-baseline gap-3 py-3 sm:block sm:px-4 sm:py-4 sm:first:pl-0">
+                    <span className="shrink-0 font-mono text-[15px] font-medium text-[#0F3D3E] sm:text-[17px]">
+                      {item.n}
+                    </span>
+                    <span className="text-[12.5px] leading-[1.45] text-[#4A505A] sm:mt-1 sm:block">
+                      {item.t}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* Right architectural frame — index of live flagships */}
+            {/* Right architectural frame — live flagship showcase */}
             <div className="lg:col-span-5">
-              <div className="anim-mask-3 border border-[#D4CFC3] bg-white">
+              <div className="anim-mask-3 relative border border-[#CFC9BA] bg-white shadow-[0_30px_60px_-40px_rgba(17,19,21,0.45)]">
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-[2px] bg-[#A8874F]" />
                 <a
                   href="https://safari-travel-template-origin-technologies1.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group block"
                 >
-                  <div className="flex items-center justify-between border-b border-[#E5E1D6] px-3.5 py-2">
+                  <div className="flex items-center justify-between border-b border-[#E5E1D6] px-3.5 py-2.5">
                     <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#535862]">
                       08 / Mara &amp; Rift Expeditions
                     </span>
-                    <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#0F3D3E]">
+                    <span className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#0F3D3E]">
+                      <span aria-hidden="true" className="signal-dot inline-block h-1.5 w-1.5 rounded-full bg-[#0F3D3E]" />
                       Live ↗
                     </span>
                   </div>
@@ -266,13 +274,16 @@ export function AgencyPage() {
                   ))}
                 </div>
                 <a
-                  href="#live-demos"
-                  className="flex min-h-[40px] items-center justify-between border-t border-[#E5E1D6] px-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#535862] transition-colors hover:text-[#111315]"
+                  href="#work"
+                  className="flex min-h-[42px] items-center justify-between border-t border-[#E5E1D6] px-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#535862] transition-colors hover:text-[#111315]"
                 >
                   <span>Selected work · 08 live flagships</span>
                   <span aria-hidden="true">↓</span>
                 </a>
               </div>
+              <p className="mt-3 text-right font-serif text-[15px] italic text-[#535862]">
+                Real builds. Click any screen to open it live.
+              </p>
             </div>
           </div>
         </section>
@@ -456,7 +467,13 @@ export function AgencyPage() {
         {/* 02 / SELECTED WORK — MATTE CHARCOAL BAND */}
         <CaseStudy />
 
-        {/* 03 / PACKAGES & INVESTMENT */}
+        {/* 03 / REVENUE LEAK CALCULATOR */}
+        <RevenueLeakCalculator onSelectScope={handleSelectScope} />
+
+        {/* 04 / COMPARISON */}
+        <ComparisonMatrix />
+
+        {/* 05 / PACKAGES & INVESTMENT */}
         <PackagesSection onSelectScope={handleSelectScope} />
 
         {/* 04 / PROCESS */}
@@ -468,7 +485,7 @@ export function AgencyPage() {
             <div className="reveal flex flex-col justify-between gap-4 border-b border-[#D5D0C3] pb-8 md:flex-row md:items-end">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
-                  04 / How We Work
+                  06 / How We Work
                 </p>
                 <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[40px]">
                   From first call to{" "}

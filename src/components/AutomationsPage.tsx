@@ -95,19 +95,23 @@ export function AutomationsPage() {
           <div className="mt-7 grid grid-cols-1 gap-8 lg:mt-9 lg:grid-cols-12 lg:items-start lg:gap-10">
             {/* Left Editorial Headline */}
             <div className="lg:col-span-7">
-              <h1 className="anim-mask-1 text-[38px] font-semibold leading-[1.02] tracking-[-0.04em] text-[#111315] sm:text-[50px] lg:text-[58px]">
-                Business automations &amp; AI agents{" "}
+              <p className="anim-mask-1 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#0F3D3E]">
+                <span aria-hidden="true" className="h-[1px] w-7 bg-[#A8874F]" />
+                For teams buried in WhatsApp follow-ups
+              </p>
+              <h1 className="anim-mask-1 mt-4 text-[38px] font-semibold leading-[1.0] tracking-[-0.04em] text-[#111315] sm:text-[50px] lg:text-[58px]">
+                Every unanswered message is a client{" "}
                 <span className="font-serif font-normal italic tracking-[-0.015em] text-[#0F3D3E]">
-                  that run while you sleep.
+                  booking somewhere else.
                 </span>
               </h1>
 
               <p className="anim-mask-2 mt-5 max-w-[560px] text-[15px] leading-[1.65] text-[#4A505A] sm:text-[16px]">
-                Origin Technologies builds practical automation systems and
-                isolated 24/7 Managed AI Employees for Kenyan SMEs—answering
-                leads in English and Swahili, capturing bookings, syncing
-                Supabase and Google Sheets, and sending a crisp owner digest
-                every evening at 7:00 PM EAT.
+                Slow replies, forgotten follow-ups and after-hours enquiries
+                quietly cost Kenyan SMEs bookings. Our workflows and isolated
+                24/7 Managed AI Employees answer in English and Swahili around the clock,
+                capture bookings, sync Supabase and Google Sheets, and
+                send you a crisp owner digest every evening at 7:00 PM EAT.
               </p>
 
               <div className="anim-mask-3 mt-7 flex flex-wrap items-center gap-4">
@@ -118,11 +122,17 @@ export function AutomationsPage() {
                   Book a 5-Minute Audit
                 </Link>
                 <a
-                  href="#ai-agents"
+                  href="#ai-sandbox"
                   className="inline-flex min-h-[46px] items-center justify-center border border-[#111315] px-5 text-[13.5px] font-medium text-[#111315] transition-colors hover:bg-[#111315] hover:text-[#F7F6F2]"
                 >
-                  Explore Live Systems
+                  Test the AI Agent Live →
                 </a>
+                <Link
+                  href="/#calculator"
+                  className="font-mono text-[12.5px] text-[#0F3D3E] underline decoration-[#0F3D3E]/40 underline-offset-4 hover:decoration-[#0F3D3E]"
+                >
+                  Calculate your missed-enquiry cost
+                </Link>
                 <a
                   href={CONTACT.whatsappUrl}
                   target="_blank"

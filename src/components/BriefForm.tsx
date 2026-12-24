@@ -132,7 +132,7 @@ export function BriefForm({
           <div className="flex flex-col justify-between border-b border-[#DDD9CE] bg-[#EFECE4] p-7 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
-                06 / Book a Free Audit
+                08 / Book a Free Audit
               </p>
               <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[38px]">
                 Book your free 5-minute{" "}
@@ -148,7 +148,30 @@ export function BriefForm({
               </p>
             </div>
 
-            <dl className="mt-10 divide-y divide-[#D7D2C5] border-t border-[#D7D2C5]">
+            <div className="mt-8 border-t border-[#D7D2C5] pt-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0F3D3E]">
+                What happens next · 3 steps
+              </p>
+              <ol className="mt-4 space-y-3.5">
+                {[
+                  "We review your site & WhatsApp flow.",
+                  "You get a short, specific KSh plan within 24 hours.",
+                  "You decide — zero obligation.",
+                ].map((step, i) => (
+                  <li key={step} className="flex items-start gap-3.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[1px] flex h-6 w-6 shrink-0 items-center justify-center border border-[#0F3D3E]/40 font-mono text-[11px] text-[#0F3D3E]"
+                    >
+                      {i + 1}
+                    </span>
+                    <span className="text-[14px] leading-[1.55] text-[#22262B]">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <dl className="mt-8 divide-y divide-[#D7D2C5] border-t border-[#D7D2C5]">
               <div className="py-4">
                 <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]">
                   WhatsApp Direct
