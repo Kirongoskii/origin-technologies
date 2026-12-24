@@ -84,7 +84,7 @@ export function CaseStudy() {
                       : "border-[#272B33] text-[#8E96A3] hover:text-[#D8DCE3]"
                   }`}
                 >
-                  <span className="mr-1.5 font-mono text-[10.5px] text-[#6B7380]">
+                  <span className="mr-1.5 font-mono text-[10.5px] text-[#8A93A0]">
                     {screen.index}
                   </span>
                   <span className="truncate">{screen.label}</span>

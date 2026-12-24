@@ -49,7 +49,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                   {pkg.recommended ? (
                     <span className="text-[#0F3D3E]">Recommended</span>
                   ) : (
-                    <span className="text-[#8A8475]">{pkg.id === "full-operations" ? "Premium" : pkg.subtitle}</span>
+                    <span className="text-[#6E6A5C]">{pkg.id === "full-operations" ? "Premium" : pkg.subtitle}</span>
                   )}
                 </div>
 
@@ -85,7 +85,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                       key={item}
                       className="flex gap-3 text-[13.5px] leading-[1.5] text-[#22262B]"
                     >
-                      <span className="shrink-0 pt-[3px] font-mono text-[10.5px] text-[#8A8475]">
+                      <span className="shrink-0 pt-[3px] font-mono text-[10.5px] text-[#6E6A5C]">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span>{item}</span>

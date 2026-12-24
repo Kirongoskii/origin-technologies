@@ -58,7 +58,7 @@ export function FlagshipDemos() {
                 }`}
               >
                 <span>{cat}</span>
-                <span className="font-mono text-[10.5px] text-[#6B7380]">
+                <span className="font-mono text-[10.5px] text-[#8A93A0]">
                   {String(count).padStart(2, "0")}
                 </span>
                 <span
@@ -115,7 +115,7 @@ export function FlagshipDemos() {
               <p className="min-w-0 font-mono text-[11px] uppercase tracking-[0.12em] text-[#8E96A3]">
                 {demo.sector}
               </p>
-              <span className="shrink-0 font-mono text-[11px] text-[#6B7380]">
+              <span className="shrink-0 font-mono text-[11px] text-[#8A93A0]">
                 {demo.index} / 08
               </span>
             </div>

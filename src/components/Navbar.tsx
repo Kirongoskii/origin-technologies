@@ -17,6 +17,20 @@ export function Navbar() {
   const isAutomations = pathname === "/automations";
   const [open, setOpen] = useState(false);
   const progressRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Close the mobile drawer with Escape and return focus to the menu button.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   const navLinks: NavLinkItem[] = [
     { href: isHome ? "#work" : "/#work", label: "Work" },
@@ -118,10 +132,12 @@ export function Navbar() {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          aria-label="Toggle navigation menu"
+          aria-controls="mobile-nav-drawer"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center border border-[#DDD9CE] bg-white px-3.5 text-[13px] font-medium text-[#111315] md:hidden"
         >
           {open ? "Close" : "Menu"}
@@ -141,8 +157,11 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-[#DDD9CE] bg-[#F7F6F2] px-5 py-4 md:hidden">
-          <nav className="flex flex-col divide-y divide-[#DDD9CE]">
+        <div
+          id="mobile-nav-drawer"
+          className="border-t border-[#DDD9CE] bg-[#F7F6F2] px-5 py-4 md:hidden"
+        >
+          <nav aria-label="Mobile" className="flex flex-col divide-y divide-[#DDD9CE]">
             {navLinks.map((link) => {
               const active = link.isRoute && isAutomations;
               return (

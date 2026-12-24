@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   BUSINESS_TYPES,
   CONTACT,
@@ -30,6 +31,8 @@ export function BriefForm({
   const [submitError, setSubmitError] = useState("");
   const [referenceCode, setReferenceCode] = useState("");
   const [copied, setCopied] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [consentError, setConsentError] = useState(false);
 
   const buildBriefText = () => {
     const lines = [
@@ -55,6 +58,11 @@ export function BriefForm({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (sending) return;
+    if (!consent) {
+      setConsentError(true);
+      document.getElementById("brief-consent")?.focus();
+      return;
+    }
     const honeypot =
       (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)
         ?.value ?? "";
@@ -78,6 +86,7 @@ export function BriefForm({
               ? window.location.pathname + window.location.search
               : "/",
           website: honeypot,
+          consent,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -199,7 +208,7 @@ export function BriefForm({
                       id="business-type"
                       value={businessType}
                       onChange={(e) => setBusinessType(e.target.value)}
-                      className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] focus:border-[#0F3D3E] focus:outline-none"
+                      className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] focus:border-[#0F3D3E]"
                     >
                       {BUSINESS_TYPES.map((type) => (
                         <option key={type} value={type}>
@@ -220,7 +229,7 @@ export function BriefForm({
                       id="package-select"
                       value={selectedPackage}
                       onChange={(e) => onPackageChange(e.target.value)}
-                      className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] focus:border-[#0F3D3E] focus:outline-none"
+                      className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] focus:border-[#0F3D3E]"
                     >
                       {PACKAGE_SELECT_OPTIONS.map((option) => (
                         <option key={option} value={option}>
@@ -243,10 +252,11 @@ export function BriefForm({
                       id="client-name"
                       type="text"
                       required
+                      autoComplete="name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Grace Wanjiku"
-                      className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] placeholder:text-[#989DA6] focus:border-[#0F3D3E] focus:outline-none"
+                      className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] placeholder:text-[#6B7078] focus:border-[#0F3D3E]"
                     />
                   </div>
 
@@ -261,10 +271,11 @@ export function BriefForm({
                       id="business-name"
                       type="text"
                       required
+                      autoComplete="organization"
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="e.g. Kilimani Fresh Water"
-                      className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] placeholder:text-[#989DA6] focus:border-[#0F3D3E] focus:outline-none"
+                      className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] placeholder:text-[#6B7078] focus:border-[#0F3D3E]"
                     />
                   </div>
                 </div>
@@ -280,10 +291,11 @@ export function BriefForm({
                     id="client-phone"
                     type="tel"
                     required
+                    autoComplete="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+254 7XX XXX XXX"
-                    className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] placeholder:text-[#989DA6] focus:border-[#0F3D3E] focus:outline-none"
+                    className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] placeholder:text-[#6B7078] focus:border-[#0F3D3E]"
                   />
                 </div>
 
@@ -302,7 +314,7 @@ export function BriefForm({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="e.g. grace@business.co.ke"
-                    className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] placeholder:text-[#989DA6] focus:border-[#0F3D3E] focus:outline-none"
+                    className="mt-2 h-11 w-full border border-[#D4CFC3] bg-[#FBFBF9] px-3.5 text-[14px] text-[#111315] placeholder:text-[#6B7078] focus:border-[#0F3D3E]"
                   />
                 </div>
 
@@ -319,11 +331,69 @@ export function BriefForm({
                     value={goals}
                     onChange={(e) => onGoalsChange(e.target.value)}
                     placeholder="What do you want the website, workflow, or AI assistant to handle?"
-                    className="mt-2 w-full border border-[#D4CFC3] bg-[#FBFBF9] p-3.5 text-[14px] text-[#111315] placeholder:text-[#989DA6] focus:border-[#0F3D3E] focus:outline-none"
+                    className="mt-2 w-full border border-[#D4CFC3] bg-[#FBFBF9] p-3.5 text-[14px] text-[#111315] placeholder:text-[#6B7078] focus:border-[#0F3D3E]"
                   />
                 </div>
 
-                <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+                <div className="border-t border-[#ECE9E0] pt-5">
+                  <p
+                    id="brief-privacy-note"
+                    className="text-[12.5px] leading-[1.65] text-[#535862]"
+                  >
+                    We use the details you submit only to reply to your enquiry
+                    and to prepare the free audit, demo, or proposal you asked
+                    for. We never sell your data. Read our{" "}
+                    <Link
+                      href="/privacy"
+                      className="font-medium text-[#0F3D3E] underline decoration-[#0F3D3E]/40 underline-offset-4 hover:decoration-[#0F3D3E]"
+                    >
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
+                  <div className="mt-3 flex items-start gap-3">
+                    <input
+                      id="brief-consent"
+                      name="consent"
+                      type="checkbox"
+                      required
+                      checked={consent}
+                      onChange={(e) => {
+                        setConsent(e.target.checked);
+                        if (e.target.checked) setConsentError(false);
+                      }}
+                      aria-invalid={consentError || undefined}
+                      aria-describedby={
+                        consentError
+                          ? "brief-privacy-note brief-consent-error"
+                          : "brief-privacy-note"
+                      }
+                      className="mt-[3px] h-[18px] w-[18px] shrink-0 cursor-pointer accent-[#0F3D3E]"
+                    />
+                    <label
+                      htmlFor="brief-consent"
+                      className="cursor-pointer text-[13px] leading-[1.6] text-[#22262B]"
+                    >
+                      I agree that Origin Technologies may store and use my
+                      details to respond to this enquiry.{" "}
+                      <span aria-hidden="true" className="text-[#0F3D3E]">
+                        *
+                      </span>
+                    </label>
+                  </div>
+                  {consentError && (
+                    <p
+                      id="brief-consent-error"
+                      role="alert"
+                      className="mt-2 pl-[30px] text-[12.5px] text-[#8A3B2B]"
+                    >
+                      Please tick the box to confirm we may use your details to
+                      reply to you.
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
                   <button
                     type="submit"
                     disabled={sending}
@@ -331,7 +401,7 @@ export function BriefForm({
                   >
                     {sending ? "Sending brief…" : "Send Brief & Get Reference →"}
                   </button>
-                  <span className="text-[12.5px] text-[#6B7280]">
+                  <span className="text-[12.5px] text-[#535862]">
                     Saved securely to our studio pipeline with a reference code.
                   </span>
                 </div>

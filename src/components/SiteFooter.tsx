@@ -96,8 +96,25 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col justify-between gap-2 text-[12px] text-[#7F8794] sm:flex-row">
+        <div className="mt-6 flex flex-col justify-between gap-3 text-[12px] text-[#9BA3AE] sm:flex-row sm:items-center">
           <p>© 2026 Origin Technologies. All rights reserved.</p>
+          <nav
+            aria-label="Legal"
+            className="flex flex-wrap gap-x-5 gap-y-1"
+          >
+            <Link
+              href="/privacy"
+              className="inline-flex min-h-[32px] items-center underline decoration-[#3A404A] underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms"
+              className="inline-flex min-h-[32px] items-center underline decoration-[#3A404A] underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+            >
+              Terms of Service
+            </Link>
+          </nav>
           <p className="font-mono">
             Built in Nairobi · Next.js · Supabase · n8n · Hermes AI
           </p>

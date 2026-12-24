@@ -22,6 +22,7 @@ interface InquiryPayload {
   message?: unknown;
   source_page?: unknown;
   website?: unknown; // honeypot
+  consent?: unknown;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -139,6 +140,9 @@ export async function POST(request: Request) {
   if (businessType) goals.unshift(`Business type: ${businessType}`);
 
   const errors: Record<string, string> = {};
+  if (body.consent !== true)
+    errors.consent =
+      "Please confirm that we may use your details to reply to you.";
   if (!name) errors.name = "Please enter your name.";
   if (!email) errors.email = "Please enter your email address.";
   else if (!EMAIL_RE.test(email))

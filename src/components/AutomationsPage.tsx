@@ -83,7 +83,7 @@ export function AutomationsPage() {
     <div id="top" className="min-h-screen bg-[#F7F6F2] text-[#111315]">
       <Navbar />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {/* HERO — Editorial Capability Statement */}
         <section className="mx-auto max-w-[1240px] px-5 pt-6 pb-12 sm:px-8 sm:pt-8 sm:pb-16">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#535862]">
@@ -681,7 +681,7 @@ export function AutomationsPage() {
                           className={
                             pkg.recommended
                               ? "text-[#0F3D3E]"
-                              : "text-[#8A8475]"
+                              : "text-[#6E6A5C]"
                           }
                         >
                           {pkg.recommended ? "Recommended" : "Premium"}
@@ -722,7 +722,7 @@ export function AutomationsPage() {
                             key={item}
                             className="flex gap-3 text-[13.5px] leading-[1.55] text-[#22262B]"
                           >
-                            <span className="shrink-0 pt-[3px] font-mono text-[10.5px] text-[#8A8475]">
+                            <span className="shrink-0 pt-[3px] font-mono text-[10.5px] text-[#6E6A5C]">
                               {String(idx + 1).padStart(2, "0")}
                             </span>
                             <span>{item}</span>
@@ -759,7 +759,7 @@ export function AutomationsPage() {
             <div className="reveal mt-8 flex flex-col justify-between gap-4 border border-[#DDD9CE] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0F3D3E]">
-                  Start Small · Zero Risk
+                  Start Small · No Obligation
                 </p>
                 <p className="mt-1.5 max-w-[600px] text-[14.5px] leading-[1.6] text-[#4A505A]">
                   Send us your website and WhatsApp flow for a free 5-minute

@@ -134,7 +134,7 @@ export function AgencyPage() {
     <div id="top" className="min-h-screen bg-[#F7F6F2] text-[#111315]">
       <Navbar />
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {/* HERO — Asymmetric Editorial Composition */}
         <section className="mx-auto max-w-[1240px] px-5 pt-6 pb-10 sm:px-8 sm:pt-8 sm:pb-14">
           {/* Top coordinate hairline */}

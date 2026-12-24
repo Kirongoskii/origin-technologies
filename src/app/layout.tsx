@@ -48,6 +48,9 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
       <body className="antialiased selection:bg-[#0F3D3E] selection:text-[#F7F6F2]">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         {children}
       </body>
     </html>

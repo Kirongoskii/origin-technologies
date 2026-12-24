@@ -276,7 +276,7 @@ export function AgentSandbox() {
                   <span className="block text-[13.5px] font-medium">{v.tab}</span>
                   <span
                     className={`mt-0.5 block font-mono text-[10.5px] ${
-                      active ? "text-[#A9C4BF]" : "text-[#6B7280]"
+                      active ? "text-[#A9C4BF]" : "text-[#5F6670]"
                     }`}
                   >
                     {v.business}
@@ -328,7 +328,7 @@ export function AgentSandbox() {
                 m.from === "system" ? (
                   <p
                     key={m.id}
-                    className="mx-auto max-w-[90%] border border-[#DCD6C6] bg-[#F7F6F2] px-3 py-1 text-center font-mono text-[10.5px] text-[#6B7280]"
+                    className="mx-auto max-w-[90%] border border-[#DCD6C6] bg-[#F7F6F2] px-3 py-1 text-center font-mono text-[10.5px] text-[#5F6670]"
                   >
                     {m.text}
                   </p>
@@ -373,7 +373,7 @@ export function AgentSandbox() {
 
             {/* Quick prompts */}
             <div className="border-t border-[#CFCABB] bg-[#F7F6F2] px-4 pt-3 pb-3 sm:px-5">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#6B7280]">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#5F6670]">
                 Quick-test prompts
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -416,7 +416,7 @@ export function AgentSandbox() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Type a message… e.g. Habari, mna slots leo jioni?"
                   autoComplete="off"
-                  className="h-11 min-w-0 flex-1 border border-[#CFCABB] bg-white px-3.5 text-[13.5px] text-[#111315] placeholder:text-[#989DA6] focus:border-[#0F3D3E] focus:outline-none"
+                  className="h-11 min-w-0 flex-1 border border-[#CFCABB] bg-white px-3.5 text-[13.5px] text-[#111315] placeholder:text-[#6B7078] focus:border-[#0F3D3E]"
                 />
                 <button
                   type="submit"
