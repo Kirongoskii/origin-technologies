@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import {
   BUSINESS_TYPES,
@@ -56,8 +56,34 @@ export function BriefForm({
     `Project Brief — ${businessName || name || "New Kenyan SME Enquiry"}`
   )}&body=${encodeURIComponent(buildBriefText())}`;
 
+  const step1Ref = useRef<HTMLDivElement>(null);
+
+  const validateStep1 = (): boolean => {
+    const container = step1Ref.current;
+    if (!container) return true;
+    const controls = Array.from(
+      container.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")
+    );
+    for (const el of controls) {
+      if (!el.checkValidity()) {
+        el.reportValidity();
+        el.focus();
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const advanceStep = () => {
+    if (validateStep1()) setStep(2);
+  };
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (step === 1) {
+      advanceStep();
+      return;
+    }
     if (sending) return;
     if (!consent) {
       setConsentError(true);
@@ -210,7 +236,16 @@ export function BriefForm({
           {/* Right form / confirmation */}
           <div className="p-7 sm:p-10 lg:col-span-7">
             {!submitted ? (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form
+                onSubmit={handleSubmit}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && step === 1 && (e.target as HTMLElement).tagName !== "TEXTAREA" && (e.target as HTMLElement).tagName !== "BUTTON") {
+                    e.preventDefault();
+                    advanceStep();
+                  }
+                }}
+                className="space-y-5"
+              >
                 <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                   <label htmlFor="brief-website">Website</label>
                   <input id="brief-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
@@ -218,14 +253,13 @@ export function BriefForm({
                 <div className="pb-1">
                   <div className="flex items-center justify-between text-[12px] font-medium text-[#535862]">
                     <span>Step {step} of 2 · {step === 1 ? "Your business & goals" : "Where to send your plan"}</span>
-                    <span className="font-mono text-[#0F3D3E]">{step === 1 ? "38%" : "82%"}</span>
                   </div>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#ECE9E0]" role="progressbar" aria-valuenow={step === 1 ? 38 : 82} aria-valuemin={0} aria-valuemax={100}>
-                    <div className="h-full bg-[#0F3D3E] transition-all duration-300" style={{ width: step === 1 ? "38%" : "82%" }} />
+                  <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#ECE9E0]" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={2} aria-valuetext={`Step ${step} of 2`}>
+                    <div className="h-full bg-[#0F3D3E] transition-all duration-300" style={{ width: step === 1 ? "35%" : "80%" }} />
                   </div>
                 </div>
                 {step === 1 ? (
-                <div className="space-y-5">
+                <div ref={step1Ref} className="space-y-5">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -288,7 +322,7 @@ export function BriefForm({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setStep(2)}
+                  onClick={advanceStep}
                   data-step-next
                   className="inline-flex min-h-[48px] w-full items-center justify-center bg-[#0F3D3E] px-6 text-[14.5px] font-semibold text-[#F7F6F2] transition-all hover:bg-[#0A2B2C] active:scale-[0.98] cursor-pointer sm:w-auto"
                 >
@@ -460,11 +494,12 @@ export function BriefForm({
                     aria-live="polite"
                     className="border border-[#0F3D3E]/25 bg-[#F7F6F2] p-5"
                   >
-                    <p className="font-mono text-[12px] text-[#0F3D3E] font-medium">
-                      Brief Received · Saved Securely
-                    </p>
-                    <h3 className="mt-1.5 text-[20px] font-semibold text-[#111315]">
-                      Thanks, {name}. Your audit request is in.
+                    <div className="inline-flex items-center gap-2 bg-[#0F3D3E]/10 px-3 py-1 font-mono text-[12px] font-semibold text-[#0F3D3E]">
+                      <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 10.5l3.5 3.5 7.5-8" /></svg>
+                      Brief Received · Saved
+                    </div>
+                    <h3 className="mt-3 text-[22px] font-semibold tracking-[-0.02em] text-[#111315]">
+                      You&apos;re all set, {name}. Your audit request is in.
                     </h3>
                     <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-[#DDD9CE] pt-3">
                       <span className="font-mono text-[12px] text-[#535862] font-medium">
@@ -472,15 +507,19 @@ export function BriefForm({
                       </span>
                       <span
                         data-testid="brief-reference"
-                        className="font-mono text-[20px] font-medium text-[#0F3D3E]"
+                        className="font-mono text-[20px] font-semibold text-[#0F3D3E]"
                       >
                         {referenceCode}
                       </span>
                     </div>
-                    <p className="mt-2 text-[13.5px] text-[#535862]">
-                      Keep this reference for follow-ups. Want a faster reply?
-                      Send the same brief on WhatsApp below.
-                    </p>
+                    <div className="mt-4 border-t border-[#DDD9CE] pt-3.5 text-[13.5px] leading-[1.6] text-[#4A505A]">
+                      <p className="font-semibold text-[#111315]">What happens next</p>
+                      <ul className="mt-1.5 space-y-1">
+                        <li>1. We&apos;ll review your website and WhatsApp response flow.</li>
+                        <li>2. We&apos;ll reply with a clear KSh quote and walk you through a live demo tailored to your industry.</li>
+                        <li>3. Keep reference <strong className="font-mono text-[#111315]">{referenceCode}</strong> handy, or send the brief on WhatsApp below.</li>
+                      </ul>
+                    </div>
                   </div>
                 ) : (
                   <div
@@ -508,13 +547,13 @@ export function BriefForm({
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-12 flex-1 items-center justify-center bg-[#0F3D3E] px-5 text-[14px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0A2B2C]"
+                    className="inline-flex h-12 flex-1 items-center justify-center bg-[#0F3D3E] px-5 text-[14px] font-medium text-[#F7F6F2] transition-all hover:bg-[#0A2B2C] active:scale-[0.98]"
                   >
                     Send on WhatsApp ({CONTACT.whatsappDisplay}) ↗
                   </a>
                   <a
                     href={emailHref}
-                    className="inline-flex h-12 items-center justify-center border border-[#111315] px-5 text-[14px] font-medium text-[#111315] transition-colors hover:bg-[#111315] hover:text-[#F7F6F2]"
+                    className="inline-flex h-12 items-center justify-center border border-[#111315] px-5 text-[14px] font-medium text-[#111315] transition-all hover:bg-[#111315] hover:text-[#F7F6F2] active:scale-[0.98]"
                   >
                     Send via Email
                   </a>

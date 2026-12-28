@@ -201,12 +201,9 @@ export function BeforeAfterJourney() {
                 className="pointer-events-none absolute inset-0 bg-[#EFECE4] p-5 text-[#111315] sm:p-8 lg:p-10"
               >
                 <div className="flex items-center justify-between gap-2 border-b border-[#D5D0C3] pb-3.5">
-                  <div className="flex items-center gap-2.5">
-                    <span className="inline-block h-2 w-2 rounded-full bg-[#8A3B32]" />
-                    <span className="truncate font-mono text-[12px] text-[#7A3028] sm:text-[11px] font-medium">
-                      Without Origin · Manual WhatsApp
-                    </span>
-                  </div>
+                  <span className="truncate font-mono text-[12px] text-[#7A3028] sm:text-[11px] font-medium">
+                    Without Origin · Manual WhatsApp
+                  </span>
                   <span className="shrink-0 font-mono text-[12px] text-[#535862] font-medium">
                     Example
                   </span>

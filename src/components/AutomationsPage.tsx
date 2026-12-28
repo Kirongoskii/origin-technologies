@@ -100,7 +100,7 @@ export function AutomationsPage() {
               <div className="anim-mask-3 mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Link
                   href="/?package=audit#brief"
-                  className="inline-flex min-h-[50px] items-center justify-center bg-[#0F3D3E] px-6 text-[15px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#111315]"
+                  className="inline-flex min-h-[50px] items-center justify-center bg-[#0F3D3E] px-6 text-[15px] font-semibold text-[#F7F6F2] transition-all hover:bg-[#111315] active:scale-[0.98]"
                 >
                   Book a free 5-minute audit
                 </Link>
@@ -232,7 +232,7 @@ export function AutomationsPage() {
 
                     <div className="mt-6 space-y-4">
                       {/* Customer Message */}
-                      <div className="border-l-2 border-[#535862] bg-[#111315] p-4">
+                      <div className="border border-[#2A2F38] bg-[#111315] p-4">
                         <p className="font-mono text-[12px] text-[#8E96A3] font-medium">
                           Customer
                         </p>
@@ -242,7 +242,7 @@ export function AutomationsPage() {
                       </div>
 
                       {/* AI Employee Reply */}
-                      <div className="border-l-2 border-[#8FB5B0] bg-[#0F3D3E]/25 p-4">
+                      <div className="border border-[#245A5B] bg-[#0F3D3E]/25 p-4">
                         <p className="font-mono text-[12px] text-[#8FB5B0] font-medium">
                           Your assistant
                         </p>

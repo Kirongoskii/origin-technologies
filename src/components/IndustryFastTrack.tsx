@@ -82,15 +82,9 @@ export function IndustryFastTrack({ onSelectScope }: IndustryFastTrackProps) {
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 border-b border-[#DDD9CE] pb-6 md:flex-row md:items-end">
           <div>
-            <div className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="inline-block h-[1px] w-6 bg-[#8A6A2F]"
-              />
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#7D5E26]">
-                Pick Your Industry · 8 Live Reference Builds
-              </p>
-            </div>
+            <p className="font-mono text-[12.5px] font-medium text-[#7D5E26]">
+              Pick your industry · 8 live reference builds
+            </p>
             <h2
               id="industries-heading"
               className="mt-2.5 text-[26px] font-semibold leading-[1.15] tracking-[-0.03em] text-[#111315] sm:text-[34px]"

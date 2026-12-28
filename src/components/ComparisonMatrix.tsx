@@ -106,10 +106,7 @@ export function ComparisonMatrix() {
                     {row.agency}
                   </td>
                   <td className={`bg-[#0F3D3E] px-6 py-5 text-[14.5px] font-medium leading-[1.55] text-[#F7F6F2] ${i === ROWS.length - 1 ? "" : "border-b border-[#1E5354]"}`}>
-                    <span className="flex gap-3">
-                      <span aria-hidden="true" className="mt-[9px] h-[1px] w-4 shrink-0 bg-[#C9A96E]" />
-                      <span>{row.origin}</span>
-                    </span>
+                    <span>{row.origin}</span>
                   </td>
                 </tr>
               ))}

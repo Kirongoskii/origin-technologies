@@ -79,7 +79,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                 </ul>
 
                 {pkg.recommended && (
-                  <p className="mt-6 border-l-2 border-[#A8874F] bg-[#F7F6F2] py-2.5 pl-4 pr-3 text-[16px] leading-[1.45] text-[#0F3D3E]">
+                  <p className="mt-6 border border-[#DDD9CE] bg-[#F7F6F2] px-4 py-3 text-[15px] leading-[1.5] text-[#0F3D3E]">
                     Often less than the cost of one full-time front-desk shift —
                     and it works at 11 PM, on Sundays and on holidays.
                   </p>

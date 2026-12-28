@@ -318,9 +318,8 @@ export function AgentSandbox() {
                   <p className="truncate text-[14.5px] font-semibold">
                     {vertical.business}
                   </p>
-                  <p className="flex items-center gap-1.5 font-mono text-[12px] text-[#BFD3CF]">
-                    <span className="signal-dot inline-block h-1.5 w-1.5 rounded-full bg-[#9CC7A8]" />
-                    Online · {vertical.location}
+                  <p className="font-mono text-[12px] text-[#BFD3CF]">
+                    Active · {vertical.location}
                   </p>
                 </div>
               </div>
@@ -504,7 +503,7 @@ export function AgentSandbox() {
               >
                 {turn && a && stage >= 3 ? (
                   <div className="sandbox-step space-y-2.5">
-                    <div className="border-l-2 border-[#8FB5B0] bg-[#16191E] px-3 py-2">
+                    <div className="border border-[#262B33] bg-[#16191E] px-3 py-2">
                       <p className="font-mono text-[12px] text-[#8FB5B0] font-medium">
                         Instant alert → {vertical.owner}
                       </p>

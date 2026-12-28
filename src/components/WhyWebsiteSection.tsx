@@ -86,11 +86,7 @@ export function WhyWebsiteSection({ onSelectScope }: WhyWebsiteSectionProps) {
             {/* Tangible Object: Ownership Deed Strip */}
             <div className="mt-6 border border-[#DDD9CE] bg-[#F7F6F2] p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#111315]">
-                <span className="flex items-center gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-2 w-2 rounded-full bg-[#0F3D3E]"
-                  />
+                <span className="font-medium text-[#111315]">
                   yourbusiness.co.ke
                 </span>
                 <span className="text-[#0F3D3E]">100% Client-Owned</span>
