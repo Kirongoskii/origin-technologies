@@ -11,6 +11,7 @@ import { ComparisonMatrix } from "@/components/ComparisonMatrix";
 import { FaqSection } from "@/components/FaqSection";
 import { BriefForm } from "@/components/BriefForm";
 import { SiteFooter } from "@/components/SiteFooter";
+import { MobileStickyCta } from "@/components/MobileStickyCta";
 import {
   CAPABILITIES,
   INDUSTRIES,
@@ -155,7 +156,7 @@ export function AgencyPage() {
                 Sheng and saves every enquiry for you.
               </p>
 
-              <div className="anim-mask-3 mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="anim-mask-3 mt-7">
                 <button
                   type="button"
                   onClick={() =>
@@ -164,19 +165,13 @@ export function AgencyPage() {
                       PACKAGE_QUERY_MAP.audit.goals
                     )
                   }
-                  className="group inline-flex min-h-[50px] items-center justify-center bg-[#0F3D3E] px-6 text-[15px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#111315]"
+                  className="group inline-flex min-h-[52px] items-center justify-center bg-[#0F3D3E] px-7 text-[15px] font-semibold text-[#F7F6F2] transition-all hover:bg-[#111315] active:scale-[0.98] cursor-pointer"
                 >
                   Book a free 5-minute audit
                   <span aria-hidden="true" className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
                     →
                   </span>
                 </button>
-                <a
-                  href="#work"
-                  className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[#111315] underline decoration-[#111315]/30 underline-offset-[6px] transition-colors hover:decoration-[#111315]"
-                >
-                  See our work
-                </a>
               </div>
 
               <p className="anim-mask-3 mt-8 text-[14px] leading-[1.6] text-[#535862]">
@@ -435,6 +430,7 @@ export function AgencyPage() {
       </main>
 
       <SiteFooter />
+      <MobileStickyCta />
     </div>
   );
 }

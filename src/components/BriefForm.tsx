@@ -31,6 +31,7 @@ export function BriefForm({
   const [submitError, setSubmitError] = useState("");
   const [referenceCode, setReferenceCode] = useState("");
   const [copied, setCopied] = useState(false);
+  const [step, setStep] = useState<1 | 2>(1);
   const [consent, setConsent] = useState(false);
   const [consentError, setConsentError] = useState(false);
 
@@ -214,6 +215,17 @@ export function BriefForm({
                   <label htmlFor="brief-website">Website</label>
                   <input id="brief-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
                 </div>
+                <div className="pb-1">
+                  <div className="flex items-center justify-between text-[12px] font-medium text-[#535862]">
+                    <span>Step {step} of 2 · {step === 1 ? "Your business & goals" : "Where to send your plan"}</span>
+                    <span className="font-mono text-[#0F3D3E]">{step === 1 ? "38%" : "82%"}</span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#ECE9E0]" role="progressbar" aria-valuenow={step === 1 ? 38 : 82} aria-valuemin={0} aria-valuemax={100}>
+                    <div className="h-full bg-[#0F3D3E] transition-all duration-300" style={{ width: step === 1 ? "38%" : "82%" }} />
+                  </div>
+                </div>
+                {step === 1 ? (
+                <div className="space-y-5">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -258,6 +270,33 @@ export function BriefForm({
                   </div>
                 </div>
 
+                <div>
+                  <label
+                    htmlFor="project-goals"
+                    className="block font-mono text-[12px] text-[#535862] font-medium"
+                  >
+                    Project Goals &amp; Notes
+                  </label>
+                  <textarea
+                    id="project-goals"
+                    rows={3}
+                    value={goals}
+                    onChange={(e) => onGoalsChange(e.target.value)}
+                    placeholder="What do you want the website, workflow, or AI assistant to handle?"
+                    className="mt-2 w-full border border-[#D4CFC3] bg-[#FBFBF9] p-3.5 text-[14px] text-[#111315] placeholder:text-[#6B7078] focus:border-[#0F3D3E]"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setStep(2)}
+                  data-step-next
+                  className="inline-flex min-h-[48px] w-full items-center justify-center bg-[#0F3D3E] px-6 text-[14.5px] font-semibold text-[#F7F6F2] transition-all hover:bg-[#0A2B2C] active:scale-[0.98] cursor-pointer sm:w-auto"
+                >
+                  Continue to contact details →
+                </button>
+                </div>
+                ) : (
+                <div className="space-y-5">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -336,23 +375,6 @@ export function BriefForm({
                   />
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="project-goals"
-                    className="block font-mono text-[12px] text-[#535862] font-medium"
-                  >
-                    Project Goals &amp; Notes
-                  </label>
-                  <textarea
-                    id="project-goals"
-                    rows={3}
-                    value={goals}
-                    onChange={(e) => onGoalsChange(e.target.value)}
-                    placeholder="What do you want the website, workflow, or AI assistant to handle?"
-                    className="mt-2 w-full border border-[#D4CFC3] bg-[#FBFBF9] p-3.5 text-[14px] text-[#111315] placeholder:text-[#6B7078] focus:border-[#0F3D3E]"
-                  />
-                </div>
-
                 <div className="border-t border-[#ECE9E0] pt-5">
                   <p
                     id="brief-privacy-note"
@@ -411,18 +433,24 @@ export function BriefForm({
                   )}
                 </div>
 
-                <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setStep(1)}
+                    className="inline-flex min-h-[48px] items-center justify-center border border-[#D4CFC3] px-4 text-[14px] font-medium text-[#111315] transition-colors hover:border-[#111315] active:scale-[0.98] cursor-pointer"
+                  >
+                    ← Back
+                  </button>
                   <button
                     type="submit"
                     disabled={sending}
-                    className="inline-flex h-12 disabled:cursor-wait disabled:opacity-70 items-center justify-center bg-[#0F3D3E] px-6 text-[14px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0A2B2C]"
+                    className="inline-flex min-h-[48px] flex-1 disabled:cursor-wait disabled:opacity-70 items-center justify-center bg-[#0F3D3E] px-6 text-[14.5px] font-semibold text-[#F7F6F2] transition-all hover:bg-[#0A2B2C] active:scale-[0.98] cursor-pointer sm:flex-none"
                   >
                     {sending ? "Sending brief…" : "Send my details"}
                   </button>
-                  <span className="text-[12.5px] text-[#535862]">
-                    Saved securely with our studio, along with a reference code.
-                  </span>
                 </div>
+                </div>
+                )}
               </form>
             ) : (
               <div className="space-y-6">
@@ -430,7 +458,7 @@ export function BriefForm({
                   <div
                     role="status"
                     aria-live="polite"
-                    className="border-l-2 border-[#0F3D3E] bg-[#F7F6F2] p-5"
+                    className="border border-[#0F3D3E]/25 bg-[#F7F6F2] p-5"
                   >
                     <p className="font-mono text-[12px] text-[#0F3D3E] font-medium">
                       Brief Received · Saved Securely
@@ -457,7 +485,7 @@ export function BriefForm({
                 ) : (
                   <div
                     role="alert"
-                    className="border-l-2 border-[#8A5A2B] bg-[#F7F6F2] p-5"
+                    className="border border-[#8A5A2B]/30 bg-[#F7F6F2] p-5"
                   >
                     <p className="font-mono text-[12px] text-[#8A5A2B] font-medium">
                       Brief Not Saved Online
