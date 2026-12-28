@@ -29,7 +29,7 @@ export const CAPABILITIES = [
     deliverables: [
       "Custom editorial design built for mobile & desktop",
       "Interactive 3D product models",
-      "Google Maps, WhatsApp click-to-order & local SEO",
+      "Google Maps, WhatsApp ordering and local Google search",
     ],
   },
   {
@@ -45,7 +45,7 @@ export const CAPABILITIES = [
   },
   {
     index: "03",
-    title: "24/7 AI Sales & Support Agents",
+    title: "24/7 AI Sales & Support Assistant",
     description:
       "Custom AI assistants trained on your exact products, prices, and delivery zones—replying naturally in English, Swahili, and Sheng while capturing real leads round the clock.",
     deliverables: [
@@ -83,45 +83,45 @@ export const CASE_STUDY_SCREENS: CaseStudyScreen[] = [
     id: "kabudho-flagship",
     index: "01",
     label: "Kabudho Springs",
-    title: "Kabudho Springs — Commercial Water Storefront",
+    title: "Kabudho Springs water shop",
     caption:
       "Real studio bottle photography across 500 ml, 5 L, and 18 L formats with multi-pack basket selection, WhatsApp ordering, and checkout saved straight to the customer database.",
     image: "/showcase/water-3d.png",
     liveUrl: "https://farm-template-origin-technologies1.vercel.app/water",
-    liveLabel: "Open /water live",
+    liveLabel: "Open water shop",
   },
   {
     id: "kabudho-qa",
     index: "02",
     label: "Quality & Wholesale",
-    title: "KEBS-Aligned Mineral Spread & Wholesale Flow",
+    title: "Water quality and wholesale enquiries",
     caption:
       "Transparent mineral composition, bottling quality standards, and a dedicated wholesale distributor enquiry flow built for Nairobi offices, shops, and events.",
     image: "/showcase/water-qa.png",
     liveUrl: "https://farm-template-origin-technologies1.vercel.app/water",
-    liveLabel: "Inspect quality spread",
+    liveLabel: "See water quality",
   },
   {
     id: "farm-home",
     index: "03",
-    label: "Farm Storefront",
-    title: "Meadowlay Farm — Mobile-First Storefront & Ordering",
+    label: "Farm shop",
+    title: "Meadowlay Farm shop and ordering",
     caption:
-      "Editorial product catalogue, delivery zones across Nairobi, and frictionless ordering backed by a secure customer database and instant automated alerts.",
+      "A product catalogue, delivery zones across Nairobi and simple ordering, saved to a secure customer database with instant alerts.",
     image: "/showcase/farm-home.png",
     liveUrl: "https://farm-template-origin-technologies1.vercel.app/",
-    liveLabel: "Open homepage live",
+    liveLabel: "Open farm shop",
   },
   {
     id: "admin-orders",
     index: "04",
-    label: "Admin & Orders",
-    title: "Private Admin Dashboard & Self-Serve Order Tracker",
+    label: "Order tracking",
+    title: "Order tracking and owner portal",
     caption:
-      "Protected staff dashboard for updating delivery statuses and monitoring the Google Sheets & Gmail alerts, paired with a customer /orders lookup page.",
-    image: "/showcase/admin-dash.png",
-    liveUrl: "https://farm-template-origin-technologies1.vercel.app/admin",
-    liveLabel: "Open /admin live",
+      "Customers can follow their orders on a tracking page, while staff update delivery statuses from a protected owner portal.",
+    image: "/showcase/orders-tracker.png",
+    liveUrl: "https://farm-template-origin-technologies1.vercel.app/orders",
+    liveLabel: "Open order tracking",
   },
 ];
 
@@ -142,7 +142,7 @@ export const PROCESS_STEPS = [
   },
   {
     index: "03",
-    title: "Workflows & AI Wiring",
+    title: "Workflows & AI Setup",
     duration: "Days 7–12",
     description:
       "We connect your customer database, your Admin dashboard, Google Sheets, Gmail alerts, and your 24/7 AI assistant through automated workflows.",
@@ -184,6 +184,12 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
+    id: "why-website",
+    question: "I'm already on Instagram and WhatsApp. Why do I need a website?",
+    answer:
+      "Your website is yours: it doesn't depend on a social feed or an account that can be locked. It helps people who search on Google find you, gives new customers confidence before they pay a deposit, and answers common questions about prices, location and availability so your staff don't have to repeat them all day.",
+  },
+  {
     id: "launch-speed",
     question: "How fast can you launch my website or AI system?",
     answer:
@@ -205,7 +211,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "ai-limits",
     question: "How do AI chat limits and overages work?",
     answer:
-      "AI usage is included in your monthly care retainer: KSh 10,000 – 15,000 / mo for Flagship Digital Presence (including the on-site AI concierge), KSh 25,000 – 45,000 / mo for the 24/7 AI Lead & Booking Engine, and KSh 50,000 – 85,000 / mo for Full Operations & Revenue Automation. We confirm your expected chat volume during the free audit, and high-volume teams can connect their own AI account.",
+      "AI usage is included in your monthly care retainer: KSh 10,000 – 15,000 / mo for Flagship Digital Presence (including the on-site AI assistant), KSh 25,000 – 45,000 / mo for the 24/7 AI Lead & Booking Engine, and KSh 50,000 – 85,000 / mo for Full Operations & Revenue Automation. We confirm your expected chat volume during the free audit, and high-volume teams can connect their own AI account.",
   },
   {
     id: "self-updates",
@@ -282,16 +288,16 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Karura Table",
     tagline: "Nairobi Restaurant & Cafe Flagship",
     description:
-      "Full-bleed luxury hospitality design for a Karen dining room, with reservations, takeaway & delivery ordering, and a live kitchen desk.",
+      "A warm, photo-led site for a Karen dining room, with reservations, takeaway & delivery ordering, and a live kitchen desk.",
     image: "/previews/karura-table-hero.webp",
     imageAlt:
       "Karura Table Nairobi restaurant flagship homepage with full-bleed garden dining room photography",
     displayUrl: "karura-table · live demo",
     liveUrl: "https://restaurant-template-origin-technologies1.vercel.app",
-    stack: ["3D Dining Room", "Reservations", "M-Pesa", "AI Maître D'"],
+    stack: ["Dining Room Map", "Reservations", "M-Pesa", "AI Assistant"],
     opsLinks: [
       {
-        label: "Ops Desk",
+        label: "Staff desk",
         url: "https://restaurant-template-origin-technologies1.vercel.app/admin",
       },
     ],
@@ -304,20 +310,20 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Meridian East Africa",
     tagline: "Kenyan Corporate SME & Advisory Flagship",
     description:
-      "Swiss Editorial B2B design for a regional advisory firm, pairing a KSh/USD scope estimator with a client portal and executive CRM.",
+      "A clean design for a regional advisory firm, with a KSh/USD project estimator, a client portal and a customer records desk.",
     image: "/previews/meridian-east-africa-hero.webp",
     imageAlt:
-      "Meridian East Africa Swiss Editorial corporate advisory homepage with 3D East African trade corridor blueprint globe",
+      "Meridian East Africa advisory homepage with a map of its East African offices",
     displayUrl: "meridian-east-africa · live demo",
     liveUrl: "https://corporate-sme-template.vercel.app",
-    stack: ["3D Trade Globe", "Scope Estimator", "Client Portal", "CRM"],
+    stack: ["Office Map", "Fee Estimator", "Client Portal", "Customer Records"],
     opsLinks: [
       {
         label: "Client Portal",
         url: "https://corporate-sme-template.vercel.app/portal",
       },
       {
-        label: "CRM",
+        label: "Records",
         url: "https://corporate-sme-template.vercel.app/admin",
       },
     ],
@@ -330,13 +336,13 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Sora Sanctuary Nairobi",
     tagline: "Holistic Spa, Hair Atelier & Botanical Wellness",
     description:
-      "Candlelit Gigiri sanctuary with a ritual menu, membership tiers, and online reservations backed by a live bookings desk.",
+      "A Gigiri salon and spa with a treatment menu, memberships and online bookings, managed from a live bookings desk.",
     image: "/previews/sora-sanctuary-hero.webp",
     imageAlt:
       "Sora Sanctuary Nairobi spa homepage with limestone arches and warm botanical interior photography",
     displayUrl: "sora-sanctuary · live demo",
     liveUrl: "https://salon-spa-template.vercel.app",
-    stack: ["Ritual Menu", "Memberships", "Reservations", "AI Concierge"],
+    stack: ["Treatment Menu", "Memberships", "Bookings", "AI Assistant"],
     opsLinks: [
       {
         label: "Bookings Desk",
@@ -348,17 +354,17 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     id: "kora-studio",
     index: "05",
     category: "Commerce",
-    sector: "Kenyan E-Commerce / DTC Store",
+    sector: "Kenyan Online Shop",
     name: "Kora Studio Nairobi",
     tagline: "Handcrafted Leather, Ceramics & Woven Objects",
     description:
-      "Editorial DTC store with studio product photography, a live shopping bag with Nairobi courier zones, M-Pesa checkout, and order tracking.",
+      "Online shop with studio product photography, a live shopping bag with Nairobi courier zones, M-Pesa checkout, and order tracking.",
     image: "/previews/kora-studio-hero.webp",
     imageAlt:
       "Kora Studio Nairobi e-commerce homepage with handcrafted leather weekender bag photography",
     displayUrl: "kora-studio · live demo",
     liveUrl: "https://ecommerce-template-origin-technologies1.vercel.app",
-    stack: ["Shopping Bag", "3D Customizer", "Order Tracker", "AI Stylist"],
+    stack: ["Shopping Bag", "3D Customizer", "Order Tracker", "AI Assistant"],
     opsLinks: [
       {
         label: "Order Tracker",
@@ -378,16 +384,16 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Kibo Residences",
     tagline: "Architectural Residences & Villas in Nairobi",
     description:
-      "Basalt and limestone property developer site with a filterable listings portfolio, KSh mortgage calculator, and private viewing scheduler.",
+      "Property developer site with a filterable listings portfolio, KSh mortgage calculator, and private viewing scheduler.",
     image: "/previews/kibo-residences-hero.webp",
     imageAlt:
       "Kibo Residences real estate homepage with dusk photography of a modern Nairobi residence",
     displayUrl: "kibo-residences · live demo",
     liveUrl: "https://real-estate-template-origin-technologies1.vercel.app",
-    stack: ["3D Maquette", "Mortgage Calculator", "Viewings", "Sales CRM"],
+    stack: ["Listings", "Mortgage Calculator", "Viewings", "Sales Records"],
     opsLinks: [
       {
-        label: "Sales CRM",
+        label: "Sales desk",
         url: "https://real-estate-template-origin-technologies1.vercel.app/admin",
       },
     ],
@@ -400,13 +406,13 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Lavington Dental & Medical",
     tagline: "Private Dental, Aesthetics & Family Medicine",
     description:
-      "Calm medical-editorial clinic site with Kenyan insurance guidance, KSh treatment pricing, and online appointment booking.",
+      "Calm clinic site with Kenyan insurance guidance, KSh treatment pricing, and online appointment booking.",
     image: "/previews/lavington-clinic-hero.webp",
     imageAlt:
       "Lavington Dental & Medical clinic homepage with bright consultation room photography",
     displayUrl: "lavington-clinic · live demo",
     liveUrl: "https://clinic-template-origin-technologies1.vercel.app",
-    stack: ["3D Care Explorer", "Appointments", "Insurance", "Clinic Desk"],
+    stack: ["Services & Prices", "Appointments", "Insurance", "Clinic Desk"],
     opsLinks: [
       {
         label: "Clinic Desk",
@@ -422,13 +428,13 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Mara & Rift Expeditions",
     tagline: "Bespoke Private Kenyan Safaris & Coast Retreats",
     description:
-      "Editorial safari operator site with an interactive 3D Kenya circuit map, instant itinerary quotes, and expedition booking.",
+      "Safari operator site with an interactive map of Kenya, instant itinerary quotes, and expedition booking.",
     image: "/previews/mara-rift-hero.webp",
     imageAlt:
       "Mara & Rift Expeditions safari homepage with golden-hour Maasai Mara landscape photography",
     displayUrl: "mara-rift · live demo",
     liveUrl: "https://safari-travel-template-origin-technologies1.vercel.app",
-    stack: ["3D Circuit Map", "Itinerary Quotes", "Bookings", "AI Concierge"],
+    stack: ["Safari Map", "Itinerary Quotes", "Bookings", "AI Assistant"],
     opsLinks: [
       {
         label: "Expeditions Desk",
@@ -467,13 +473,13 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
     includes: [
       "Custom-branded industry website adapted from our flagship templates",
       "Mobile-first booking or ordering flow",
-      "Live /admin operations desk for your team",
-      "On-site AI concierge for visitor questions",
+      "Private admin dashboard for your team",
+      "On-site AI assistant for visitor questions",
       "Hosting & monthly updates",
     ],
     bestFor:
       "Restaurants, salons, clinics, farms, and SMEs upgrading their digital presence.",
-    cta: "Start a Project",
+    cta: "Start a project",
     selectOption: "Flagship Digital Presence (Setup KSh 65,000 – 120,000)",
     goals:
       "I'd like to discuss the Flagship Digital Presence package (Website + Live Desk) for my business.",
@@ -490,13 +496,13 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
     includes: [
       "WhatsApp & Instagram AI assistant answering FAQs 24/7",
       "Qualifies leads, books appointments, or takes orders",
-      "Every inquiry logged into a live CRM",
+      "Every enquiry saved to your customer records",
       "Instant owner alerts on new leads & bookings",
       "Automatic follow-up on unbooked quotes after 24–48 hours",
     ],
     bestFor:
-      "Clinics, real estate agencies, safari operators, salons, and DTC stores losing leads to slow WhatsApp replies.",
-    cta: "Book a Free 5-Minute Site & WhatsApp Audit",
+      "Clinics, real estate agencies, safari operators, salons, and online shops losing customers to slow WhatsApp replies.",
+    cta: "Book a free audit",
     selectOption: "24/7 AI Lead & Booking Engine (Setup KSh 45,000 – 90,000)",
     goals:
       "I'd like a free 5-minute site & WhatsApp audit and to discuss the 24/7 AI Lead & Booking Engine package.",
@@ -511,14 +517,14 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
     retainerPrice: "KSh 50,000 – 85,000 / mo",
     includes: [
       "Everything in Flagship Digital Presence & AI Lead Engine",
-      "Automated invoice & receipt extraction into spreadsheets or accounting tools",
+      "Invoices and receipts copied automatically into spreadsheets or accounting tools",
       "M-Pesa confirmation workflows",
-      "Daily & weekly owner revenue digests",
-      "Private internal AI assistant trained on your pricing & SOPs",
+      "Daily and weekly owner revenue summaries",
+      "Private internal AI assistant trained on your pricing and procedures",
     ],
     bestFor:
       "Multi-branch clinics, property developers, corporate SMEs, and high-ticket safari firms.",
-    cta: "Start a Project",
+    cta: "Start a project",
     selectOption:
       "Full Operations & Revenue Automation (Setup KSh 150,000 – 300,000+)",
     goals:

@@ -35,10 +35,9 @@ export function Navbar() {
   const navLinks: NavLinkItem[] = [
     { href: isHome ? "#work" : "/#work", label: "Work" },
     { href: "/automations", label: "Automations", isRoute: true },
-    { href: isHome ? "#services" : "/#services", label: "Capabilities" },
-    { href: isHome ? "#packages" : "/#packages", label: "Packages" },
-    { href: isHome ? "#process" : "/#process", label: "Process" },
-    { href: isHome ? "#faq" : "/#faq", label: "FAQ" },
+    { href: isHome ? "#services" : "/#services", label: "Services" },
+    { href: isHome ? "#packages" : "/#packages", label: "Pricing" },
+    { href: isHome ? "#faq" : "/#faq", label: "Questions" },
   ];
 
   const auditHref = isHome ? "#brief" : "/?package=audit#brief";
@@ -175,11 +174,6 @@ export function Navbar() {
                   }`}
                 >
                   <span>{link.label}</span>
-                  {link.isRoute && (
-                    <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#0F3D3E]">
-                      {active ? "Active" : "AI & Workflows →"}
-                    </span>
-                  )}
                 </Link>
               );
             })}

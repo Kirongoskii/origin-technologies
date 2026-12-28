@@ -36,22 +36,17 @@ export function ComparisonMatrix() {
     <section
       id="compare"
       aria-labelledby="compare-title"
-      className="border-t border-[#DDD9CE] bg-[#F7F6F2] py-16 sm:py-24"
+      className="border-t border-[#DDD9CE] bg-[#F7F6F2] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="reveal grid grid-cols-1 gap-6 border-b border-[#DDD9CE] pb-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
-              04 / Compare Your Options
-            </p>
             <h2
               id="compare-title"
-              className="mt-3 text-[32px] font-semibold leading-[1.06] tracking-[-0.035em] text-[#111315] sm:text-[46px]"
+              className="text-[32px] font-semibold leading-[1.06] tracking-[-0.035em] text-[#111315] sm:text-[46px]"
             >
               Why Nairobi owners{" "}
-              <span className="font-serif font-normal italic text-[#0F3D3E]">
-                choose Origin.
-              </span>
+              choose Origin.
             </h2>
           </div>
           <p className="max-w-[400px] text-[14.5px] leading-[1.6] text-[#535862] lg:col-span-4">
@@ -74,7 +69,7 @@ export function ComparisonMatrix() {
             </colgroup>
             <thead>
               <tr className="align-bottom">
-                <th scope="col" className="border-b border-[#111315] pb-4 pr-4 font-mono text-[11px] font-normal uppercase tracking-[0.14em] text-[#535862]">
+                <th scope="col" className="border-b border-[#111315] pb-4 pr-4 font-mono text-[12px] font-normal text-[#535862] font-medium">
                   What you&apos;re weighing
                 </th>
                 <th scope="col" className="border-b border-[#111315] px-5 pb-4 text-[17px] font-medium tracking-[-0.01em] text-[#4A505A]">
@@ -84,10 +79,10 @@ export function ComparisonMatrix() {
                   Large agency
                 </th>
                 <th scope="col" className="border-t-2 border-t-[#C9A96E] bg-[#0F3D3E] px-6 pt-5 pb-4 text-[#F7F6F2]">
-                  <span className="block font-mono text-[10.5px] font-normal uppercase tracking-[0.14em] text-[#C9A96E]">
+                  <span className="block font-mono text-[12px] font-normal text-[#C9A96E] font-medium">
                     Nairobi studio
                   </span>
-                  <span className="mt-1 block font-serif text-[26px] font-normal italic leading-none">
+                  <span className="mt-1 block text-[26px] font-normal leading-none">
                     Origin Technologies
                   </span>
                 </th>
@@ -97,7 +92,7 @@ export function ComparisonMatrix() {
               {ROWS.map((row, i) => (
                 <tr key={row.criterion} className="group align-top">
                   <th scope="row" className="border-b border-[#DDD9CE] py-5 pr-4">
-                    <span className="mr-3 font-mono text-[11px] text-[#6E6A5C]">
+                    <span className="mr-3 font-mono text-[12px] text-[#6E6A5C]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#111315]">
@@ -127,26 +122,26 @@ export function ComparisonMatrix() {
           {ROWS.map((row, i) => (
             <article key={row.criterion} className="border border-[#DDD9CE] bg-white">
               <h3 className="flex items-baseline gap-3 border-b border-[#DDD9CE] px-4 py-3.5 text-[15.5px] font-semibold tracking-[-0.01em] text-[#111315]">
-                <span className="font-mono text-[11px] font-normal text-[#6E6A5C]">
+                <span className="font-mono text-[12px] font-normal text-[#6E6A5C]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {row.criterion}
               </h3>
               <dl>
                 <div className="flex gap-3 px-4 py-2.5">
-                  <dt className="w-[92px] shrink-0 pt-[2px] font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#6E6A5C]">
+                  <dt className="w-[92px] shrink-0 pt-[2px] font-mono text-[12px] text-[#6E6A5C] font-medium">
                     Freelancer
                   </dt>
                   <dd className="text-[13.5px] leading-[1.5] text-[#535862]">{row.freelancer}</dd>
                 </div>
                 <div className="flex gap-3 border-t border-[#ECE9E0] px-4 py-2.5">
-                  <dt className="w-[92px] shrink-0 pt-[2px] font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#6E6A5C]">
+                  <dt className="w-[92px] shrink-0 pt-[2px] font-mono text-[12px] text-[#6E6A5C] font-medium">
                     Large agency
                   </dt>
                   <dd className="text-[13.5px] leading-[1.5] text-[#535862]">{row.agency}</dd>
                 </div>
                 <div className="flex gap-3 border-t-2 border-t-[#C9A96E] bg-[#0F3D3E] px-4 py-3">
-                  <dt className="w-[92px] shrink-0 pt-[2px] font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#C9A96E]">
+                  <dt className="w-[92px] shrink-0 pt-[2px] font-mono text-[12px] text-[#C9A96E] font-medium">
                     Origin
                   </dt>
                   <dd className="text-[13.5px] font-medium leading-[1.5] text-[#F7F6F2]">{row.origin}</dd>

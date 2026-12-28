@@ -16,13 +16,12 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="mt-4 max-w-[300px] text-[13.5px] leading-[1.65] text-[#9BA3AE]">
-              Nairobi digital systems studio engineering flagship websites,
-              automated business workflows, and 24/7 Managed AI Employees for
-              Kenyan businesses.
+              A Nairobi studio building websites, workflows and AI assistants
+              for Kenyan businesses.
             </p>
-            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[11.5px] uppercase tracking-[0.1em] text-[#C5C9D0]">
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[12.5px] text-[#C5C9D0] font-medium">
               <Link href="/" className="transition-colors hover:text-white">
-                Studio
+                Home
               </Link>
               <Link
                 href="/automations"
@@ -34,27 +33,24 @@ export function SiteFooter() {
                 href="/#packages"
                 className="transition-colors hover:text-white"
               >
-                Packages
+                Pricing
               </Link>
               <Link
                 href="/#brief"
                 className="transition-colors hover:text-white"
               >
-                Free Audit
+                Free audit
               </Link>
             </div>
           </div>
 
           <div className="md:col-span-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7F8794]">
-              Live Flagship Demos (08)
+            <p className="font-mono text-[12px] text-[#7F8794] font-medium">
+              Live demos
             </p>
             <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-[13px] text-[#C5C9D0] sm:grid-cols-2">
               {FLAGSHIP_DEMOS.map((demo) => (
                 <li key={demo.id} className="flex gap-2">
-                  <span className="pt-[3px] font-mono text-[10.5px] text-[#7F8794]">
-                    {demo.index}
-                  </span>
                   <a
                     href={demo.liveUrl}
                     target="_blank"
@@ -69,8 +65,8 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#7F8794]">
-              Contact Nairobi Studio
+            <p className="font-mono text-[12px] text-[#7F8794] font-medium">
+              Contact
             </p>
             <ul className="mt-3 space-y-2 font-mono text-[13px] text-[#C5C9D0]">
               <li>

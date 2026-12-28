@@ -11,25 +11,19 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
     <span id="pricing" aria-hidden="true" className="block" />
     <section
       id="packages"
-      className="border-t border-[#DDD9CE] bg-[#F7F6F2] py-16 sm:py-24"
+      className="border-t border-[#DDD9CE] bg-[#F7F6F2] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="reveal flex flex-col justify-between gap-6 border-b border-[#DDD9CE] pb-8 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
-              05 / Packages &amp; Investment (KSh)
-            </p>
-            <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[42px]">
+            <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[42px]">
               Websites that win clients.{" "}
-              <span className="font-serif font-normal italic text-[#0F3D3E]">
-                AI that keeps them.
-              </span>
+              AI that keeps them.
             </h2>
           </div>
           <p className="max-w-[440px] text-[14.5px] leading-[1.6] text-[#535862]">
-            Three ways to work with Origin Technologies — from a flagship
-            website with a live operations desk, to a 24/7 WhatsApp AI booking
-            engine, to full operations and revenue automation.
+            Choose a website, an AI assistant for WhatsApp, or both with your
+            daily operations automated.
           </p>
         </div>
 
@@ -44,25 +38,16 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
               }`}
             >
               <div className="flex flex-1 flex-col p-6 sm:p-8">
-                <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.12em]">
-                  <span className="text-[#535862]">{pkg.index} / 03</span>
-                  {pkg.recommended ? (
-                    <span className="text-[#0F3D3E]">Recommended</span>
-                  ) : (
-                    <span className="text-[#6E6A5C]">{pkg.id === "full-operations" ? "Premium" : pkg.subtitle}</span>
-                  )}
-                </div>
-
-                <h3 className="mt-5 text-[24px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#111315]">
+                <h3 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#111315]">
                   {pkg.name}
                 </h3>
-                <p className="mt-1 font-serif text-[17px] italic text-[#0F3D3E]">
+                <p className="mt-1 text-[17px] text-[#0F3D3E]">
                   {pkg.recommended ? `${pkg.subtitle} · Most popular` : pkg.subtitle}
                 </p>
 
                 <dl className="mt-6 divide-y divide-[#E3DFD4] border-y border-[#E3DFD4]">
                   <div className="flex items-baseline justify-between gap-3 py-3">
-                    <dt className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#535862]">
+                    <dt className="font-mono text-[12px] text-[#535862] font-medium">
                       {pkg.setupLabel}
                     </dt>
                     <dd className="font-mono text-[14px] font-medium tracking-[-0.02em] whitespace-nowrap text-[#111315] sm:text-[15.5px]">
@@ -70,7 +55,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                     </dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-3 py-3">
-                    <dt className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#535862]">
+                    <dt className="font-mono text-[12px] text-[#535862] font-medium">
                       Care retainer
                     </dt>
                     <dd className="font-mono text-[14px] font-medium tracking-[-0.02em] whitespace-nowrap text-[#111315] sm:text-[15.5px]">
@@ -85,7 +70,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                       key={item}
                       className="flex gap-3 text-[13.5px] leading-[1.5] text-[#22262B]"
                     >
-                      <span className="shrink-0 pt-[3px] font-mono text-[10.5px] text-[#6E6A5C]">
+                      <span className="shrink-0 pt-[3px] font-mono text-[12px] text-[#6E6A5C]">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span>{item}</span>
@@ -94,14 +79,14 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                 </ul>
 
                 {pkg.recommended && (
-                  <p className="mt-6 border-l-2 border-[#A8874F] bg-[#F7F6F2] py-2.5 pl-4 pr-3 font-serif text-[16px] italic leading-[1.45] text-[#0F3D3E]">
+                  <p className="mt-6 border-l-2 border-[#A8874F] bg-[#F7F6F2] py-2.5 pl-4 pr-3 text-[16px] leading-[1.45] text-[#0F3D3E]">
                     Often less than the cost of one full-time front-desk shift —
                     and it works at 11 PM, on Sundays and on holidays.
                   </p>
                 )}
 
                 <p className="mt-6 border-t border-[#E3DFD4] pt-4 text-[13px] leading-[1.55] text-[#535862]">
-                  <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#0F3D3E]">
+                  <span className="font-mono text-[12px] text-[#0F3D3E] font-medium">
                     Best for —{" "}
                   </span>
                   {pkg.bestFor}
@@ -127,8 +112,8 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
 
         <div className="reveal mt-10 grid grid-cols-1 border border-[#CFC9BA] md:grid-cols-2">
           <div className="border-b border-[#CFC9BA] p-6 sm:p-7 md:border-r md:border-b-0">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A8874F]">
-              Focused Studio Capacity
+            <p className="font-mono text-[12px] text-[#A8874F] font-medium">
+              A small number of clients
             </p>
             <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#22262B]">
               We take on a small number of builds each month so every client
@@ -136,8 +121,8 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
             </p>
           </div>
           <div className="bg-white p-6 sm:p-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0F3D3E]">
-              Low-Risk First Step
+            <p className="font-mono text-[12px] text-[#0F3D3E] font-medium">
+              Start with a free audit
             </p>
             <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#22262B]">
               Start with a free 5-minute site &amp; WhatsApp audit. Zero

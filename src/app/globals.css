@@ -11,7 +11,7 @@
   --color-accent-dark: #0a2b2c;
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
-  --font-mono: var(--font-mono);
+  --font-mono: var(--font-sans);
 }
 
 :root {

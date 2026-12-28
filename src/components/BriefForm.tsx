@@ -125,20 +125,15 @@ export function BriefForm({
   };
 
   return (
-    <section id="brief" className="bg-[#F7F6F2] py-16 sm:py-24">
+    <section id="brief" className="bg-[#F7F6F2] py-14 sm:py-20">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="reveal grid grid-cols-1 border border-[#DDD9CE] bg-white lg:grid-cols-12">
           {/* Left studio details */}
           <div className="flex flex-col justify-between border-b border-[#DDD9CE] bg-[#EFECE4] p-7 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#535862]">
-                08 / Book a Free Audit
-              </p>
-              <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[38px]">
+              <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[38px]">
                 Book your free 5-minute{" "}
-                <span className="font-serif font-normal italic text-[#0F3D3E]">
-                  site &amp; WhatsApp audit.
-                </span>
+                site &amp; WhatsApp audit.
               </h2>
               <p className="mt-4 text-[14.5px] leading-[1.65] text-[#454A54]">
                 Tell us what your business sells and how enquiries come in today.
@@ -149,7 +144,7 @@ export function BriefForm({
             </div>
 
             <div className="mt-8 border-t border-[#D7D2C5] pt-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0F3D3E]">
+              <p className="font-mono text-[12px] text-[#0F3D3E] font-medium">
                 What happens next · 3 steps
               </p>
               <ol className="mt-4 space-y-3.5">
@@ -161,7 +156,7 @@ export function BriefForm({
                   <li key={step} className="flex items-start gap-3.5">
                     <span
                       aria-hidden="true"
-                      className="mt-[1px] flex h-6 w-6 shrink-0 items-center justify-center border border-[#0F3D3E]/40 font-mono text-[11px] text-[#0F3D3E]"
+                      className="mt-[1px] flex h-6 w-6 shrink-0 items-center justify-center border border-[#0F3D3E]/40 font-mono text-[12px] text-[#0F3D3E]"
                     >
                       {i + 1}
                     </span>
@@ -173,7 +168,7 @@ export function BriefForm({
 
             <dl className="mt-8 divide-y divide-[#D7D2C5] border-t border-[#D7D2C5]">
               <div className="py-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]">
+                <dt className="font-mono text-[12px] text-[#535862] font-medium">
                   WhatsApp Direct
                 </dt>
                 <dd className="mt-1">
@@ -188,7 +183,7 @@ export function BriefForm({
                 </dd>
               </div>
               <div className="py-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]">
+                <dt className="font-mono text-[12px] text-[#535862] font-medium">
                   Studio Email
                 </dt>
                 <dd className="mt-1">
@@ -201,7 +196,7 @@ export function BriefForm({
                 </dd>
               </div>
               <div className="py-4">
-                <dt className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]">
+                <dt className="font-mono text-[12px] text-[#535862] font-medium">
                   Location
                 </dt>
                 <dd className="mt-1 text-[14px] text-[#111315]">
@@ -223,7 +218,7 @@ export function BriefForm({
                   <div>
                     <label
                       htmlFor="business-type"
-                      className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                      className="block font-mono text-[12px] text-[#535862] font-medium"
                     >
                       Business Type
                     </label>
@@ -244,7 +239,7 @@ export function BriefForm({
                   <div>
                     <label
                       htmlFor="package-select"
-                      className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                      className="block font-mono text-[12px] text-[#535862] font-medium"
                     >
                       Desired Package
                     </label>
@@ -267,7 +262,7 @@ export function BriefForm({
                   <div>
                     <label
                       htmlFor="client-name"
-                      className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                      className="block font-mono text-[12px] text-[#535862] font-medium"
                     >
                       Your Name *
                     </label>
@@ -286,7 +281,7 @@ export function BriefForm({
                   <div>
                     <label
                       htmlFor="business-name"
-                      className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                      className="block font-mono text-[12px] text-[#535862] font-medium"
                     >
                       Business Name *
                     </label>
@@ -306,7 +301,7 @@ export function BriefForm({
                 <div>
                   <label
                     htmlFor="client-phone"
-                    className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                    className="block font-mono text-[12px] text-[#535862] font-medium"
                   >
                     Phone / WhatsApp Number *
                   </label>
@@ -325,7 +320,7 @@ export function BriefForm({
                 <div>
                   <label
                     htmlFor="client-email"
-                    className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                    className="block font-mono text-[12px] text-[#535862] font-medium"
                   >
                     Email Address *
                   </label>
@@ -344,7 +339,7 @@ export function BriefForm({
                 <div>
                   <label
                     htmlFor="project-goals"
-                    className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#535862]"
+                    className="block font-mono text-[12px] text-[#535862] font-medium"
                   >
                     Project Goals &amp; Notes
                   </label>
@@ -422,7 +417,7 @@ export function BriefForm({
                     disabled={sending}
                     className="inline-flex h-12 disabled:cursor-wait disabled:opacity-70 items-center justify-center bg-[#0F3D3E] px-6 text-[14px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0A2B2C]"
                   >
-                    {sending ? "Sending brief…" : "Send Brief & Get Reference →"}
+                    {sending ? "Sending brief…" : "Send my details"}
                   </button>
                   <span className="text-[12.5px] text-[#535862]">
                     Saved securely with our studio, along with a reference code.
@@ -437,19 +432,19 @@ export function BriefForm({
                     aria-live="polite"
                     className="border-l-2 border-[#0F3D3E] bg-[#F7F6F2] p-5"
                   >
-                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0F3D3E]">
+                    <p className="font-mono text-[12px] text-[#0F3D3E] font-medium">
                       Brief Received · Saved Securely
                     </p>
                     <h3 className="mt-1.5 text-[20px] font-semibold text-[#111315]">
                       Thanks, {name}. Your audit request is in.
                     </h3>
                     <div className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-[#DDD9CE] pt-3">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#535862]">
+                      <span className="font-mono text-[12px] text-[#535862] font-medium">
                         Reference
                       </span>
                       <span
                         data-testid="brief-reference"
-                        className="font-mono text-[20px] font-medium tracking-[0.04em] text-[#0F3D3E]"
+                        className="font-mono text-[20px] font-medium text-[#0F3D3E]"
                       >
                         {referenceCode}
                       </span>
@@ -464,7 +459,7 @@ export function BriefForm({
                     role="alert"
                     className="border-l-2 border-[#8A5A2B] bg-[#F7F6F2] p-5"
                   >
-                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8A5A2B]">
+                    <p className="font-mono text-[12px] text-[#8A5A2B] font-medium">
                       Brief Not Saved Online
                     </p>
                     <h3 className="mt-1.5 text-[20px] font-semibold text-[#111315]">

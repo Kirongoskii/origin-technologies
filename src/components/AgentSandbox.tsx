@@ -57,7 +57,7 @@ function welcomeMessages(business: string): ChatMessage[] {
     {
       id: 0,
       from: "system",
-      text: "Simulated WhatsApp Business chat · replies are generated locally",
+      text: "Example WhatsApp chat",
       time: "",
     },
     {
@@ -240,30 +240,24 @@ export function AgentSandbox() {
   return (
     <section
       id="ai-sandbox"
-      className="border-b border-[#DDD9CE] bg-[#EFECE4] py-16 sm:py-24"
+      className="border-b border-[#DDD9CE] bg-[#EFECE4] py-14 sm:py-20"
       aria-labelledby="ai-sandbox-title"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="reveal flex flex-col justify-between gap-6 border-b border-[#D7D2C5] pb-8 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0F3D3E]">
-              Live Demo / Interactive AI Employee Sandbox
-            </p>
             <h2
               id="ai-sandbox-title"
-              className="mt-3 max-w-[720px] text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[42px]"
+              className="max-w-[720px] text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[42px]"
             >
               Message the AI employee yourself.{" "}
-              <span className="font-serif font-normal italic text-[#0F3D3E]">
-                See what happens behind the chat.
-              </span>
+              See what happens behind the chat.
             </h2>
           </div>
           <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-[#454A54]">
-            Pick a Kenyan business, tap a test prompt or type your own message
-            in English, Swahili or Sheng. The chat replies like WhatsApp while
-            the panel beside it shows the captured lead details, the save to
-            your database, the owner alert and the evening summary updating in real time.
+            Pick a business and send a message in English, Swahili or Sheng.
+            The panel beside the chat shows what gets saved, the alert you
+            receive and your evening summary.
           </p>
         </div>
 
@@ -271,7 +265,7 @@ export function AgentSandbox() {
         <div className="reveal mt-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div
             role="tablist"
-            aria-label="Choose a business vertical"
+            aria-label="Choose a business"
             className="grid grid-cols-2 border-t border-l border-[#CFCABB] sm:grid-cols-4"
           >
             {SANDBOX_VERTICALS.map((v) => {
@@ -317,20 +311,20 @@ export function AgentSandbox() {
           <div className="flex min-w-0 flex-col border-b border-[#CFCABB] lg:col-span-6 lg:border-r lg:border-b-0">
             <div className="flex items-center justify-between gap-3 border-b border-[#CFCABB] bg-[#0F3D3E] px-4 py-3 text-[#F7F6F2] sm:px-5">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#3C6A66] bg-[#0A2B2C] font-serif text-[17px] italic">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#3C6A66] bg-[#0A2B2C] text-[17px]">
                   {vertical.business.charAt(0)}
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-[14.5px] font-semibold">
                     {vertical.business}
                   </p>
-                  <p className="flex items-center gap-1.5 font-mono text-[10.5px] text-[#BFD3CF]">
+                  <p className="flex items-center gap-1.5 font-mono text-[12px] text-[#BFD3CF]">
                     <span className="signal-dot inline-block h-1.5 w-1.5 rounded-full bg-[#9CC7A8]" />
-                    AI Employee online · {vertical.location}
+                    Online · {vertical.location}
                   </p>
                 </div>
               </div>
-              <span className="hidden font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#BFD3CF] sm:block">
+              <span className="hidden font-mono text-[12px] text-[#BFD3CF] sm:block font-medium">
                 WhatsApp
               </span>
             </div>
@@ -345,7 +339,7 @@ export function AgentSandbox() {
                 m.from === "system" ? (
                   <p
                     key={m.id}
-                    className="mx-auto max-w-[90%] border border-[#DCD6C6] bg-[#F7F6F2] px-3 py-1 text-center font-mono text-[10.5px] text-[#5F6670]"
+                    className="mx-auto max-w-[90%] border border-[#DCD6C6] bg-[#F7F6F2] px-3 py-1 text-center font-mono text-[12px] text-[#5F6670]"
                   >
                     {m.text}
                   </p>
@@ -365,7 +359,7 @@ export function AgentSandbox() {
                     >
                       {m.text}
                       {m.time && (
-                        <span className="mt-1 block text-right font-mono text-[9.5px] text-[#6B7280]">
+                        <span className="mt-1 block text-right font-mono text-[12px] text-[#6B7280]">
                           {m.time}
                           {m.from === "customer" ? " ✓✓" : ""}
                         </span>
@@ -390,8 +384,8 @@ export function AgentSandbox() {
 
             {/* Quick prompts */}
             <div className="border-t border-[#CFCABB] bg-[#F7F6F2] px-4 pt-3 pb-3 sm:px-5">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[#5F6670]">
-                Quick-test prompts
+              <p className="font-mono text-[12px] text-[#5F6670] font-medium">
+                Try an example
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {vertical.prompts.map((p) => (
@@ -404,7 +398,7 @@ export function AgentSandbox() {
                     title={p.text}
                     className="border border-[#CFCABB] bg-white px-2.5 py-1.5 text-left text-[12px] text-[#111315] transition-colors hover:border-[#0F3D3E] disabled:opacity-50"
                   >
-                    <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#0F3D3E]">
+                    <span className="font-mono text-[12px] text-[#0F3D3E] font-medium">
                       {p.label}
                     </span>
                     <span className="mt-0.5 block max-w-[240px] truncate text-[12px] text-[#454A54]">
@@ -454,15 +448,15 @@ export function AgentSandbox() {
           >
             <div className="flex items-center justify-between gap-3 border-b border-[#272B33] px-4 py-3 sm:px-5">
               <div>
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#8FB5B0]">
-                  Behind the Chat · Live View
+                <p className="font-mono text-[12px] text-[#8FB5B0] font-medium">
+                  Behind the chat
                 </p>
                 <p className="mt-0.5 font-mono text-[12px] text-[#C5C9D0]">
-                  AI Employee → Automated Workflow → Your Database
+                  What your assistant does next
                 </p>
               </div>
-              <span className="border border-[#2F353E] px-2 py-1 font-mono text-[10.5px] text-[#9BA3AE]">
-                {turn ? (stage >= 4 ? "All done" : "Working…") : "Awaiting message"}
+              <span className="border border-[#2F353E] px-2 py-1 font-mono text-[12px] text-[#9BA3AE]">
+                {turn ? (stage >= 4 ? "All done" : "Working…") : "Waiting for a message"}
               </span>
             </div>
 
@@ -470,14 +464,14 @@ export function AgentSandbox() {
               {/* 1. Captured lead details */}
               <InspectorBlock
                 index="01"
-                title="Captured Lead Details"
+                title="Customer details"
                 status={stageLabel(1, "Captured", "Reading…")}
                 active={stage >= 1}
               >
                 {leadRows && stage >= 1 ? (
                   <DetailCard rows={leadRows} />
                 ) : (
-                  <Placeholder text="Send a message to see the captured lead details." />
+                  <Placeholder text="Send a message to see the customer details." />
                 )}
               </InspectorBlock>
 
@@ -490,7 +484,7 @@ export function AgentSandbox() {
               >
                 {recordRows && stage >= 2 ? (
                   <div className="sandbox-step">
-                    <p className="mb-2 font-mono text-[11px] text-[#9BA3AE]">
+                    <p className="mb-2 font-mono text-[12px] text-[#9BA3AE]">
                       <span className="text-[#8FB5B0]">✓</span> New customer
                       record added to {vertical.business}&apos;s database
                     </p>
@@ -511,7 +505,7 @@ export function AgentSandbox() {
                 {turn && a && stage >= 3 ? (
                   <div className="sandbox-step space-y-2.5">
                     <div className="border-l-2 border-[#8FB5B0] bg-[#16191E] px-3 py-2">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8FB5B0]">
+                      <p className="font-mono text-[12px] text-[#8FB5B0] font-medium">
                         Instant alert → {vertical.owner}
                       </p>
                       <p className="mt-1 text-[12.5px] leading-[1.55] text-[#E3E5E8]">
@@ -539,21 +533,21 @@ export function AgentSandbox() {
                   <div className="sandbox-step space-y-2.5">
                     {stage >= 4 ? (
                       <div className="sandbox-step border border-[#272B33] bg-[#16191E] px-3 py-2">
-                        <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8FB5B0]">
-                          Daily digest · 7:00 PM EAT · {vertical.business}
+                        <p className="font-mono text-[12px] text-[#8FB5B0] font-medium">
+                          Daily summary · 7:00 PM · {vertical.business}
                         </p>
-                        <p className="mt-1 font-mono text-[11.5px] leading-[1.6] text-[#C5C9D0]">
+                        <p className="mt-1 font-mono text-[12.5px] leading-[1.6] text-[#C5C9D0]">
                           Leads today: {leadCount} · Confirmed {vertical.bookingNoun}s:{" "}
                           {bookedCount} · Human handoffs: {handoffs}
                         </p>
-                        <p className="mt-0.5 font-mono text-[11.5px] leading-[1.6] text-[#9BA3AE]">
+                        <p className="mt-0.5 font-mono text-[12.5px] leading-[1.6] text-[#9BA3AE]">
                           Latest: “{turn.input.length > 60 ? turn.input.slice(0, 57) + "…" : turn.input}” →{" "}
                           {a.language}, {a.intent.replace(/_/g, " ")}
                         </p>
                       </div>
                     ) : (
-                      <p className="font-mono text-[11px] text-[#7F8794]">
-                        Updating 7:00 PM EAT digest…
+                      <p className="font-mono text-[12px] text-[#7F8794]">
+                        Updating 7:00 PM summary…
                       </p>
                     )}
                   </div>
@@ -563,9 +557,8 @@ export function AgentSandbox() {
               </InspectorBlock>
             </div>
 
-            <p className="border-t border-[#23272F] px-4 py-2.5 font-mono text-[10.5px] leading-[1.5] text-[#7F8794] sm:px-5">
-              Demo simulation: runs entirely in your browser with rule-based
-              matching. No outside AI service is used, and no real customer data is stored.
+            <p className="border-t border-[#23272F] px-4 py-2.5 font-mono text-[12px] leading-[1.5] text-[#7F8794] sm:px-5">
+              This is a demo. Nothing you type is stored or sent.
             </p>
           </div>
         </div>
@@ -590,7 +583,7 @@ function InspectorBlock({
   return (
     <div className="px-4 py-4 sm:px-5">
       <div className="flex items-start justify-between gap-3">
-        <p className="flex min-w-0 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#C5C9D0]">
+        <p className="flex min-w-0 items-center gap-2 font-mono text-[12px] text-[#C5C9D0] font-medium">
           <span className="text-[#8FB5B0]">{index}</span>
           <span className="break-words">{title}</span>
         </p>
@@ -609,7 +602,7 @@ function InspectorBlock({
 
 function Placeholder({ text }: { text: string }) {
   return (
-    <p className="border border-dashed border-[#2F353E] px-3 py-2.5 font-mono text-[11.5px] text-[#7F8794]">
+    <p className="border border-dashed border-[#2F353E] px-3 py-2.5 font-mono text-[12.5px] text-[#7F8794]">
       {text}
     </p>
   );
@@ -625,7 +618,7 @@ function DetailCard({ rows }: { rows: DetailRow[] }) {
           key={row.label}
           className="flex items-baseline justify-between gap-3 py-1.5 text-[12px] leading-[1.5]"
         >
-          <dt className="shrink-0 font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#8FB5B0]">
+          <dt className="shrink-0 font-mono text-[12px] text-[#8FB5B0] font-medium">
             {row.label}
           </dt>
           <dd className="min-w-0 break-words text-right text-[#F1E6CF]">{row.value}</dd>

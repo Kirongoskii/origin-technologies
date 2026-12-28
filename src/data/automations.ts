@@ -25,27 +25,27 @@ export const AI_PILLARS = [
   {
     index: "01",
     tag: "WhatsApp · Telegram",
-    title: "24/7 Bilingual AI Employee",
+    title: "Replies day and night",
     description:
-      "Replies in seconds across English, Swahili, and Sheng—answering pricing, availability, and location questions while qualifying serious buyers and capturing structured booking details.",
+      "Replies in seconds across English, Swahili, and Sheng—answering pricing, availability, and location questions while finding serious buyers and taking down their booking details.",
   },
   {
     index: "02",
     tag: "19:00 EAT Daily",
-    title: "7:00 PM EAT Owner Digest",
+    title: "An evening summary at 7:00 PM",
     description:
-      "No more scrolling through 140 WhatsApp messages at night. Every evening at 7:00 PM EAT, your agent sends a crisp summary of new leads, confirmed bookings, pending follow-ups, and the value of open deals.",
+      "No more scrolling through 140 WhatsApp messages at night. Every evening at 7:00 PM EAT, your assistant sends a short summary of new enquiries, confirmed bookings, pending follow-ups, and the value of open deals.",
   },
   {
     index: "03",
     tag: "Only Your Real Prices",
-    title: "Industry-Tuned Playbooks",
+    title: "Uses only your prices and rules",
     description:
-      "Grounded strictly in your live price sheet, service durations, delivery zones, and escalation rules. Built specifically for how Nairobi clinics, restaurants, developers, and shops actually operate.",
+      "It answers from your own price list, service times, delivery zones and rules for when to call your team. Built specifically for how Nairobi clinics, restaurants, developers, and shops actually operate.",
   },
   {
     index: "04",
-    tag: "Kenya DPA Hygiene",
+    tag: "Your data stays yours",
     title: "Private & Fully in Your Control",
     description:
       "Every business gets its own private, dedicated setup for its AI assistant, backed by your own secure database, and your team can step in and take over the chat whenever needed.",
@@ -57,8 +57,8 @@ export const AGENT_PLAYBOOKS: AgentPlaybook[] = [
     id: "clinics",
     index: "01",
     industry: "Clinics & Dental",
-    headline: "Triage, insurance checks & slot booking without front-desk bottlenecks",
-    channels: "WhatsApp Business · Website Concierge",
+    headline: "Insurance checks and appointment booking without a busy front desk",
+    channels: "WhatsApp Business · Website chat",
     customerMessage:
       "Habari, do you accept Jubilee insurance for dental cleaning and do you have a slot tomorrow afternoon?",
     agentReply:
@@ -68,7 +68,7 @@ export const AGENT_PLAYBOOKS: AgentPlaybook[] = [
       "Logs patient name, phone, insurer & preferred slot in your database",
       "Sends 24h & 2h pre-appointment WhatsApp reminders automatically",
     ],
-    handoffRule: "Clinical symptoms, emergency pain, or complex billing escalate immediately to the front desk.",
+    handoffRule: "Symptoms, emergency pain or complicated bills go straight to the front desk.",
     digestEntry: "14 enquiries handled · 6 confirmed appointments · 2 insurance verifications queued",
     demoName: "Lavington Dental & Medical",
     demoUrl: "https://clinic-template-origin-technologies1.vercel.app",
@@ -77,18 +77,18 @@ export const AGENT_PLAYBOOKS: AgentPlaybook[] = [
     id: "real-estate",
     index: "02",
     industry: "Real Estate",
-    headline: "Qualify budgets, send floor plans & book site viewings 24/7",
+    headline: "Check budgets, send floor plans and book viewings day and night",
     channels: "WhatsApp Business · Property Portal",
     customerMessage:
       "Interested in the 2-bedroom units in Kilimani. What is the cash price and payment plan?",
     agentReply:
       "Thank you for reaching out. Our Kilimani 2-bedroom residences start at KSh 11.8M cash, or 20% deposit with balance spread across 18 months during construction. I can share the brochure PDF now—would you prefer a private site viewing this Thursday at 11:00 AM or Saturday at 2:00 PM?",
     systemActions: [
-      "Tags lead by unit type, budget tier & buyer/investor intent",
-      "Syncs viewing slot to sales calendar & customer database",
-      "Triggers automated 48-hour follow-up if brochure goes unanswered",
+      "Notes the unit type, budget and whether they are buying or investing",
+      "Adds the viewing to your sales calendar and customer database",
+      "Follows up after 48 hours if the brochure gets no reply",
     ],
-    handoffRule: "Negotiation requests, diaspora financing, or bulk unit offers route directly to the senior agent.",
+    handoffRule: "Negotiation requests, diaspora financing, or bulk unit offers go straight to your senior agent.",
     digestEntry: "9 property leads qualified · 4 weekend viewings booked · 3 brochures sent",
     demoName: "Kibo Residences",
     demoUrl: "https://real-estate-template-origin-technologies1.vercel.app",
@@ -97,19 +97,19 @@ export const AGENT_PLAYBOOKS: AgentPlaybook[] = [
     id: "hospitality",
     index: "03",
     industry: "Hospitality & Dining",
-    headline: "Table reservations, private dining enquiries & takeaway capture",
+    headline: "Table bookings, private dining enquiries and takeaway orders",
     channels: "WhatsApp Business · Instagram / Web",
     customerMessage:
       "Hey, can we book a garden table for 8 people this Saturday around 7pm? Any vegetarian options?",
     agentReply:
       "We would love to host your group this Saturday at 7:00 PM in our Karen garden dining room. Our chef offers wood-fired seasonal vegetable plates, Swahili coconut curry, and custom tasting menus. Shall I confirm the table for 8 under your name and note any dietary allergies?",
     systemActions: [
-      "Records party size, seating zone & dietary notes in ops desk",
+      "Saves party size, seating and dietary notes to your staff dashboard",
       "Sends instant confirmation + location pin to the guest",
       "Alerts kitchen & floor manager via Gmail/WhatsApp for groups of 6+",
     ],
-    handoffRule: "Private buyouts, corporate events, or special wine pairings escalate to the venue manager.",
-    digestEntry: "22 table requests · 18 confirmed covers · 1 private dining brief escalated",
+    handoffRule: "Private buyouts, corporate events, or special wine pairings go to the venue manager.",
+    digestEntry: "22 table requests · 18 confirmed covers · 1 private dining request for you",
     demoName: "Karura Table",
     demoUrl: "https://restaurant-template-origin-technologies1.vercel.app",
   },
@@ -117,16 +117,16 @@ export const AGENT_PLAYBOOKS: AgentPlaybook[] = [
     id: "safari",
     index: "04",
     industry: "Safari & Travel",
-    headline: "Instant multi-timezone itinerary scoping for international & local guests",
-    channels: "WhatsApp · Website Concierge · Email",
+    headline: "Quick trip planning for guests in any time zone",
+    channels: "WhatsApp · Website chat · Email",
     customerMessage:
       "Hi, we are 4 adults flying into Nairobi in August for 5 days—interested in Maasai Mara and Amboseli.",
     agentReply:
       "Welcome! August is peak Great Migration season in the Mara. A 5-day private circuit (3 nights Mara + 2 nights Amboseli) works best via Wilson Airport flights or 4x4 Land Cruiser. Do you prefer luxury tented camps or mid-range lodges, and are your exact arrival dates set?",
     systemActions: [
-      "Captures guest count, travel dates, accommodation tier & flight needs",
-      "Creates structured itinerary brief in your database & Google Sheets",
-      "Notifies safari consultant immediately with complete lead dossier",
+      "Takes down guest numbers, dates, accommodation and flight needs",
+      "Saves the trip details to your database and Google Sheets",
+      "Notifies safari consultant immediately with all the details",
     ],
     handoffRule: "Custom multi-park quotes and deposit links are finalized by your travel consultant.",
     digestEntry: "6 international enquiries overnight · 4 full itinerary briefs ready for quoting",
@@ -137,7 +137,7 @@ export const AGENT_PLAYBOOKS: AgentPlaybook[] = [
     id: "salons",
     index: "05",
     industry: "Salons & Spas",
-    headline: "Service duration matching, stylist booking & no-show reduction",
+    headline: "Stylist bookings and fewer no-shows",
     channels: "WhatsApp Business · Website",
     customerMessage:
       "Hi, how much is knotless braids medium size and can I come Friday morning?",
@@ -148,7 +148,7 @@ export const AGENT_PLAYBOOKS: AgentPlaybook[] = [
       "Logs booking in your database & sends deposit/prep instructions",
       "Sends automatic evening-before confirmation to cut no-shows",
     ],
-    handoffRule: "Bridal party packages or custom colour consultations route to the salon lead.",
+    handoffRule: "Bridal party packages or custom colour consultations go to the salon manager.",
     digestEntry: "19 service enquiries · 11 appointments booked · 0 missed evening messages",
     demoName: "Sora Sanctuary Nairobi",
     demoUrl: "https://salon-spa-template.vercel.app",
@@ -157,19 +157,19 @@ export const AGENT_PLAYBOOKS: AgentPlaybook[] = [
     id: "ecommerce",
     index: "06",
     industry: "E-Commerce & Retail",
-    headline: "Stock checks, delivery zone quoting & order status lookup",
+    headline: "Stock checks, delivery prices and order updates",
     channels: "WhatsApp Business · Storefront",
     customerMessage:
       "Is the weekender leather bag in stock and how much is delivery to Westlands?",
     agentReply:
       "Yes, the hand-stitched Weekender Tote in Espresso is in stock at KSh 14,500. Same-day rider delivery to Westlands is KSh 350 (free for orders above KSh 15,000). Would you like me to reserve one for you and share the checkout link or M-Pesa order instructions?",
     systemActions: [
-      "Checks live SKU stock & Nairobi delivery zone tariff",
-      "Creates order record in your database & returns /orders tracking code",
-      "Triggers dispatch alert to fulfilment team once payment confirms",
+      "Checks current stock and the delivery price for their area",
+      "Creates order record in your database & sends an order tracking code",
+      "Alerts your delivery team once payment is confirmed",
     ],
-    handoffRule: "Wholesale bulk orders, returns, or custom monograms escalate to store operations.",
-    digestEntry: "31 product queries · 9 orders captured · 12 automated /orders status lookups",
+    handoffRule: "Wholesale bulk orders, returns, or custom monograms go to your team.",
+    digestEntry: "31 product queries · 9 orders captured · 12 order status checks answered",
     demoName: "Kora Studio Nairobi",
     demoUrl: "https://ecommerce-template-origin-technologies1.vercel.app",
   },
@@ -177,10 +177,10 @@ export const AGENT_PLAYBOOKS: AgentPlaybook[] = [
 
 export type WorkflowCategory =
   | "All"
-  | "Lead Intake"
+  | "New Enquiries"
   | "Follow-Up"
   | "Orders & Finance"
-  | "Inbox & CRM";
+  | "Customer Messages";
 
 export interface WorkflowStage {
   step: string;
@@ -202,30 +202,30 @@ export interface AutomationWorkflow {
 
 export const WORKFLOW_CATEGORIES: WorkflowCategory[] = [
   "All",
-  "Lead Intake",
+  "New Enquiries",
   "Follow-Up",
   "Orders & Finance",
-  "Inbox & CRM",
+  "Customer Messages",
 ];
 
 export const AUTOMATION_WORKFLOWS: AutomationWorkflow[] = [
   {
     id: "lead-booking-intake",
     index: "01",
-    category: "Lead Intake",
-    title: "Instant Lead & Booking Intake",
+    category: "New Enquiries",
+    title: "Every new enquiry saved straight away",
     subtitle: "Zero unlogged enquiries between your website and WhatsApp",
     description:
-      "Every form submission or WhatsApp booking request is validated, checked for duplicates, saved directly to your customer database, and routed to the owner within seconds—while the customer receives an immediate confirmation.",
+      "Every form submission or WhatsApp booking request is checked for duplicates, saved to your customer database and sent to you within seconds—while the customer receives an immediate confirmation.",
     stages: [
-      { step: "01", role: "Trigger", label: "Web Form / WhatsApp" },
-      { step: "02", role: "Process / AI", label: "Qualify & Remove Duplicates" },
+      { step: "01", role: "Starts", label: "Web Form / WhatsApp" },
+      { step: "02", role: "Handles", label: "Sort and remove duplicates" },
       { step: "03", role: "Database", label: "Database + Sheets" },
-      { step: "04", role: "Alert", label: "Gmail / WhatsApp Ping" },
+      { step: "04", role: "Alert", label: "Gmail or WhatsApp alert" },
     ],
     outcomes: [
       "Under-10-second response to every new enquiry",
-      "Clean structured lead record with source, service & budget",
+      "A tidy record of where each customer came from, what they want and their budget",
       "Zero manual copying from chat threads into spreadsheets",
     ],
     stack: ["Automated Workflow", "Customer Database", "Gmail", "WhatsApp"],
@@ -234,20 +234,20 @@ export const AUTOMATION_WORKFLOWS: AutomationWorkflow[] = [
     id: "followup-noshow-recovery",
     index: "02",
     category: "Follow-Up",
-    title: "Automated Follow-Up & No-Show Recovery",
-    subtitle: "Recover cold quotes and protect booked calendar slots",
+    title: "Follow-ups and appointment reminders",
+    subtitle: "Bring back quiet quotes and keep appointments filled",
     description:
-      "Scheduled checks watch for unanswered quotes at 24h and 72h, sending polite, context-aware nudges—and automatically dispatch pre-visit reminders before clinic, salon, or property viewing slots.",
+      "Unanswered quotes get a polite follow-up after 24 and 72 hours, and customers are reminded before clinic, salon or viewing appointments.",
     stages: [
-      { step: "01", role: "Trigger", label: "24h / 72h Slot Check" },
-      { step: "02", role: "Process / AI", label: "Contextual Nudge" },
-      { step: "03", role: "Customer Records", label: "Update Lead Stage" },
+      { step: "01", role: "Starts", label: "Quiet quote or upcoming visit" },
+      { step: "02", role: "Handles", label: "Personal follow-up" },
+      { step: "03", role: "Customer Records", label: "Update customer status" },
       { step: "04", role: "Alert", label: "Client Reminder" },
     ],
     outcomes: [
       "Polite bilingual follow-ups without manual chasing",
       "Confirmed or rescheduled appointments before staff wait idle",
-      "Stale opportunities flagged in your 7:00 PM EAT digest",
+      "Quiet quotes listed in your 7:00 PM summary",
     ],
     stack: ["Scheduled Follow-Ups", "AI Employee", "Customer Database", "WhatsApp"],
   },
@@ -255,15 +255,15 @@ export const AUTOMATION_WORKFLOWS: AutomationWorkflow[] = [
     id: "invoice-receipt-orders",
     index: "03",
     category: "Orders & Finance",
-    title: "Invoice, Receipt & Order Operations",
-    subtitle: "Structured order tracking and payment reconciliation",
+    title: "Orders, invoices and receipts",
+    subtitle: "Track orders and match payments without manual entry",
     description:
-      "Connect checkout orders and M-Pesa/payment confirmations directly to your fulfilment records—pulling receipt details into organised Google Sheets or accounting records and updating each customer's self-serve /orders tracker.",
+      "Orders and M-Pesa confirmations go straight into your records. Receipt details are added to Google Sheets or your accounting records, and each customer can check their order status online.",
     stages: [
-      { step: "01", role: "Trigger", label: "Order / M-Pesa Event" },
-      { step: "02", role: "Process / AI", label: "Read & Check Details" },
+      { step: "01", role: "Starts", label: "Order or M-Pesa payment" },
+      { step: "02", role: "Handles", label: "Read & Check Details" },
       { step: "03", role: "Records", label: "Database & Sheets" },
-      { step: "04", role: "Action", label: "Dispatch & /orders" },
+      { step: "04", role: "Action", label: "Dispatch and order tracking" },
     ],
     outcomes: [
       "Every order gets a live status code customers can check themselves",
@@ -275,20 +275,20 @@ export const AUTOMATION_WORKFLOWS: AutomationWorkflow[] = [
   {
     id: "multichannel-inbox-crm",
     index: "04",
-    category: "Inbox & CRM",
-    title: "Multi-Channel Inbox & CRM Routing",
-    subtitle: "One private /admin console across website, WhatsApp & email",
+    category: "Customer Messages",
+    title: "All customer messages in one place",
+    subtitle: "One private dashboard for website, WhatsApp and email",
     description:
-      "Stop losing messages across personal phones and shared inboxes. Incoming enquiries from your site, WhatsApp, and Gmail are tagged by intent, logged into one protected /admin desk, and routed to the right team member.",
+      "Stop losing messages across personal phones and shared inboxes. Enquiries from your site, WhatsApp and Gmail are sorted by what the customer wants, saved in one private dashboard and passed to the right person.",
     stages: [
-      { step: "01", role: "Trigger", label: "Web · WA · Email" },
-      { step: "02", role: "Process / AI", label: "Intent & Priority Tag" },
-      { step: "03", role: "Console", label: "Private /admin Desk" },
-      { step: "04", role: "Alert", label: "Owner Escalation" },
+      { step: "01", role: "Starts", label: "Website, WhatsApp or email" },
+      { step: "02", role: "Handles", label: "Sort by need and urgency" },
+      { step: "03", role: "Saves", label: "Private dashboard" },
+      { step: "04", role: "Alert", label: "Urgent alert to you" },
     ],
     outcomes: [
-      "Single source of truth for all customer conversations & statuses",
-      "Urgent VIP or wholesale requests escalated immediately",
+      "Every customer conversation and its status in one place",
+      "Urgent or wholesale requests sent to you immediately",
       "Full visibility for owners even when away from the desk",
     ],
     stack: ["Automated Workflow", "Customer Database", "Private Staff Dashboard", "Gmail Alerts"],
@@ -299,23 +299,23 @@ export const ROLLOUT_STEPS = [
   {
     index: "01",
     duration: "Days 1–2",
-    title: "Audit & Workflow Map",
+    title: "Review and plan",
     description:
-      "We inspect your current website, WhatsApp flow, and manual handoffs, then map the exact AI playbook, automated workflows, and KSh scope before any building begins.",
+      "We inspect your current website, WhatsApp flow, and manual handoffs, then agree what the assistant will say, which workflows to set up and the KSh price before any building begins.",
   },
   {
     index: "02",
     duration: "Days 3–10",
     title: "Private Build & Testing",
     description:
-      "We set up your AI employee on a private server, connect your customer database, Google Sheets, and Gmail alerts, and stress-test real English and Swahili buyer conversations.",
+      "We set up your AI employee on a private server, connect your customer database, Google Sheets, and Gmail alerts, and test it with real English and Swahili customer conversations.",
   },
   {
     index: "03",
     duration: "Days 11–14",
     title: "Live Launch & Monthly Care",
     description:
-      "We cut over to live traffic, walk your team through the staff dashboard and human handoff controls, verify your 7:00 PM EAT digest, and keep everything tuned monthly.",
+      "We switch it on, show your team the dashboard and how to take over a chat, check your 7:00 PM summary, and keep everything running each month.",
   },
 ];
 
