@@ -109,55 +109,8 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
             </article>
           ))}
         </div>
-
-        <div className="reveal mt-10 grid grid-cols-1 border border-[#CFC9BA] md:grid-cols-2">
-          <div className="border-b border-[#CFC9BA] p-6 sm:p-7 md:border-r md:border-b-0">
-            <p className="font-mono text-[12px] text-[#A8874F] font-medium">
-              A small number of clients
-            </p>
-            <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#22262B]">
-              We take on a small number of builds each month so every client
-              works directly with the founder — no junior handoffs.
-            </p>
-          </div>
-          <div className="bg-white p-6 sm:p-7">
-            <p className="font-mono text-[12px] text-[#0F3D3E] font-medium">
-              Start with a free audit
-            </p>
-            <p className="mt-2.5 text-[14.5px] leading-[1.6] text-[#22262B]">
-              Start with a free 5-minute site &amp; WhatsApp audit. Zero
-              pressure, zero obligation.
-            </p>
-          </div>
-        </div>
-
-        <div className="reveal mt-8 flex flex-col justify-between gap-4 border-b border-[#DDD9CE] pb-6 sm:flex-row sm:items-center">
-          <p className="max-w-[640px] text-[13.5px] leading-[1.6] text-[#535862]">
-            Not sure which tier fits? Start with a free 5-minute review of your
-            website and WhatsApp response flow — we&apos;ll show you exactly
-            where enquiries are slipping through.
-          </p>
-          <AuditButton onSelectScope={onSelectScope} />
-        </div>
       </div>
     </section>
     </>
-  );
-}
-
-function AuditButton({ onSelectScope }: PackagesSectionProps) {
-  return (
-    <button
-      type="button"
-      onClick={() =>
-        onSelectScope(
-          "Free 5-Minute Site & WhatsApp Audit",
-          "I'd like a free 5-minute audit of my website and WhatsApp response flow."
-        )
-      }
-      className="inline-flex min-h-[46px] shrink-0 items-center justify-center bg-[#111315] px-5 text-[13.5px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0F3D3E]"
-    >
-      Book a Free 5-Minute Site &amp; WhatsApp Audit →
-    </button>
   );
 }

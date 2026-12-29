@@ -17,13 +17,13 @@ export function FlagshipDemos() {
       : FLAGSHIP_DEMOS.filter((d) => d.category === category);
 
   return (
-    <div id="live-demos" className="mt-12 border-t border-[#272B33] pt-10 sm:mt-16 sm:pt-12">
+    <div id="live-demos" className="scroll-mt-20">
       {/* Sub-header */}
       <div className="reveal flex flex-col justify-between gap-6 border-b border-[#272B33] pb-8 lg:flex-row lg:items-end">
         <div>
-          <h3 className="text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F7F6F2] sm:text-[38px]">
+          <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F7F6F2] sm:text-[38px]">
             Live demos for eight industries.
-          </h3>
+          </h2>
         </div>
         <p className="max-w-[440px] text-[14.5px] leading-[1.6] text-[#A6AEB9]">
           Each demo is a working site we can adapt for your business, with

@@ -7,7 +7,6 @@ import { CaseStudy } from "@/components/CaseStudy";
 import { BeforeAfterJourney } from "@/components/BeforeAfterJourney";
 import { PackagesSection } from "@/components/PackagesSection";
 import { RevenueLeakCalculator } from "@/components/RevenueLeakCalculator";
-import { ComparisonMatrix } from "@/components/ComparisonMatrix";
 import { FaqSection } from "@/components/FaqSection";
 import { BriefForm } from "@/components/BriefForm";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -67,24 +66,6 @@ const PACKAGE_QUERY_MAP: Record<string, { option: string; goals: string }> = {
       "I'd like a free 5-minute audit of my website, WhatsApp response flow, and automation opportunities.",
   },
 };
-
-const AUTOMATION_HIGHLIGHTS = [
-  {
-    index: "01",
-    title: "AI assistant on WhatsApp",
-    detail: "A private, dedicated setup for each business, replying 24/7 in English & Swahili on WhatsApp & Telegram.",
-  },
-  {
-    index: "02",
-    title: "Automatic follow-ups and records",
-    detail: "New enquiries saved instantly, quotes followed up, reminders sent and M-Pesa records kept up to date.",
-  },
-  {
-    index: "03",
-    title: "Evening summary at 7:00 PM",
-    detail: "Every evening, one crisp Gmail or WhatsApp brief summarizing leads, bookings, and pending actions.",
-  },
-];
 
 export function AgencyPage() {
   const [selectedPackage, setSelectedPackage] = useState(
@@ -316,57 +297,6 @@ export function AgencyPage() {
             );
           })()}
 
-          {/* Dedicated Business Automations & AI Agents Editorial Bridge */}
-          <div className="reveal mt-10 grid grid-cols-1 border border-[#272B33] bg-[#16191E] text-[#F7F6F2] lg:grid-cols-12">
-            <div className="flex flex-col justify-between border-b border-[#272B33] p-7 sm:p-9 lg:col-span-6 lg:border-r lg:border-b-0">
-              <div>
-                <h3 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#F7F6F2] sm:text-[32px]">
-                  Already have a website? Add{" "}
-                  workflows and a 24/7 AI assistant.
-                </h3>
-                <p className="mt-3 max-w-[480px] text-[14px] leading-[1.65] text-[#A6AEB9]">
-                  Add an AI assistant for WhatsApp and Telegram, and workflows that
-                  handle follow-ups, reminders and order records for you.
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/automations"
-                  className="inline-flex min-h-[46px] items-center justify-center bg-[#F7F6F2] px-6 text-[13.5px] font-medium text-[#111315] transition-colors hover:bg-[#8FB5B0]"
-                >
-                  See automations
-                </Link>
-                <Link
-                  href="/automations#ai-sandbox"
-                  className="text-[14px] text-[#C5C9D0] underline decoration-[#C5C9D0]/40 underline-offset-4 hover:text-white"
-                >
-                  Try the AI assistant
-                </Link>
-              </div>
-            </div>
-
-            <div className="divide-y divide-[#272B33] lg:col-span-6">
-              {AUTOMATION_HIGHLIGHTS.map((item) => (
-                <div
-                  key={item.index}
-                  className="flex items-start gap-4 p-6 sm:px-8 sm:py-6"
-                >
-                  <span className="mt-0.5 font-mono text-[12.5px] text-[#8FB5B0]">
-                    {item.index}
-                  </span>
-                  <div>
-                    <h4 className="text-[15.5px] font-semibold tracking-[-0.015em] text-[#F7F6F2]">
-                      {item.title}
-                    </h4>
-                    <p className="mt-1 text-[13.5px] leading-[1.6] text-[#A6AEB9]">
-                      {item.detail}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
           {/* Industries strip */}
           <div className="reveal mt-8 flex flex-col gap-3 border-b border-[#DDD9CE] pb-6 sm:flex-row sm:items-baseline sm:justify-between">
             <span className="shrink-0 font-mono text-[12px] text-[#535862] font-medium">
@@ -385,7 +315,6 @@ export function AgencyPage() {
 
         <PackagesSection onSelectScope={handleSelectScope} />
 
-        <ComparisonMatrix />
 
         {/* 04 / PROCESS */}
         <section
