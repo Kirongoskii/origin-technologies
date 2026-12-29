@@ -144,18 +144,18 @@ export function AgencyPage() {
       <Navbar />
 
       <main id="main-content" tabIndex={-1}>
-        <section className="border-b border-white/10 bg-[#091210] text-[#F7F6F2]">
+        <section className="border-b border-[#DDD9CE] bg-[#F7F6F2] text-[#111315]">
           <div className="mx-auto max-w-[1280px] px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-6">
-                <p className="mb-4 font-mono text-[13px] font-medium text-[#6EE7B7]">
+                <p className="mb-4 font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#0F5132]">
                   Nairobi · Websites, workflows &amp; 24/7 AI assistants
                 </p>
-                <h1 className="anim-mask-1 text-[48px] font-semibold leading-[0.94] tracking-[-0.045em] text-[#F7F6F2] sm:text-[66px] lg:text-[78px]">
+                <h1 className="anim-mask-1 text-[48px] font-semibold leading-[0.94] tracking-[-0.045em] text-[#111315] sm:text-[66px] lg:text-[78px]">
                   Stop losing clients to slow replies.
                 </h1>
 
-                <p className="anim-mask-2 mt-6 max-w-[500px] text-[17px] leading-[1.6] text-white/75">
+                <p className="anim-mask-2 mt-6 max-w-[500px] text-[17px] leading-[1.6] text-[#3F454A]">
                   We build websites for Kenyan businesses with a 24/7 AI
                   assistant that answers on WhatsApp in English, Swahili or
                   Sheng and saves every enquiry.
@@ -170,14 +170,14 @@ export function AgencyPage() {
                         PACKAGE_QUERY_MAP.audit.goals
                       )
                     }
-                    className="group inline-flex min-h-[56px] items-center justify-center bg-[#F7F6F2] px-8 text-[15.5px] font-semibold text-[#091210] transition-all hover:bg-[#6EE7B7] active:scale-[0.98] cursor-pointer"
+                    className="group inline-flex min-h-[56px] items-center justify-center bg-[#111315] px-8 text-[15.5px] font-semibold text-[#F7F6F2] transition-all hover:bg-[#0F5132] active:scale-[0.98] cursor-pointer"
                   >
                     Book a free 5-minute audit
                     <span aria-hidden="true" className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
                       →
                     </span>
                   </button>
-                  <p className="text-[13.5px] text-white/55">
+                  <p className="text-[13.5px] font-medium text-[#5A6066]">
                     8 live demos · Published KSh prices
                   </p>
                 </div>
@@ -185,12 +185,12 @@ export function AgencyPage() {
 
               <div className="anim-mask-3 lg:col-span-6">
                 <a
-                  href="https://safari-travel-template-origin-technologies1.vercel.app"
+                  href="https://safari-travel-template-delta.vercel.app"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group block"
                 >
-                  <div className="aspect-[1440/760] w-full overflow-hidden border border-white/15 bg-[#0B0D10] shadow-[0_36px_80px_-30px_rgba(0,0,0,0.8)]">
+                  <div className="aspect-[1440/760] w-full overflow-hidden border border-[#DDD9CE] bg-[#0B0D10] shadow-[0_30px_60px_-34px_rgba(17,19,21,0.35)]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src="/previews/mara-rift-hero.webp"
@@ -200,9 +200,9 @@ export function AgencyPage() {
                       className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <p className="mt-3 flex justify-between text-[13px] text-white/65">
-                    <span className="font-medium text-[#F7F6F2]">Mara &amp; Rift Expeditions</span>
-                    <span className="group-hover:text-[#6EE7B7]">Open live demo ↗</span>
+                  <p className="mt-3 flex justify-between text-[13px] text-[#5A6066]">
+                    <span className="font-semibold text-[#111315]">Mara &amp; Rift Expeditions</span>
+                    <span className="font-medium text-[#0F5132] group-hover:underline">Open live demo ↗</span>
                   </p>
                 </a>
                 <div className="mt-4 grid grid-cols-3 gap-3">
@@ -214,7 +214,7 @@ export function AgencyPage() {
                       rel="noopener noreferrer"
                       className="group block min-w-0"
                     >
-                      <div className="aspect-[1440/760] w-full overflow-hidden border border-white/12 bg-[#0B0D10]">
+                      <div className="aspect-[1440/760] w-full overflow-hidden border border-[#DDD9CE] bg-[#0B0D10]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={item.image}
@@ -225,7 +225,7 @@ export function AgencyPage() {
                           className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
                         />
                       </div>
-                      <p className="mt-1.5 truncate text-[12px] text-white/60 group-hover:text-[#F7F6F2]">
+                      <p className="mt-1.5 truncate text-[12px] text-[#5A6066] group-hover:text-[#111315]">
                         {item.name}
                       </p>
                     </a>
