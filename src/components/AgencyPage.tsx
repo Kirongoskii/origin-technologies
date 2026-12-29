@@ -91,6 +91,7 @@ export function AgencyPage() {
     PACKAGE_SELECT_OPTIONS[1]
   );
   const [goals, setGoals] = useState("");
+  const [activeCapIdx, setActiveCapIdx] = useState(0);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -143,89 +144,93 @@ export function AgencyPage() {
       <Navbar />
 
       <main id="main-content" tabIndex={-1}>
-        <section className="mx-auto max-w-[1240px] px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
-            <div className="lg:col-span-6">
-              <h1 className="anim-mask-1 text-[42px] font-semibold leading-[1.02] tracking-[-0.045em] text-[#111315] sm:text-[56px] lg:text-[64px]">
-                Stop losing clients to slow replies.
-              </h1>
+        <section className="border-b border-white/10 bg-[#091210] text-[#F7F6F2]">
+          <div className="mx-auto max-w-[1280px] px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-24">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-6">
+                <p className="mb-4 font-mono text-[13px] font-medium text-[#6EE7B7]">
+                  Nairobi · Websites, workflows &amp; 24/7 AI assistants
+                </p>
+                <h1 className="anim-mask-1 text-[48px] font-semibold leading-[0.94] tracking-[-0.045em] text-[#F7F6F2] sm:text-[66px] lg:text-[78px]">
+                  Stop losing clients to slow replies.
+                </h1>
 
-              <p className="anim-mask-2 mt-5 max-w-[520px] text-[16px] leading-[1.6] text-[#4A505A] sm:text-[17px]">
-                We build websites for Kenyan businesses, with a 24/7 AI
-                assistant that answers on WhatsApp in English, Swahili or
-                Sheng and saves every enquiry for you.
-              </p>
+                <p className="anim-mask-2 mt-6 max-w-[500px] text-[17px] leading-[1.6] text-white/75">
+                  We build websites for Kenyan businesses with a 24/7 AI
+                  assistant that answers on WhatsApp in English, Swahili or
+                  Sheng and saves every enquiry.
+                </p>
 
-              <div className="anim-mask-3 mt-7">
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleSelectScope(
-                      PACKAGE_QUERY_MAP.audit.option,
-                      PACKAGE_QUERY_MAP.audit.goals
-                    )
-                  }
-                  className="group inline-flex min-h-[52px] items-center justify-center bg-[#0F3D3E] px-7 text-[15px] font-semibold text-[#F7F6F2] transition-all hover:bg-[#111315] active:scale-[0.98] cursor-pointer"
-                >
-                  Book a free 5-minute audit
-                  <span aria-hidden="true" className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
-                    →
-                  </span>
-                </button>
+                <div className="anim-mask-3 mt-9 flex flex-wrap items-center gap-5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleSelectScope(
+                        PACKAGE_QUERY_MAP.audit.option,
+                        PACKAGE_QUERY_MAP.audit.goals
+                      )
+                    }
+                    className="group inline-flex min-h-[56px] items-center justify-center bg-[#F7F6F2] px-8 text-[15.5px] font-semibold text-[#091210] transition-all hover:bg-[#6EE7B7] active:scale-[0.98] cursor-pointer"
+                  >
+                    Book a free 5-minute audit
+                    <span aria-hidden="true" className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
+                      →
+                    </span>
+                  </button>
+                  <p className="text-[13.5px] text-white/55">
+                    8 live demos · Published KSh prices
+                  </p>
+                </div>
               </div>
 
-              <p className="anim-mask-3 mt-8 text-[14px] leading-[1.6] text-[#535862]">
-                Based in Nairobi. Eight live demo sites and published KSh prices.
-              </p>
-            </div>
-
-            <div className="anim-mask-3 lg:col-span-6">
-              <a
-                href="https://safari-travel-template-origin-technologies1.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
-                <div className="aspect-[1440/760] w-full overflow-hidden border border-[#DDD9CE] bg-[#0B0D10] shadow-[0_30px_60px_-40px_rgba(17,19,21,0.5)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/previews/mara-rift-hero.webp"
-                    alt="Mara & Rift Expeditions safari website demo"
-                    width={1440}
-                    height={760}
-                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
+              <div className="anim-mask-3 lg:col-span-6">
+                <a
+                  href="https://safari-travel-template-origin-technologies1.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block"
+                >
+                  <div className="aspect-[1440/760] w-full overflow-hidden border border-white/15 bg-[#0B0D10] shadow-[0_36px_80px_-30px_rgba(0,0,0,0.8)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/previews/mara-rift-hero.webp"
+                      alt="Mara & Rift Expeditions safari website demo"
+                      width={1440}
+                      height={760}
+                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <p className="mt-3 flex justify-between text-[13px] text-white/65">
+                    <span className="font-medium text-[#F7F6F2]">Mara &amp; Rift Expeditions</span>
+                    <span className="group-hover:text-[#6EE7B7]">Open live demo ↗</span>
+                  </p>
+                </a>
+                <div className="mt-4 grid grid-cols-3 gap-3">
+                  {HERO_PREVIEWS.map((item) => (
+                    <a
+                      key={item.name}
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group block min-w-0"
+                    >
+                      <div className="aspect-[1440/760] w-full overflow-hidden border border-white/12 bg-[#0B0D10]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={item.image}
+                          alt={item.alt}
+                          width={1440}
+                          height={760}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                        />
+                      </div>
+                      <p className="mt-1.5 truncate text-[12px] text-white/60 group-hover:text-[#F7F6F2]">
+                        {item.name}
+                      </p>
+                    </a>
+                  ))}
                 </div>
-                <p className="mt-2.5 flex justify-between text-[13px] text-[#535862]">
-                  <span className="font-medium text-[#111315]">Mara &amp; Rift Expeditions</span>
-                  <span className="group-hover:text-[#0F3D3E]">Open live demo ↗</span>
-                </p>
-              </a>
-              <div className="mt-4 grid grid-cols-3 gap-3">
-                {HERO_PREVIEWS.map((item) => (
-                  <a
-                    key={item.name}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block min-w-0"
-                  >
-                    <div className="aspect-[1440/760] w-full overflow-hidden border border-[#DDD9CE] bg-[#0B0D10]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={item.image}
-                        alt={item.alt}
-                        width={1440}
-                        height={760}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-                      />
-                    </div>
-                    <p className="mt-1.5 truncate text-[12px] text-[#535862] group-hover:text-[#111315]">
-                      {item.name}
-                    </p>
-                  </a>
-                ))}
               </div>
             </div>
           </div>
@@ -251,59 +256,65 @@ export function AgencyPage() {
             </p>
           </div>
 
-          <div className="reveal mt-10 grid grid-cols-1 border-t border-l border-[#DDD9CE] md:grid-cols-3">
-            {CAPABILITIES.map((cap) => {
-              const deepLink =
-                cap.index === "02"
-                  ? { href: "/automations#workflows", label: "See workflows" }
-                  : cap.index === "03"
-                    ? { href: "/automations#ai-agents", label: "See AI assistants" }
-                    : { href: "#live-demos", label: "See the live demos" };
-
-              return (
-                <div
-                  key={cap.index}
-                  className="group flex flex-col justify-between border-r border-b border-[#DDD9CE] bg-white p-7 transition-colors hover:bg-[#FCFBF8] sm:p-8"
-                >
-                  <div>
-                    <h3 className="text-[20px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#111315]">
-                      {cap.title}
-                    </h3>
-                    <p className="mt-3 text-[14px] leading-[1.65] text-[#535862]">
-                      {cap.description}
-                    </p>
-                  </div>
-
-                  <div>
-                    <ul className="mt-6 space-y-2 border-t border-[#ECE9E0] pt-5">
-                      {cap.deliverables.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 text-[13px] leading-[1.5] text-[#22262B]"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#111315]"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-5 border-t border-[#ECE9E0] pt-4">
-                      <Link
-                        href={deepLink.href}
-                        className="inline-flex items-center gap-2 font-mono text-[12.5px] text-[#0F3D3E] transition-colors hover:text-[#111315] font-medium"
+          {(() => {
+            const labels = ["WEBSITES", "WORKFLOWS", "AI ASSISTANTS"];
+            const cap = CAPABILITIES[activeCapIdx] ?? CAPABILITIES[0];
+            const deepLink =
+              cap.index === "02"
+                ? { href: "/automations#workflows", label: "See workflows" }
+                : cap.index === "03"
+                  ? { href: "/automations#ai-agents", label: "See AI assistants" }
+                  : { href: "#live-demos", label: "See the live demos" };
+            return (
+              <div className="reveal mt-10 grid grid-cols-1 items-end gap-10 border border-[#1E2522] bg-[#091210] p-8 text-[#F7F6F2] sm:p-12 lg:grid-cols-12">
+                <div className="flex flex-col items-start gap-1 lg:col-span-7" role="tablist" aria-label="Origin capabilities">
+                  {CAPABILITIES.map((c, idx) => {
+                    const isSel = idx === activeCapIdx;
+                    return (
+                      <button
+                        key={c.index}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSel}
+                        onClick={() => setActiveCapIdx(idx)}
+                        className={
+                          "cursor-pointer text-left text-[clamp(36px,6.2vw,76px)] font-semibold leading-[0.95] tracking-[-0.045em] transition-colors " +
+                          (isSel ? "text-[#6EE7B7]" : "text-white/20 hover:text-white/60")
+                        }
                       >
-                        <span>{deepLink.label}</span>
-                        <span aria-hidden="true">→</span>
-                      </Link>
-                    </div>
+                        {labels[idx] ?? c.title}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="border-t border-white/15 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+                  <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-[#F7F6F2]">
+                    {cap.title}
+                  </h3>
+                  <p className="mt-3 text-[15.5px] leading-[1.65] text-white/75">
+                    {cap.description}
+                  </p>
+                  <ul className="mt-5 space-y-2 border-t border-white/10 pt-4">
+                    {cap.deliverables.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-[13.5px] text-white/85">
+                        <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#6EE7B7]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6">
+                    <Link
+                      href={deepLink.href}
+                      className="inline-flex min-h-[46px] items-center gap-2 bg-[#F7F6F2] px-6 text-[14px] font-semibold text-[#091210] transition-colors hover:bg-[#6EE7B7]"
+                    >
+                      <span>{deepLink.label}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })()}
 
           {/* Dedicated Business Automations & AI Agents Editorial Bridge */}
           <div className="reveal mt-10 grid grid-cols-1 border border-[#272B33] bg-[#16191E] text-[#F7F6F2] lg:grid-cols-12">
