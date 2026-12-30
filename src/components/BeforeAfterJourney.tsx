@@ -40,7 +40,7 @@ export function BeforeAfterJourney() {
       <section
         id="before-after"
         aria-labelledby="before-after-heading"
-        className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20 art-section art-waves"
+        className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20"
       >
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">

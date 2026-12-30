@@ -174,7 +174,7 @@ export const PACKAGE_SELECT_OPTIONS = [
   "Full Operations & Revenue Automation (Setup KSh 150,000 – 300,000+)",
   "Free 5-Minute Site & WhatsApp Audit",
   "Not sure yet — recommend a scope",
-  "Starter Website (One-time KSh 20,000)",
+  "Starter Website (Setup KSh 20,000 + KSh 2,000/month)",
 ];
 
 export const STARTER_PACKAGE_OPTION = PACKAGE_SELECT_OPTIONS[5];
@@ -202,13 +202,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "starter-website",
     question: "What is included in the KSh 20,000 Starter Website?",
     answer:
-      "Starter Website is a one-page website that works on phones and computers. It shows your business name, logo and photos, services or products with prices, location and contact details, plus a button that sends enquiries to your WhatsApp. One round of changes before launch and help getting the website online are included. It does not include AI, an admin panel, online ordering, M-Pesa payments or a database. The website can launch on a standard web address; if you want your own domain, you pay for it separately. It will be hosted on an account in your name, and you pay any hosting charges. We do not charge a monthly fee for this package.",
+      "Starter Website costs KSh 20,000 for setup, plus KSh 2,000 per month. It is a one-page website that works on phones and computers. It shows your business name, logo and photos, services or products with prices, location and contact details, plus a button that sends enquiries to your WhatsApp. One round of changes before launch and help getting the website online are included. It does not include AI, an admin panel, online ordering, M-Pesa payments or a database. The monthly service fee covers keeping your site online, hosting, small text and price updates, and help when you need it. The website can launch on a standard web address; if you want your own domain, you pay for it separately.",
   },
   {
     id: "payments",
     question: "How do payments work?",
     answer:
-      "We keep it straightforward: 50% deposit to kick off design and engineering, and the remaining 50% on live launch once you have tested everything. For the Starter Website, that is KSh 10,000 to start and KSh 10,000 on launch. Both M-Pesa and bank transfer are accepted.",
+      "We keep it straightforward: 50% deposit to kick off design and engineering, and the remaining 50% on live launch once you have tested everything. For the Starter Website, that is KSh 10,000 to start and KSh 10,000 on launch, plus the separate KSh 2,000 monthly service fee. Both M-Pesa and bank transfer are accepted.",
   },
   {
     id: "ownership",
@@ -226,7 +226,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "self-updates",
     question: "Can I update prices or products myself?",
     answer:
-      "For packages that include an admin panel, yes. Depending on how your team prefers to work, we can wire a simple Admin panel or Google Sheet so you update prices and stock yourself, or we can handle all text, image, and price updates for you under Monthly Care.",
+      "Starter Website includes small text and price updates in its KSh 2,000 monthly service. For packages that include an admin panel, you can update prices and products yourself. Depending on how your team prefers to work, we can wire a simple Admin panel or Google Sheet so you update prices and stock yourself, or we can handle all text, image, and price updates for you under Monthly Care.",
   },
 ];
 

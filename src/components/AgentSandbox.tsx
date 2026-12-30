@@ -240,7 +240,7 @@ export function AgentSandbox() {
   return (
     <section
       id="ai-sandbox"
-      className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20 art-section art-light"
+      className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20"
       aria-labelledby="ai-sandbox-title"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">

@@ -13,7 +13,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="border-t border-white/[0.12] bg-[#020203] py-14 sm:py-20 art-section art-arcs-reverse"
+      className="border-t border-white/[0.12] bg-[#020203] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="reveal grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">

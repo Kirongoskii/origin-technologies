@@ -84,7 +84,7 @@ export function AutomationsPage() {
       <Navbar />
 
       <main id="main-content" tabIndex={-1}>
-        <section className="mx-auto max-w-[1240px] px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20 art-section art-silk">
+        <section className="mx-auto max-w-[1240px] px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20 art-section art-lily">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-7">
               <h1 className="anim-mask-1 text-[38px] font-semibold leading-[1.04] tracking-[-0.04em] text-white sm:text-[46px] lg:text-[50px] xl:text-[58px]">
@@ -138,7 +138,7 @@ export function AutomationsPage() {
         {/* CHAPTER 01 — MANAGED AI AGENTS (MATTE OBSIDIAN) */}
         <section
           id="ai-agents"
-          className="border-b border-white/[0.12] bg-[#0A0A0C] py-14 text-white sm:py-20 art-section art-arcs"
+          className="border-b border-white/[0.12] bg-[#0A0A0C] py-14 text-white sm:py-20"
         >
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
             <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
@@ -320,7 +320,7 @@ export function AutomationsPage() {
         {/* CHAPTER 02 — BUSINESS WORKFLOWS (WARM PAPER) */}
         <section
           id="workflows"
-          className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20 art-section art-grid"
+          className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20"
         >
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
             <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
@@ -462,7 +462,7 @@ export function AutomationsPage() {
 
         <section
           id="rollout"
-          className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20 art-section art-waves"
+          className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20"
         >
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
             <div className="reveal flex flex-col justify-between gap-4 border-b border-white/[0.12] pb-8 md:flex-row md:items-end">
@@ -500,7 +500,7 @@ export function AutomationsPage() {
         </section>
 
         {/* AUTOMATION KSH PACKAGES TIE-IN */}
-        <section className="bg-[#020203] py-14 sm:py-20 art-section art-silk-reverse">
+        <section className="bg-[#020203] py-14 sm:py-20">
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
             <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
               <div>
@@ -517,7 +517,7 @@ export function AutomationsPage() {
                 >
                   Starter Website
                 </Link>
-                 for KSh 20,000, on our pricing section.
+                for KSh 20,000 setup plus KSh 2,000 per month, on our pricing section.
               </p>
             </div>
 

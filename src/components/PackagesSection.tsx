@@ -16,7 +16,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
       <span id="pricing" aria-hidden="true" className="block" />
       <section
         id="packages"
-        className="relative scroll-mt-16 overflow-hidden bg-[#020203] pb-16 pt-20 text-white sm:pb-24 sm:pt-28 art-section art-silk-reverse"
+        className="relative scroll-mt-16 overflow-hidden bg-[#020203] pb-16 pt-20 text-white sm:pb-24 sm:pt-28 art-section art-lily"
       >
         {/* Subtle ambient vignette */}
         <div
@@ -35,7 +35,59 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
             </h2>
 
             {/* Three frosted dark glass cards overlapping the lower half of "Pricing" */}
-            <div className="relative z-10 -mt-[34px] grid grid-cols-1 gap-5 sm:-mt-[62px] lg:-mt-[88px] lg:grid-cols-3 lg:gap-5">
+            <article
+              aria-labelledby="starter-website-heading"
+              className="relative z-20 mb-5 -mt-[34px] sm:-mt-[62px] lg:-mt-[88px] backdrop-blur-[28px] rounded-[26px] border border-white/[0.11] bg-gradient-to-b from-[#101012]/[0.78] via-[#09090B]/[0.96] to-[#050506] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_70px_-20px_rgba(0,0,0,0.88)] sm:p-7 lg:grid lg:grid-cols-12 lg:items-center lg:gap-7"
+            >
+              <div className="lg:col-span-3">
+                <h3 id="starter-website-heading" className="text-[13.5px] font-medium tracking-[-0.01em] text-white/75">
+                  Starter Website
+                </h3>
+                <p className="mt-3 font-sans text-[26px] font-semibold leading-[1.15] tracking-[-0.035em] text-white xl:text-[27px]">
+                  {showRetainer ? "KSh 2,000 / mo" : "KSh 20,000"}
+                </p>
+                <p className="mt-1.5 text-[12px] leading-[1.5] text-white/55">
+                  {showRetainer
+                    ? "Setup · one-time: KSh 20,000"
+                    : "One-time setup + KSh 2,000 / mo"}
+                </p>
+              </div>
+
+              <div className="mt-5 lg:col-span-6 lg:mt-0">
+                <p className="text-[13.5px] leading-[1.6] text-white/80">
+                  One page that works on phones and computers, with your business name, logo and photos, services or products and their prices, location, contact details, and a WhatsApp button.
+                </p>
+                <p className="mt-2 text-[12px] leading-[1.6] text-white/60">
+                  Includes one round of changes before launch and help getting online. Does not include AI, an admin panel, online ordering, M-Pesa payments or a database.
+                </p>
+                <p className="mt-2 text-[12px] leading-[1.6] text-white/60">
+                  Monthly service, KSh 2,000: we keep your site online, including hosting, make small text and price updates, and help when you need it.</p>
+                <p className="mt-2 text-[12px] leading-[1.6] text-white/60">
+                  Launch on a standard web address, or pay separately if you want your own domain.
+                </p>
+              </div>
+
+              <div className="mt-5 lg:col-span-3 lg:mt-0">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSelectScope(
+                      STARTER_PACKAGE_OPTION,
+                      "I'd like to discuss the Starter Website package (KSh 20,000 setup + KSh 2,000/month): a one-page website with my business details and a WhatsApp button."
+                    )
+                  }
+                  className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-white/[0.14] bg-[#060608]/90 px-5 text-[13.5px] font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
+                >
+                  Choose Starter Website
+                </button>
+                <p className="mt-3 text-center text-[12px] leading-[1.5] text-white/55">
+                  KSh 10,000 deposit (50%)<br />
+                  KSh 10,000 on launch (50%)
+                </p>
+              </div>
+            </article>
+
+            <div className="relative z-10 grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-5">
               {SERVICE_PACKAGES.map((pkg) => {
                 const primaryPrice = showRetainer
                   ? pkg.retainerPrice
@@ -116,55 +168,6 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
               })}
             </div>
 
-            <article
-              aria-labelledby="starter-website-heading"
-              className="relative z-10 mt-5 rounded-[26px] border border-white/[0.11] bg-gradient-to-b from-white/[0.06] via-[#09090B]/95 to-[#050506]/95 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_70px_-20px_rgba(0,0,0,0.88)] sm:p-7 lg:grid lg:grid-cols-12 lg:items-center lg:gap-7"
-            >
-              <div className="lg:col-span-3">
-                <h3 id="starter-website-heading" className="text-[13.5px] font-medium tracking-[-0.01em] text-white/75">
-                  Starter Website
-                </h3>
-                <p className="mt-3 font-sans text-[26px] font-semibold leading-[1.15] tracking-[-0.035em] text-white xl:text-[27px]">
-                  {showRetainer ? "No monthly fee" : "KSh 20,000"}
-                </p>
-                <p className="mt-1.5 text-[12px] leading-[1.5] text-white/55">
-                  {showRetainer
-                    ? "Setup · one-time: KSh 20,000"
-                    : "One-time payment · no monthly fee"}
-                </p>
-              </div>
-
-              <div className="mt-5 lg:col-span-6 lg:mt-0">
-                <p className="text-[13.5px] leading-[1.6] text-white/80">
-                  One page that works on phones and computers, with your business name, logo and photos, services or products and their prices, location, contact details, and a WhatsApp button.
-                </p>
-                <p className="mt-2 text-[12px] leading-[1.6] text-white/60">
-                  Includes one round of changes before launch and help getting online. Does not include AI, an admin panel, online ordering, M-Pesa payments or a database.
-                </p>
-                <p className="mt-2 text-[12px] leading-[1.6] text-white/60">
-                  Launch on a standard web address, or pay separately for your own domain. Hosted on an account in your name; you pay any hosting charges.
-                </p>
-              </div>
-
-              <div className="mt-5 lg:col-span-3 lg:mt-0">
-                <button
-                  type="button"
-                  onClick={() =>
-                    onSelectScope(
-                      STARTER_PACKAGE_OPTION,
-                      "I'd like to discuss the Starter Website package: a one-page website with my business details and a WhatsApp button."
-                    )
-                  }
-                  className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-white/[0.14] bg-[#060608]/90 px-5 text-[13.5px] font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
-                >
-                  Choose Starter Website
-                </button>
-                <p className="mt-3 text-center text-[12px] leading-[1.5] text-white/55">
-                  KSh 10,000 deposit (50%)<br />
-                  KSh 10,000 on launch (50%)
-                </p>
-              </div>
-            </article>
           </div>
 
           {/* Bottom bar: Setup / Monthly care toggle (left) + subtle note */}
@@ -189,7 +192,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
             </button>
 
             <p className="text-[12.5px] text-white/45">
-              One-time setup + optional monthly care · Prices in Kenyan Shillings
+              One-time setup + monthly service · Prices in Kenyan Shillings
             </p>
           </div>
 

@@ -44,7 +44,7 @@ const PACKAGE_QUERY_MAP: Record<string, { option: string; goals: string }> = {
   starter: {
     option: STARTER_PACKAGE_OPTION,
     goals:
-      "I'd like to discuss the Starter Website package: a one-page website with my business details and a WhatsApp button.",
+      "I'd like to discuss the Starter Website package (KSh 20,000 setup + KSh 2,000/month): a one-page website with my business details and a WhatsApp button.",
   },
   flagship: {
     option: PACKAGE_SELECT_OPTIONS[0],
@@ -131,7 +131,7 @@ export function AgencyPage() {
       <Navbar />
 
       <main id="main-content" tabIndex={-1}>
-        <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#020203] text-white art-section art-silk">
+        <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#020203] text-white art-section art-rose">
           <p
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-[84px] z-0 -translate-x-1/2 select-none whitespace-nowrap text-center font-sans text-[88px] font-bold leading-[0.82] tracking-[-0.045em] text-white sm:top-[92px] sm:text-[150px] lg:text-[196px]"
@@ -234,7 +234,7 @@ export function AgencyPage() {
         {/* 01 / CAPABILITIES */}
         <section
           id="services"
-          className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24 art-section art-arcs"
+          className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24"
         >
           <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
             <div>
@@ -331,7 +331,7 @@ export function AgencyPage() {
         {/* 04 / PROCESS */}
         <section
           id="process"
-          className="border-t border-white/[0.12] bg-[#020203] py-14 sm:py-20 art-section art-contours"
+          className="border-t border-white/[0.12] bg-[#020203] py-14 sm:py-20"
         >
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
             <div className="reveal flex flex-col justify-between gap-4 border-b border-white/[0.12] pb-8 md:flex-row md:items-end">

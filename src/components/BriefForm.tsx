@@ -153,7 +153,7 @@ export function BriefForm({
   };
 
   return (
-    <section id="brief" className="relative overflow-hidden bg-[#020203] py-16 sm:py-24 art-section art-contours-reverse">
+    <section id="brief" className="relative overflow-hidden bg-[#020203] py-16 sm:py-24 art-section art-narcissus">
       <div className="relative mx-auto max-w-[1160px] px-5 sm:px-8">
         <p
           aria-hidden="true"
