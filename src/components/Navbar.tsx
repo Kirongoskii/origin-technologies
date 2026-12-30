@@ -16,10 +16,9 @@ export function Navbar() {
   const isHome = pathname === "/";
   const isAutomations = pathname === "/automations";
   const [open, setOpen] = useState(false);
-  const progressRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Close the mobile drawer with Escape and return focus to the menu button.
+  // Close the mobile menu with Escape and return focus to the menu button.
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -42,50 +41,28 @@ export function Navbar() {
 
   const auditHref = isHome ? "#brief" : "/?package=audit#brief";
 
-  useEffect(() => {
-    let rafId = 0;
-    const updateProgress = () => {
-      rafId = 0;
-      const doc = document.documentElement;
-      const maxScroll = doc.scrollHeight - window.innerHeight;
-      const ratio =
-        maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${ratio})`;
-      }
-    };
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateProgress);
-    };
-    updateProgress();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, [pathname]);
-
   return (
-    <header className="sticky top-0 z-50 border-b border-[#DDD9CE] bg-[#F7F6F2]/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8">
+    <header className="pointer-events-none sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div className="pointer-events-auto mx-auto flex max-w-[1160px] items-center justify-between gap-3">
         <Link
           href="/"
-          className="group flex min-h-[44px] items-center gap-3 text-[#111315] transition-opacity hover:opacity-80"
+          className="flex min-h-[44px] items-center gap-2.5 rounded-full border border-white/[0.14] bg-[#0A0A0C]/75 py-1.5 pl-1.5 pr-4 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-xl transition-colors hover:border-white/25"
         >
           <span
             aria-hidden="true"
-            className="flex h-6 w-6 items-center justify-center border border-[#111315] bg-[#111315] text-[11px] font-semibold tracking-tight text-[#F7F6F2] transition-colors group-hover:border-[#0F3D3E] group-hover:bg-[#0F3D3E]"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-[12px] font-semibold tracking-tight text-white"
           >
             O
           </span>
-          <span className="text-[14px] font-semibold tracking-[-0.015em]">
-            Origin Technologies
+          <span className="text-[13.5px] font-semibold tracking-[-0.015em]">
+            Origin<span className="hidden sm:inline"> Technologies</span>
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 lg:gap-7 md:flex">
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-1 rounded-full border border-white/[0.14] bg-[#0A0A0C]/75 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-xl md:flex"
+        >
           {navLinks.map((link) => {
             const active = link.isRoute && isAutomations;
             return (
@@ -93,74 +70,45 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative py-1 text-[13.5px] font-medium transition-colors ${
+                className={`rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
                   active
-                    ? "text-[#0F3D3E]"
-                    : link.isRoute
-                      ? "text-[#111315] hover:text-[#0F3D3E]"
-                      : "text-[#535862] hover:text-[#111315]"
+                    ? "bg-white/[0.10] font-medium text-white"
+                    : "text-white/55 hover:text-white"
                 }`}
               >
                 {link.label}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute right-0 -bottom-[2px] left-0 h-[1.5px] bg-[#0F3D3E]"
-                  />
-                )}
               </Link>
             );
           })}
         </nav>
 
-        <div className="hidden items-center gap-5 md:flex">
-          <a
-            href={CONTACT.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden font-mono text-[12px] text-[#535862] transition-colors hover:text-[#111315] lg:inline-block"
-          >
-            {CONTACT.whatsappDisplay}
-          </a>
+        <div className="flex items-center gap-2">
           <Link
             href={auditHref}
-            className="inline-flex h-10 items-center justify-center bg-[#111315] px-4 text-[13px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0F3D3E]"
+            className="hidden min-h-[44px] items-center rounded-full bg-white px-5 text-[13px] font-semibold text-[#050506] shadow-[0_0_20px_rgba(255,255,255,0.18)] transition-opacity hover:opacity-90 md:inline-flex"
           >
             Free audit
           </Link>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-nav-drawer"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            className="inline-flex min-h-[44px] min-w-[72px] items-center justify-center rounded-full border border-white/[0.14] bg-[#0A0A0C]/75 px-4 text-[13px] font-medium text-white backdrop-blur-xl md:hidden"
+          >
+            {open ? "Close" : "Menu"}
+          </button>
         </div>
-
-        <button
-          ref={menuButtonRef}
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-nav-drawer"
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex min-h-[44px] min-w-[68px] items-center justify-center border border-[#DDD9CE] bg-white px-3.5 text-[13px] font-medium text-[#111315] md:hidden"
-        >
-          {open ? "Close" : "Menu"}
-        </button>
-      </div>
-
-      {/* 2px forest-teal scroll progress hairline */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-transparent"
-      >
-        <div
-          ref={progressRef}
-          className="h-full w-full origin-left bg-[#0F3D3E]"
-          style={{ transform: "scaleX(0)" }}
-        />
       </div>
 
       {open && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-[#DDD9CE] bg-[#F7F6F2] px-5 py-4 md:hidden"
+          className="pointer-events-auto mx-auto mt-2 max-w-[1160px] rounded-[24px] border border-white/[0.14] bg-[#0A0A0C]/95 px-5 py-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl md:hidden"
         >
-          <nav aria-label="Mobile" className="flex flex-col divide-y divide-[#DDD9CE]">
+          <nav aria-label="Mobile" className="flex flex-col divide-y divide-white/[0.08]">
             {navLinks.map((link) => {
               const active = link.isRoute && isAutomations;
               return (
@@ -169,8 +117,8 @@ export function Navbar() {
                   href={link.href}
                   onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-[46px] items-center justify-between text-[15px] font-medium ${
-                    active ? "text-[#0F3D3E]" : "text-[#111315]"
+                  className={`flex min-h-[46px] items-center text-[15px] font-medium ${
+                    active ? "text-white" : "text-white/70"
                   }`}
                 >
                   <span>{link.label}</span>
@@ -178,11 +126,11 @@ export function Navbar() {
               );
             })}
           </nav>
-          <div className="mt-4 flex flex-col gap-3 pt-2">
+          <div className="mt-3 flex flex-col gap-2.5 pb-2">
             <Link
               href={auditHref}
               onClick={() => setOpen(false)}
-              className="inline-flex min-h-[46px] items-center justify-center bg-[#111315] px-4 text-[14px] font-medium text-[#F7F6F2]"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-white px-4 text-[14px] font-semibold text-[#050506]"
             >
               Book a free 5-minute audit
             </Link>
@@ -190,7 +138,7 @@ export function Navbar() {
               href={CONTACT.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[46px] items-center justify-center border border-[#111315] px-4 font-mono text-[12.5px] text-[#111315]"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/[0.16] px-4 text-[13.5px] text-white"
             >
               WhatsApp {CONTACT.whatsappDisplay}
             </a>

@@ -25,43 +25,8 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
         />
 
         <div className="relative mx-auto max-w-[1160px] px-5 sm:px-8">
-          {/* Top floating dark pill bar (inspired by Reference 4) */}
-          <div className="flex justify-center">
-            <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-white/[0.14] bg-white/[0.04] p-1.5 shadow-[0_0_30px_rgba(255,255,255,0.05),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl sm:gap-2.5 sm:px-2">
-              <span
-                aria-hidden="true"
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.08] text-[11px] font-semibold tracking-tight text-white"
-              >
-                OT
-              </span>
-              <nav
-                aria-label="Packages quick links"
-                className="flex items-center gap-3 px-1.5 text-[12px] text-white/55 sm:gap-5 sm:px-3 sm:text-[13px]"
-              >
-                <a href="#work" className="transition-colors hover:text-white">
-                  Work
-                </a>
-                <a href="#packages" className="font-medium text-white">
-                  Pricing
-                </a>
-                <a href="#faq" className="transition-colors hover:text-white">
-                  FAQ
-                </a>
-                <a href="#brief" className="hidden transition-colors hover:text-white sm:inline">
-                  Contact
-                </a>
-              </nav>
-              <a
-                href="#brief"
-                className="inline-flex shrink-0 items-center rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#050506] shadow-[0_0_20px_rgba(255,255,255,0.22)] transition-opacity hover:opacity-90 sm:px-4 sm:text-[12.5px]"
-              >
-                Book Audit
-              </a>
-            </div>
-          </div>
-
           {/* Enormous "Pricing" word positioned right behind the frosted glass card tops */}
-          <div className="relative mt-10 sm:mt-14">
+          <div className="relative mt-2 sm:mt-4">
             <h2
               className="pointer-events-none select-none text-center font-sans text-[84px] font-bold leading-[0.82] tracking-[-0.045em] text-white sm:text-[148px] lg:text-[206px]"
               style={{ textShadow: "0 0 60px rgba(255,255,255,0.18)" }}

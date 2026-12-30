@@ -80,18 +80,18 @@ export function AutomationsPage() {
   }, []);
 
   return (
-    <div id="top" className="min-h-screen bg-[#F7F6F2] text-[#111315]">
+    <div id="top" className="min-h-screen bg-[#020203] text-white">
       <Navbar />
 
       <main id="main-content" tabIndex={-1}>
         <section className="mx-auto max-w-[1240px] px-5 pt-8 pb-14 sm:px-8 sm:pt-10 sm:pb-20">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-7">
-              <h1 className="anim-mask-1 text-[38px] font-semibold leading-[1.04] tracking-[-0.04em] text-[#111315] sm:text-[46px] lg:text-[50px] xl:text-[58px]">
+              <h1 className="anim-mask-1 text-[38px] font-semibold leading-[1.04] tracking-[-0.04em] text-white sm:text-[46px] lg:text-[50px] xl:text-[58px]">
                 Answer every customer, even after hours.
               </h1>
 
-              <p className="anim-mask-2 mt-5 max-w-[560px] text-[16px] leading-[1.6] text-[#4A505A] sm:text-[17px]">
+              <p className="anim-mask-2 mt-5 max-w-[560px] text-[16px] leading-[1.6] text-white sm:text-[17px]">
                 Our AI assistant answers customers on WhatsApp day and night,
                 takes bookings, updates your records and sends you a summary
                 every evening.
@@ -100,13 +100,13 @@ export function AutomationsPage() {
               <div className="anim-mask-3 mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Link
                   href="/?package=audit#brief"
-                  className="inline-flex min-h-[50px] items-center justify-center bg-[#0F3D3E] px-6 text-[15px] font-semibold text-[#F7F6F2] transition-all hover:bg-[#111315] active:scale-[0.98]"
+                  className="inline-flex min-h-[50px] items-center justify-center bg-white px-6 text-[15px] font-semibold text-[#050506] transition-all hover:bg-white/90 active:scale-[0.98] rounded-full"
                 >
                   Book a free 5-minute audit
                 </Link>
                 <a
                   href="#ai-sandbox"
-                  className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[#111315] underline decoration-[#111315]/30 underline-offset-[6px] transition-colors hover:decoration-[#111315]"
+                  className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-white underline decoration-white/30 underline-offset-[6px] transition-colors hover:decoration-white/30"
                 >
                   Try the assistant
                 </a>
@@ -114,20 +114,20 @@ export function AutomationsPage() {
             </div>
 
             <div className="anim-mask-3 lg:col-span-5">
-              <div className="border border-[#DDD9CE] bg-white p-6 sm:p-7">
-                <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[#111315]">How it works</h2>
-                <ol className="mt-4 divide-y divide-[#ECE9E0]">
+              <div className="glass-panel p-6 sm:p-7">
+                <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-white">How it works</h2>
+                <ol className="mt-4 divide-y divide-white/[0.12]">
                   {ARCHITECTURE_FLOW.map((item) => (
                     <li key={item.step} className="flex items-start gap-4 py-3.5">
-                      <span className="mt-0.5 text-[13px] font-semibold text-[#0F3D3E]">{Number(item.step)}</span>
+                      <span className="mt-0.5 text-[13px] font-semibold text-white/80">{Number(item.step)}</span>
                       <div className="min-w-0 flex-1">
-                        <p className="text-[15px] font-semibold leading-[1.35] text-[#111315]">{item.layer}</p>
-                        <p className="mt-1 text-[14px] leading-[1.5] text-[#535862]">{item.detail}</p>
+                        <p className="text-[15px] font-semibold leading-[1.35] text-white">{item.layer}</p>
+                        <p className="mt-1 text-[14px] leading-[1.5] text-white/55">{item.detail}</p>
                       </div>
                     </li>
                   ))}
                 </ol>
-                <a href="#workflows" className="mt-3 inline-block text-[14px] font-medium text-[#0F3D3E] hover:underline">
+                <a href="#workflows" className="mt-3 inline-block text-[14px] font-medium text-white/80 hover:underline">
                   See the workflows
                 </a>
               </div>
@@ -138,17 +138,17 @@ export function AutomationsPage() {
         {/* CHAPTER 01 — MANAGED AI AGENTS (MATTE OBSIDIAN) */}
         <section
           id="ai-agents"
-          className="border-b border-[#23272F] bg-[#111315] py-14 text-[#F7F6F2] sm:py-20"
+          className="border-b border-white/[0.12] bg-[#0A0A0C] py-14 text-white sm:py-20"
         >
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-            <div className="reveal flex flex-col justify-between gap-6 border-b border-[#272B33] pb-8 lg:flex-row lg:items-end">
+            <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
               <div>
-                <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F7F6F2] sm:text-[42px]">
+                <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
                   Private AI employees trained on{" "}
                   your exact business.
                 </h2>
               </div>
-              <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-[#A6AEB9]">
+              <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-white/85">
                 Your assistant is set up privately for your business. It replies
                 on WhatsApp and Telegram in English and Swahili, and passes the
                 chat to your team when needed.
@@ -156,16 +156,16 @@ export function AutomationsPage() {
             </div>
 
             {/* 4 Pillars Grid */}
-            <div className="reveal mt-10 grid grid-cols-1 border-t border-l border-[#272B33] md:grid-cols-2">
+            <div className="reveal mt-10 grid grid-cols-1 border-t border-l border-white/[0.12] md:grid-cols-2">
               {AI_PILLARS.map((pillar) => (
                 <div
                   key={pillar.index}
-                  className="border-r border-b border-[#272B33] bg-[#16191E] p-6 sm:p-8"
+                  className="border-r border-b border-white/[0.12] bg-[#0A0A0C] p-6 sm:p-8"
                 >
-                  <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-[#F7F6F2]">
+                  <h3 className="text-[20px] font-semibold tracking-[-0.02em] text-white">
                     {pillar.title}
                   </h3>
-                  <p className="mt-3 text-[14px] leading-[1.65] text-[#A6AEB9]">
+                  <p className="mt-3 text-[14px] leading-[1.65] text-white/85">
                     {pillar.description}
                   </p>
                 </div>
@@ -174,9 +174,9 @@ export function AutomationsPage() {
 
             {/* Interactive Industry-Tuned Playbook Switcher */}
             <div className="reveal mt-14">
-              <div className="flex flex-col justify-between gap-4 border-b border-[#272B33] pb-5 md:flex-row md:items-end">
+              <div className="flex flex-col justify-between gap-4 border-b border-white/[0.12] pb-5 md:flex-row md:items-end">
                 <div>
-                  <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-[#F7F6F2] sm:text-[26px]">
+                  <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-white sm:text-[26px]">
                     See how it works in your industry
                   </h3>
                 </div>
@@ -197,10 +197,10 @@ export function AutomationsPage() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveIndustry(pb.id)}
-                      className={`inline-flex min-h-[44px] items-center justify-center border px-3.5 text-[12.5px] font-medium transition-colors sm:px-4 sm:text-[13px] ${
+                      className={`inline-flex min-h-[44px] items-center justify-center rounded-full border px-3.5 text-[12.5px] font-medium transition-colors sm:px-4 sm:text-[13px] ${
                         active
-                          ? "border-[#F7F6F2] bg-[#F7F6F2] text-[#111315]"
-                          : "border-[#2D323B] bg-[#16191E] text-[#A6AEB9] hover:border-[#6B7380] hover:text-[#F7F6F2]"
+                          ? "border-white bg-white text-[#050506]"
+                          : "border-white/[0.14] bg-transparent text-white/75 hover:border-white/40 hover:text-white"
                       }`}
                     >
                       {pb.industry}
@@ -212,41 +212,41 @@ export function AutomationsPage() {
               {/* Active Playbook Editorial Panel */}
               <div
                 role="tabpanel"
-                className="mt-6 grid grid-cols-1 border border-[#272B33] bg-[#16191E] lg:grid-cols-12"
+                className="glass-panel mt-6 grid grid-cols-1 overflow-hidden lg:grid-cols-12"
               >
                 {/* Left: Real Conversation Transcript */}
-                <div className="flex flex-col justify-between border-b border-[#272B33] p-6 sm:p-8 lg:col-span-7 lg:border-r lg:border-b-0">
+                <div className="flex flex-col justify-between border-b border-white/[0.12] p-6 sm:p-8 lg:col-span-7 lg:border-r lg:border-b-0">
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#272B33] pb-4">
-                      <span className="font-mono text-[12px] text-[#8FB5B0] font-medium">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.12] pb-4">
+                      <span className="font-mono text-[12px] text-white/80 font-medium">
                         Example conversation
                       </span>
-                      <span className="font-mono text-[12px] text-[#7F8794]">
+                      <span className="font-mono text-[12px] text-white/50">
                         {currentPlaybook.channels}
                       </span>
                     </div>
 
-                    <p className="mt-4 text-[17px] font-medium leading-[1.35] text-[#F7F6F2]">
+                    <p className="mt-4 text-[17px] font-medium leading-[1.35] text-white">
                       {currentPlaybook.headline}
                     </p>
 
                     <div className="mt-6 space-y-4">
                       {/* Customer Message */}
-                      <div className="border border-[#2A2F38] bg-[#111315] p-4">
-                        <p className="font-mono text-[12px] text-[#8E96A3] font-medium">
+                      <div className="border border-white/[0.12] bg-[#0A0A0C] p-4">
+                        <p className="font-mono text-[12px] text-white/50 font-medium">
                           Customer
                         </p>
-                        <p className="mt-1.5 text-[14px] leading-[1.6] text-[#E6E8EC]">
+                        <p className="mt-1.5 text-[14px] leading-[1.6] text-white">
                           &ldquo;{currentPlaybook.customerMessage}&rdquo;
                         </p>
                       </div>
 
                       {/* AI Employee Reply */}
-                      <div className="border border-[#245A5B] bg-[#0F3D3E]/25 p-4">
-                        <p className="font-mono text-[12px] text-[#8FB5B0] font-medium">
+                      <div className="border border-white/[0.12] bg-white/[0.05] p-4">
+                        <p className="font-mono text-[12px] text-white/80 font-medium">
                           Your assistant
                         </p>
-                        <p className="mt-1.5 text-[14px] leading-[1.65] text-[#F7F6F2]">
+                        <p className="mt-1.5 text-[14px] leading-[1.65] text-white">
                           &ldquo;{currentPlaybook.agentReply}&rdquo;
                         </p>
                       </div>
@@ -254,11 +254,11 @@ export function AutomationsPage() {
                   </div>
 
                   {/* 7:00 PM EAT Owner Digest Preview */}
-                  <div className="mt-6 border border-[#272B33] bg-[#111315] px-4 py-3">
-                    <p className="font-mono text-[12px] text-[#8FB5B0] font-medium">
+                  <div className="mt-6 border border-white/[0.12] bg-[#0A0A0C] px-4 py-3">
+                    <p className="font-mono text-[12px] text-white/80 font-medium">
                       In your 7:00 PM summary
                     </p>
-                    <p className="mt-1 font-mono text-[12px] text-[#D8DCE3]">
+                    <p className="mt-1 font-mono text-[12px] text-white/85">
                       {currentPlaybook.digestEntry}
                     </p>
                   </div>
@@ -267,16 +267,16 @@ export function AutomationsPage() {
                 {/* Right: Automated System Actions & Governance */}
                 <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
                   <div>
-                    <p className="font-mono text-[12px] text-[#9BA3AE] font-medium">
+                    <p className="font-mono text-[12px] text-white/85 font-medium">
                       What happens next
                     </p>
-                    <ul className="mt-4 space-y-3 border-b border-[#272B33] pb-6">
+                    <ul className="mt-4 space-y-3 border-b border-white/[0.12] pb-6">
                       {currentPlaybook.systemActions.map((action, idx) => (
                         <li
                           key={action}
-                          className="flex items-start gap-3 text-[13.5px] leading-[1.55] text-[#D8DCE3]"
+                          className="flex items-start gap-3 text-[13.5px] leading-[1.55] text-white/85"
                         >
-                          <span className="mt-0.5 font-mono text-[12px] text-[#8FB5B0]">
+                          <span className="mt-0.5 font-mono text-[12px] text-white/80">
                             0{idx + 1}
                           </span>
                           <span>{action}</span>
@@ -285,24 +285,24 @@ export function AutomationsPage() {
                     </ul>
 
                     <div className="mt-6">
-                      <p className="font-mono text-[12px] text-[#9BA3AE] font-medium">
+                      <p className="font-mono text-[12px] text-white/85 font-medium">
                         When your team steps in
                       </p>
-                      <p className="mt-2 text-[13.5px] leading-[1.6] text-[#A6AEB9]">
+                      <p className="mt-2 text-[13.5px] leading-[1.6] text-white/85">
                         {currentPlaybook.handoffRule}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-8 border-t border-[#272B33] pt-5">
-                    <p className="font-mono text-[12px] text-[#7F8794] font-medium">
+                  <div className="mt-8 border-t border-white/[0.12] pt-5">
+                    <p className="font-mono text-[12px] text-white/50 font-medium">
                       Live demo
                     </p>
                     <a
                       href={currentPlaybook.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-2 inline-flex min-h-[44px] w-full items-center justify-between border border-[#2D323B] bg-[#111315] px-4 text-[13px] font-medium text-[#F7F6F2] transition-colors hover:border-[#8FB5B0] hover:text-[#8FB5B0]"
+                      className="mt-2 inline-flex min-h-[44px] w-full items-center justify-between border border-white/[0.12] bg-[#0A0A0C] px-4 text-[13px] font-medium text-white transition-colors hover:border-white/[0.12] hover:text-white/80 rounded-full"
                     >
                       <span>Open {currentPlaybook.demoName}</span>
                       <span aria-hidden="true">↗</span>
@@ -320,17 +320,17 @@ export function AutomationsPage() {
         {/* CHAPTER 02 — BUSINESS WORKFLOWS (WARM PAPER) */}
         <section
           id="workflows"
-          className="border-b border-[#DDD9CE] bg-[#F7F6F2] py-14 sm:py-20"
+          className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20"
         >
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-            <div className="reveal flex flex-col justify-between gap-6 border-b border-[#DDD9CE] pb-8 lg:flex-row lg:items-end">
+            <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
               <div>
-                <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[42px]">
+                <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
                   Automated workflows that{" "}
                   take care of the busywork.
                 </h2>
               </div>
-              <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-[#535862]">
+              <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-white/55">
                 We connect your website, WhatsApp, customer database,
                 Google Sheets, and Gmail with reliable automated workflows so
                 your team stops copying rows by hand.
@@ -351,10 +351,10 @@ export function AutomationsPage() {
                     type="button"
                     onClick={() => setActiveCategory(category)}
                     aria-pressed={active}
-                    className={`inline-flex min-h-[44px] items-center justify-center border px-4 text-[13px] font-medium transition-colors ${
+                    className={`inline-flex min-h-[44px] items-center justify-center rounded-full border px-4 text-[13px] font-medium transition-colors ${
                       active
-                        ? "border-[#111315] bg-[#111315] text-[#F7F6F2]"
-                        : "border-[#D4CFC3] bg-white text-[#4A505A] hover:border-[#111315] hover:text-[#111315]"
+                        ? "border-white bg-white text-[#050506]"
+                        : "border-white/[0.14] bg-transparent text-white/70 hover:border-white/40 hover:text-white"
                     }`}
                   >
                     {category}
@@ -368,31 +368,31 @@ export function AutomationsPage() {
               {visibleWorkflows.map((wf) => (
                 <article
                   key={wf.id}
-                  className="border border-[#DDD9CE] bg-white"
+                  className="glass-panel overflow-hidden"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12">
                     {/* Left description */}
-                    <div className="border-b border-[#ECE9E0] p-6 sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0">
+                    <div className="border-b border-white/[0.12] p-6 sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0">
                       <div className="flex items-center justify-between font-mono text-[12px] font-medium">
-                        <span className="text-[#0F3D3E]">
+                        <span className="text-white/80">
                           {wf.category}
                         </span>
                       </div>
-                      <h3 className="mt-3 text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#111315]">
+                      <h3 className="mt-3 text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-white">
                         {wf.title}
                       </h3>
-                      <p className="mt-1 text-[16px] text-[#0F3D3E]">
+                      <p className="mt-1 text-[16px] text-white/80">
                         {wf.subtitle}
                       </p>
-                      <p className="mt-3 text-[14px] leading-[1.65] text-[#535862]">
+                      <p className="mt-3 text-[14px] leading-[1.65] text-white/55">
                         {wf.description}
                       </p>
                     </div>
 
                     {/* Right: Visual Pipeline Diagram + Outcomes */}
-                    <div className="flex flex-col justify-between bg-[#FAF9F6] p-6 sm:p-8 lg:col-span-7">
+                    <div className="flex flex-col justify-between bg-white/[0.05] p-6 sm:p-8 lg:col-span-7">
                       <div>
-                        <p className="font-mono text-[12px] text-[#535862] font-medium">
+                        <p className="font-mono text-[12px] text-white/55 font-medium">
                           How it works
                         </p>
 
@@ -401,22 +401,22 @@ export function AutomationsPage() {
                           {wf.stages.map((stage, sIdx) => (
                             <div
                               key={stage.step}
-                              className="relative flex flex-col justify-between border border-[#DDD9CE] bg-white p-3.5"
+                              className="relative flex flex-col justify-between border border-white/[0.12] bg-white/[0.05] p-3.5"
                             >
                               <div className="flex items-center justify-between">
-                                <span className="font-mono text-[12px] text-[#0F3D3E] font-medium">
+                                <span className="font-mono text-[12px] text-white/80 font-medium">
                                   {stage.role}
                                 </span>
                                 {sIdx < wf.stages.length - 1 && (
                                   <span
                                     aria-hidden="true"
-                                    className="flow-arrow font-mono text-[12px] text-[#0F3D3E]"
+                                    className="flow-arrow font-mono text-[12px] text-white/80"
                                   >
                                     →
                                   </span>
                                 )}
                               </div>
-                              <p className="mt-2 text-[13px] font-semibold leading-[1.35] text-[#111315]">
+                              <p className="mt-2 text-[13px] font-semibold leading-[1.35] text-white">
                                 {stage.label}
                               </p>
                             </div>
@@ -424,26 +424,26 @@ export function AutomationsPage() {
                         </div>
                       </div>
 
-                      <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#E5E1D6] pt-5 sm:grid-cols-12 sm:items-end">
+                      <div className="mt-6 grid grid-cols-1 gap-4 border-t border-white/[0.12] pt-5 sm:grid-cols-12 sm:items-end">
                         <ul className="space-y-2 sm:col-span-8">
                           {wf.outcomes.map((outcome) => (
                             <li
                               key={outcome}
-                              className="flex items-start gap-2.5 text-[13px] leading-[1.5] text-[#22262B]"
+                              className="flex items-start gap-2.5 text-[13px] leading-[1.5] text-white"
                             >
                               <span
                                 aria-hidden="true"
-                                className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#0F3D3E]"
+                                className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-white"
                               />
                               <span>{outcome}</span>
                             </li>
                           ))}
                         </ul>
                         <div className="sm:col-span-4 sm:text-right">
-                          <p className="font-mono text-[12px] text-[#7F8794] font-medium">
+                          <p className="font-mono text-[12px] text-white/50 font-medium">
                             Works with
                           </p>
-                          <p className="mt-1 font-mono text-[12.5px] text-[#22262B]">
+                          <p className="mt-1 font-mono text-[12.5px] text-white">
                             {wf.stack.join(" · ")}
                           </p>
                         </div>
@@ -462,16 +462,16 @@ export function AutomationsPage() {
 
         <section
           id="rollout"
-          className="border-b border-[#DDD9CE] bg-[#EFECE4] py-14 sm:py-20"
+          className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20"
         >
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-            <div className="reveal flex flex-col justify-between gap-4 border-b border-[#D5D0C3] pb-8 md:flex-row md:items-end">
+            <div className="reveal flex flex-col justify-between gap-4 border-b border-white/[0.12] pb-8 md:flex-row md:items-end">
               <div>
-                <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[42px]">
+                <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
                   Up and running in 48 hours to 14 days.
                 </h2>
               </div>
-              <p className="max-w-[400px] text-[14px] leading-[1.6] text-[#535862]">
+              <p className="max-w-[400px] text-[14px] leading-[1.6] text-white/55">
                 Your AI employee and automated workflows plug straight into the tools
                 your team already uses—WhatsApp, Gmail, Google Sheets, and your
                 website.
@@ -482,16 +482,15 @@ export function AutomationsPage() {
               {ROLLOUT_STEPS.map((step) => (
                 <div
                   key={step.index}
-                  className="border-t border-[#111315] pt-5"
+                  className="border-t border-white/[0.12] pt-5"
                 >
-                  <div className="flex items-center justify-between font-mono text-[12.5px] text-[#535862]">
-                    <span>{step.index}</span>
+                  <div className="flex items-center justify-between font-mono text-[12.5px] text-white/55">
                     <span>{step.duration}</span>
                   </div>
-                  <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-[#111315]">
+                  <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-white">
                     {step.title}
                   </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.65] text-[#4A505A]">
+                  <p className="mt-2.5 text-[14px] leading-[1.65] text-white">
                     {step.description}
                   </p>
                 </div>
@@ -501,20 +500,20 @@ export function AutomationsPage() {
         </section>
 
         {/* AUTOMATION KSH PACKAGES TIE-IN */}
-        <section className="bg-[#F7F6F2] py-14 sm:py-20">
+        <section className="bg-[#020203] py-14 sm:py-20">
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-            <div className="reveal flex flex-col justify-between gap-6 border-b border-[#DDD9CE] pb-8 lg:flex-row lg:items-end">
+            <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
               <div>
-                <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#111315] sm:text-[40px]">
+                <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[40px]">
                   Clear KSh pricing for{" "}
                   workflows and AI assistants.
                 </h2>
               </div>
-              <p className="max-w-[420px] text-[14px] leading-[1.6] text-[#535862]">
+              <p className="max-w-[420px] text-[14px] leading-[1.6] text-white/55">
                 Need a website too? See all three packages, including{" "}
                 <Link
                   href="/#packages"
-                  className="font-medium text-[#0F3D3E] underline decoration-[#0F3D3E]/40 underline-offset-4 hover:decoration-[#0F3D3E]"
+                  className="font-medium text-white/80 underline decoration-white/30 underline-offset-4 hover:decoration-white/30"
                 >
                   Flagship Digital Presence
                 </Link>
@@ -522,7 +521,7 @@ export function AutomationsPage() {
               </p>
             </div>
 
-            <div className="reveal mt-10 grid grid-cols-1 border-t border-l border-[#DDD9CE] lg:grid-cols-2">
+            <div className="reveal mt-10 grid grid-cols-1 border-t border-l border-white/[0.12] lg:grid-cols-2">
               {automationPackages.map((pkg) => {
                 const queryKey =
                   pkg.id === "ai-lead-engine"
@@ -531,51 +530,51 @@ export function AutomationsPage() {
                 return (
                   <article
                     key={pkg.id}
-                    className={`flex min-w-0 flex-col border-r border-b border-[#DDD9CE] ${
+                    className={`flex min-w-0 flex-col border-r border-b border-white/[0.12] ${
                       pkg.recommended
-                        ? "border-t-2 border-t-[#0F3D3E] bg-white"
-                        : "bg-[#FBFBF9]"
+                        ? "border-t-2 border-t-white/60 bg-white/[0.08]"
+                        : "bg-white/[0.05]"
                     }`}
                   >
                     <div className="flex flex-1 flex-col p-6 sm:p-8">
                       <div className="flex items-center justify-between gap-3 font-mono text-[12px] font-medium">
-                        <span className="text-[#535862]">
+                        <span className="text-white/55">
                           Package {Number(pkg.index)}
                         </span>
                         <span
                           className={
                             pkg.recommended
-                              ? "text-[#0F3D3E]"
-                              : "text-[#6E6A5C]"
+                              ? "text-white/80"
+                              : "text-white/55"
                           }
                         >
                           {pkg.recommended ? "Recommended" : "Premium"}
                         </span>
                       </div>
 
-                      <h3 className="mt-5 text-[24px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#111315]">
+                      <h3 className="mt-5 text-[24px] font-semibold leading-[1.15] tracking-[-0.025em] text-white">
                         {pkg.name}
                       </h3>
-                      <p className="mt-1 text-[17px] text-[#0F3D3E]">
+                      <p className="mt-1 text-[17px] text-white/80">
                         {pkg.recommended
                           ? `${pkg.subtitle} · Most popular`
                           : pkg.subtitle}
                       </p>
 
-                      <dl className="mt-6 divide-y divide-[#E3DFD4] border-y border-[#E3DFD4]">
+                      <dl className="mt-6 divide-y divide-white/[0.12] border-y border-white/[0.12]">
                         <div className="flex items-baseline justify-between gap-3 py-3">
-                          <dt className="font-mono text-[12px] text-[#535862] font-medium">
+                          <dt className="font-mono text-[12px] text-white/55 font-medium">
                             {pkg.setupLabel}
                           </dt>
-                          <dd className="whitespace-nowrap font-mono text-[14.5px] font-medium tracking-[-0.02em] text-[#111315] sm:text-[15.5px]">
+                          <dd className="whitespace-nowrap font-mono text-[14.5px] font-medium tracking-[-0.02em] text-white sm:text-[15.5px]">
                             {pkg.setupPrice}
                           </dd>
                         </div>
                         <div className="flex items-baseline justify-between gap-3 py-3">
-                          <dt className="font-mono text-[12px] text-[#535862] font-medium">
+                          <dt className="font-mono text-[12px] text-white/55 font-medium">
                             Care retainer
                           </dt>
-                          <dd className="whitespace-nowrap font-mono text-[14.5px] font-medium tracking-[-0.02em] text-[#111315] sm:text-[15.5px]">
+                          <dd className="whitespace-nowrap font-mono text-[14.5px] font-medium tracking-[-0.02em] text-white sm:text-[15.5px]">
                             {pkg.retainerPrice}
                           </dd>
                         </div>
@@ -585,9 +584,9 @@ export function AutomationsPage() {
                         {pkg.includes.map((item, idx) => (
                           <li
                             key={item}
-                            className="flex gap-3 text-[13.5px] leading-[1.55] text-[#22262B]"
+                            className="flex gap-3 text-[13.5px] leading-[1.55] text-white"
                           >
-                            <span className="shrink-0 pt-[3px] font-mono text-[12px] text-[#6E6A5C]">
+                            <span className="shrink-0 pt-[3px] font-mono text-[12px] text-white/55">
                               {String(idx + 1).padStart(2, "0")}
                             </span>
                             <span>{item}</span>
@@ -595,8 +594,8 @@ export function AutomationsPage() {
                         ))}
                       </ul>
 
-                      <p className="mt-6 border-t border-[#E3DFD4] pt-4 text-[13px] leading-[1.55] text-[#535862]">
-                        <span className="font-mono text-[12px] text-[#0F3D3E] font-medium">
+                      <p className="mt-6 border-t border-white/[0.12] pt-4 text-[13px] leading-[1.55] text-white/55">
+                        <span className="font-mono text-[12px] text-white/80 font-medium">
                           Best for —{" "}
                         </span>
                         {pkg.bestFor}
@@ -606,10 +605,10 @@ export function AutomationsPage() {
                     <div className="px-6 pb-6 sm:px-8 sm:pb-8">
                       <Link
                         href={`/?package=${queryKey}#brief`}
-                        className={`inline-flex min-h-[46px] w-full items-center justify-center px-4 text-center text-[13.5px] font-medium leading-[1.3] transition-colors ${
+                        className={`inline-flex min-h-[46px] w-full items-center justify-center rounded-full px-4 text-center text-[13.5px] font-medium leading-[1.3] transition-colors ${
                           pkg.recommended
-                            ? "bg-[#0F3D3E] text-[#F7F6F2] hover:bg-[#0A2B2C]"
-                            : "border border-[#111315] bg-transparent text-[#111315] hover:bg-[#111315] hover:text-[#F7F6F2]"
+                            ? "bg-white text-[#050506] hover:bg-white"
+                            : "border border-white/[0.12] bg-transparent text-white hover:bg-[#0A0A0C] hover:text-white"
                         }`}
                       >
                         {pkg.cta} <span aria-hidden="true" className="ml-2">→</span>
@@ -621,12 +620,12 @@ export function AutomationsPage() {
             </div>
 
             {/* Bottom Audit Callout */}
-            <div className="reveal mt-8 flex flex-col justify-between gap-4 border border-[#DDD9CE] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+            <div className="reveal glass-panel mt-8 flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
               <div>
-                <p className="font-mono text-[12px] text-[#0F3D3E] font-medium">
+                <p className="font-mono text-[12px] text-white/80 font-medium">
                   Start Small · No Obligation
                 </p>
-                <p className="mt-1.5 max-w-[600px] text-[14.5px] leading-[1.6] text-[#4A505A]">
+                <p className="mt-1.5 max-w-[600px] text-[14.5px] leading-[1.6] text-white">
                   Send us your website and WhatsApp flow for a free 5-minute
                   automation audit—we&apos;ll show you the exact leads slipping
                   through and which single workflow pays for itself first.
@@ -634,7 +633,7 @@ export function AutomationsPage() {
               </div>
               <Link
                 href="/?package=audit#brief"
-                className="inline-flex min-h-[46px] shrink-0 items-center justify-center bg-[#111315] px-6 text-[13.5px] font-medium text-[#F7F6F2] transition-colors hover:bg-[#0F3D3E]"
+                className="inline-flex min-h-[46px] shrink-0 items-center justify-center bg-white px-6 text-[13.5px] font-medium text-[#050506] transition-colors hover:bg-white/90 rounded-full"
               >
                 Book Free 5-Minute Audit →
               </Link>

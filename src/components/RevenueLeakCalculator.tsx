@@ -47,22 +47,22 @@ function LeakField({
   };
 
   return (
-    <div className="border-t border-[#D5D0C3] py-5">
+    <div className="border-t border-white/[0.12] py-5">
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
           <label
             htmlFor={`${id}-num`}
-            className="block text-[14.5px] font-medium leading-[1.35] text-[#111315]"
+            className="block text-[14.5px] font-medium leading-[1.35] text-white"
           >
             {label}
           </label>
-          <p id={`${id}-hint`} className="mt-0.5 text-[12px] leading-[1.45] text-[#535862]">
+          <p id={`${id}-hint`} className="mt-0.5 text-[12px] leading-[1.45] text-white/55">
             {hint}
           </p>
         </div>
-        <div className="flex h-11 shrink-0 items-center border border-[#C9C3B4] bg-white px-3 focus-within:border-[#0F3D3E]">
+        <div className="flex h-11 shrink-0 items-center rounded-full border border-white/[0.12] bg-white/[0.05] px-4 focus-within:border-white/[0.12]">
           {prefix && (
-            <span aria-hidden="true" className="mr-1.5 font-mono text-[12px] text-[#535862]">
+            <span aria-hidden="true" className="mr-1.5 font-mono text-[12px] text-white/55">
               {prefix}
             </span>
           )}
@@ -82,10 +82,10 @@ function LeakField({
               if (n !== null) onChange(n);
             }}
             onBlur={() => setDraft(null)}
-            className="w-[84px] bg-transparent text-right font-mono text-[16px] font-medium tracking-[-0.01em] text-[#111315] outline-none"
+            className="w-[84px] bg-transparent text-right font-mono text-[16px] font-medium tracking-[-0.01em] text-white outline-none"
           />
           {suffix && (
-            <span aria-hidden="true" className="ml-1 font-mono text-[13px] text-[#535862]">
+            <span aria-hidden="true" className="ml-1 font-mono text-[13px] text-white/55">
               {suffix}
             </span>
           )}
@@ -105,7 +105,7 @@ function LeakField({
         style={{ ["--pct" as string]: `${pct}%` }}
         className="leak-range mt-4 w-full"
       />
-      <div className="mt-1.5 flex justify-between font-mono text-[12px] text-[#6E6A5C]">
+      <div className="mt-1.5 flex justify-between font-mono text-[12px] text-white/55">
         <span>
           {prefix ? `${prefix} ` : ""}
           {ksh.format(min)}
@@ -141,33 +141,33 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
     <section
       id="calculator"
       aria-labelledby="calculator-title"
-      className="border-t border-[#DDD9CE] bg-[#EFECE4] py-14 sm:py-20"
+      className="border-t border-white/[0.12] bg-[#020203] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div className="reveal grid grid-cols-1 gap-6 border-b border-[#CFC9BA] pb-8 lg:grid-cols-12 lg:items-end">
+        <div className="reveal grid grid-cols-1 gap-6 border-b border-white/[0.12] pb-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <h2
               id="calculator-title"
-              className="text-[32px] font-semibold leading-[1.06] tracking-[-0.035em] text-[#111315] sm:text-[46px]"
+              className="text-[32px] font-semibold leading-[1.06] tracking-[-0.035em] text-white sm:text-[46px]"
             >
               What are missed enquiries{" "}
               costing you each month?
             </h2>
           </div>
-          <p className="max-w-[400px] text-[14.5px] leading-[1.6] text-[#535862] lg:col-span-4">
+          <p className="max-w-[400px] text-[14.5px] leading-[1.6] text-white/55 lg:col-span-4">
             Put in your own numbers. Nothing is sent or stored — the estimate
             updates live in your browser.
           </p>
         </div>
 
-        <div className="reveal mt-10 grid grid-cols-1 border border-[#CFC9BA] lg:grid-cols-12">
+        <div className="reveal glass-panel mt-10 grid grid-cols-1 overflow-hidden lg:grid-cols-12">
           {/* Inputs */}
-          <div className="bg-[#F7F6F2] p-6 sm:p-9 lg:col-span-5 lg:border-r lg:border-[#CFC9BA]">
+          <div className="bg-white/[0.05] p-6 sm:p-9 lg:col-span-5 lg:border-r lg:border-white/[0.12]">
             <div className="flex items-baseline justify-between pb-1">
-              <p className="font-mono text-[12px] text-[#0F3D3E] font-medium">
+              <p className="font-mono text-[12px] text-white/80 font-medium">
                 Your numbers
               </p>
-              <p className="font-mono text-[12px] text-[#6E6A5C] font-medium">
+              <p className="font-mono text-[12px] text-white/55 font-medium">
                 Drag or type
               </p>
             </div>
@@ -200,7 +200,7 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
               suffix="%"
               onChange={setCold}
             />
-            <p className="border-t border-[#D5D0C3] pt-4 font-mono text-[12.5px] leading-[1.6] text-[#535862]">
+            <p className="border-t border-white/[0.12] pt-4 font-mono text-[12.5px] leading-[1.6] text-white/55">
               {ksh.format(inquiries)} enquiries × {cold}% cold × {fmt(value)}
             </p>
           </div>
@@ -208,51 +208,51 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
           {/* Outputs */}
           <div
             aria-live="polite"
-            className="relative flex flex-col bg-[#111315] p-6 text-[#F7F6F2] sm:p-9 lg:col-span-7"
+            className="relative flex flex-col bg-[#0A0A0C] p-6 text-white sm:p-9 lg:col-span-7"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[#272B33] pb-4">
-              <p className="font-mono text-[12px] text-[#C9A96E] font-medium">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-white/[0.12] pb-4">
+              <p className="font-mono text-[12px] text-white/80 font-medium">
                 Estimated leak
               </p>
-              <p className="font-mono text-[12px] text-[#9BA3AE] font-medium">
+              <p className="font-mono text-[12px] text-white/85 font-medium">
                 Estimate based on your inputs — not a guaranteed result
               </p>
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-12 sm:items-end">
               <div className="sm:col-span-7">
-                <p className="text-[13px] text-[#A6AEB9]">
+                <p className="text-[13px] text-white/85">
                   Revenue left on the table / month
                 </p>
                 <p
                   data-testid="leak-monthly"
-                  className="mt-2 font-serif text-[52px] leading-[0.95] tracking-[-0.02em] text-[#F7F6F2] sm:text-[76px]"
+                  className="mt-2 font-serif text-[52px] leading-[0.95] tracking-[-0.02em] text-white sm:text-[76px]"
                 >
-                  <span className="mr-2 align-top font-sans text-[16px] font-medium tracking-[0.02em] text-[#C9A96E] sm:text-[20px]">
+                  <span className="mr-2 align-top font-sans text-[16px] font-medium tracking-[0.02em] text-white/80 sm:text-[20px]">
                     KSh
                   </span>
                   {ksh.format(Math.round(monthly))}
                 </p>
               </div>
-              <dl className="grid grid-cols-2 gap-4 border-t border-[#272B33] pt-5 sm:col-span-5 sm:grid-cols-1 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
+              <dl className="grid grid-cols-2 gap-4 border-t border-white/[0.12] pt-5 sm:col-span-5 sm:grid-cols-1 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
                 <div>
-                  <dt className="text-[12px] leading-[1.4] text-[#A6AEB9]">
+                  <dt className="text-[12px] leading-[1.4] text-white/85">
                     Enquiries lost / month
                   </dt>
                   <dd
                     data-testid="leak-lost"
-                    className="mt-1 font-mono text-[24px] font-medium tracking-[-0.02em] text-[#F7F6F2]"
+                    className="mt-1 font-mono text-[24px] font-medium tracking-[-0.02em] text-white"
                   >
                     {lostLabel}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[12px] leading-[1.4] text-[#A6AEB9]">
+                  <dt className="text-[12px] leading-[1.4] text-white/85">
                     Annualised leak
                   </dt>
                   <dd
                     data-testid="leak-annual"
-                    className="mt-1 whitespace-nowrap font-mono text-[20px] font-medium tracking-[-0.02em] text-[#F7F6F2] sm:text-[22px]"
+                    className="mt-1 whitespace-nowrap font-mono text-[20px] font-medium tracking-[-0.02em] text-white sm:text-[22px]"
                   >
                     {fmt(annual)}
                   </dd>
@@ -261,18 +261,18 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
             </div>
 
             {/* Perspective anchor */}
-            <div className="mt-8 border-t border-[#272B33] pt-6">
-              <p className="font-mono text-[12px] text-[#8FB5B0] font-medium">
+            <div className="mt-8 border-t border-white/[0.12] pt-6">
+              <p className="font-mono text-[12px] text-white/80 font-medium">
                 In perspective · 24/7 AI Lead &amp; Booking Engine
               </p>
               {value > 0 && coverHigh > 0 ? (
-                <p className="mt-3 max-w-[620px] text-[15px] leading-[1.6] text-[#D6D9DE] sm:text-[16px]">
+                <p className="mt-3 max-w-[620px] text-[15px] leading-[1.6] text-white/85 sm:text-[16px]">
                   The retainer is{" "}
-                  <span className="font-mono text-[#F7F6F2]">
+                  <span className="font-mono text-white">
                     KSh 25,000 – 45,000 / mo
                   </span>
                   . At your average value, recovering about{" "}
-                  <span data-testid="leak-cover" className="text-[22px] text-[#C9A96E]">
+                  <span data-testid="leak-cover" className="text-[22px] text-white/80">
                     {coverLow === coverHigh ? coverLow : `${coverLow}–${coverHigh}`}
                   </span>{" "}
                   {coverHigh === 1 ? "booking" : "bookings"} a month would cover it.
@@ -280,26 +280,26 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
                     <>
                       {" "}
                       Your estimate puts about{" "}
-                      <span className="font-mono text-[#F7F6F2]">{lostLabel}</span>{" "}
+                      <span className="font-mono text-white">{lostLabel}</span>{" "}
                       enquiries going cold each month.
                     </>
                   )}
                 </p>
               ) : (
-                <p className="mt-3 text-[15px] leading-[1.6] text-[#D6D9DE]">
+                <p className="mt-3 text-[15px] leading-[1.6] text-white/85">
                   Enter an average client value above to see how many recovered
                   bookings would cover the KSh 25,000 – 45,000 / mo retainer.
                 </p>
               )}
               {lost > 0 && value > 0 && (
                 <div className="mt-5" aria-hidden="true">
-                  <div className="relative h-[6px] w-full bg-[#272B33]">
+                  <div className="relative h-[6px] w-full bg-white/20">
                     <div
-                      className="absolute inset-y-0 left-0 bg-[#C9A96E] transition-[width] duration-500 ease-out"
+                      className="absolute inset-y-0 left-0 bg-white transition-[width] duration-500 ease-out"
                       style={{ width: `${lostShare}%` }}
                     />
                   </div>
-                  <div className="mt-2 flex justify-between font-mono text-[12px] text-[#9BA3AE]">
+                  <div className="mt-2 flex justify-between font-mono text-[12px] text-white/85">
                     <span>Needed to cover retainer (upper end)</span>
                     <span>Estimated cold enquiries</span>
                   </div>
@@ -312,14 +312,14 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
                 type="button"
                 data-testid="leak-cta"
                 onClick={() => onSelectScope(AI_ENGINE_OPTION, goals)}
-                className="group inline-flex min-h-[52px] w-full items-center justify-center bg-[#F7F6F2] px-6 text-center text-[14px] font-medium text-[#111315] transition-colors hover:bg-[#C9A96E] sm:w-auto sm:self-start"
+                className="group inline-flex min-h-[52px] w-full items-center justify-center bg-white px-6 text-center text-[14px] font-semibold text-[#050506] transition-colors hover:bg-white/90 sm:w-auto sm:self-start rounded-full"
               >
                 Stop the leak — request a free 5-min audit
                 <span aria-hidden="true" className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </button>
-              <span className="text-[12.5px] text-[#9BA3AE]">
+              <span className="text-[12.5px] text-white/85">
                 Pre-selects the 24/7 AI Lead &amp; Booking Engine.
               </span>
             </div>

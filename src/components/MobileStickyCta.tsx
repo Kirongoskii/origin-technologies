@@ -46,7 +46,7 @@ export function MobileStickyCta({
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-30 border-t px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden border-[#D7D2C5] bg-[#F7F6F2]/95"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-end px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
       role="region"
       aria-label="Quick action"
     >
@@ -59,7 +59,7 @@ export function MobileStickyCta({
           }
           document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
         }}
-        className="flex min-h-[48px] w-full items-center justify-center gap-2 text-[15px] font-semibold transition-transform active:scale-[0.98] cursor-pointer bg-[#0F3D3E] text-[#F7F6F2] hover:bg-[#111315]"
+        className="pointer-events-auto flex min-h-[48px] items-center justify-center gap-2 px-5 text-[14px] font-semibold transition-transform active:scale-[0.98] cursor-pointer bg-white text-[#050506] hover:bg-white/90 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.55)]"
       >
         {label}
       </button>
