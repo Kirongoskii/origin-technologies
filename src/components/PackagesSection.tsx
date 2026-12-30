@@ -16,7 +16,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
       <span id="pricing" aria-hidden="true" className="block" />
       <section
         id="packages"
-        className="relative overflow-hidden bg-[#020203] py-16 text-white sm:py-24"
+        className="relative scroll-mt-16 overflow-hidden bg-[#020203] pb-16 pt-20 text-white sm:pb-24 sm:pt-28"
       >
         {/* Subtle ambient vignette */}
         <div
