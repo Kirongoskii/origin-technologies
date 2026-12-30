@@ -174,7 +174,7 @@ export const PACKAGE_SELECT_OPTIONS = [
   "Full Operations & Revenue Automation (Setup KSh 150,000 – 300,000+)",
   "Free 5-Minute Site & WhatsApp Audit",
   "Not sure yet — recommend a scope",
-  "Starter Website (Setup KSh 20,000 + KSh 2,000/month)",
+  "Starter Website (Setup KSh 20,000 + KSh 3,000/month)",
 ];
 
 export const STARTER_PACKAGE_OPTION = PACKAGE_SELECT_OPTIONS[5];
@@ -189,7 +189,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "starter-website",
     question: "Can I start with something small?",
-    answer: "Yes. Starter Website costs KSh 20,000 setup plus KSh 2,000/month. You get one page with your business details, prices and a WhatsApp button, with hosting, small text and price updates, and help when needed.",
+    answer: "Yes. Starter Website costs KSh 20,000 setup plus KSh 3,000/month. You get one page with your business details, prices and a WhatsApp button, with hosting, small text and price updates, and help when needed.",
   },
   {
     id: "why-website",
@@ -199,7 +199,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "payments",
     question: "How do I pay, and when?",
-    answer: "Pay 50% to start and 50% on launch, after testing everything, by M-Pesa or bank transfer. For Starter Website, that's KSh 10,000 to start and KSh 10,000 on launch, plus KSh 2,000/month.",
+    answer: "Pay 50% to start and 50% on launch, after testing everything, by M-Pesa or bank transfer. For Starter Website, that's KSh 10,000 to start and KSh 10,000 on launch, plus KSh 3,000/month.",
   },
   {
     id: "launch-speed",

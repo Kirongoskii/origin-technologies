@@ -484,7 +484,7 @@ export function AutomationsPage() {
                 >
                   Starter Website
                 </Link>
-                : KSh 20,000 setup + KSh 2,000/month.
+                : KSh 20,000 setup + KSh 3,000/month.
               </p>
             </div>
 

@@ -86,7 +86,7 @@ const sections: LegalSection[] = [
         <p>
           Payment terms, including deposits and the balance due, are set out in
           that written proposal or agreement. Starter Website is KSh 20,000 for
-          setup (KSh 10,000 deposit and KSh 10,000 on launch), plus KSh 2,000 per
+          setup (KSh 10,000 deposit and KSh 10,000 on launch), plus KSh 3,000 per
           month for keeping the site online, hosting, small text and price
           updates, and help when needed. A custom domain is paid for separately. Third-party costs such as domains,
           hosting, messaging, or AI usage fees may be billed separately where

@@ -44,7 +44,7 @@ const PACKAGE_QUERY_MAP: Record<string, { option: string; goals: string }> = {
   starter: {
     option: STARTER_PACKAGE_OPTION,
     goals:
-      "I'd like to discuss the Starter Website package (KSh 20,000 setup + KSh 2,000/month): a one-page website with my business details and a WhatsApp button.",
+      "I'd like to discuss the Starter Website package (KSh 20,000 setup + KSh 3,000/month): a one-page website with my business details and a WhatsApp button.",
   },
   flagship: {
     option: PACKAGE_SELECT_OPTIONS[0],

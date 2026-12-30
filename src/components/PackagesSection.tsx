@@ -46,12 +46,12 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                   Starter Website
                 </h3>
                 <p className="mt-3 font-sans text-[26px] font-semibold leading-[1.15] tracking-[-0.035em] text-white xl:text-[27px]">
-                  {showRetainer ? "KSh 2,000 / mo" : "KSh 20,000"}
+                  {showRetainer ? "KSh 3,000 / mo" : "KSh 20,000"}
                 </p>
                 <p className="mt-1.5 text-[12px] leading-[1.5] text-white/55">
                   {showRetainer
                     ? "Setup · one-time: KSh 20,000"
-                    : "One-time setup + KSh 2,000 / mo"}
+                    : "One-time setup + KSh 3,000 / mo"}
                 </p>
                 <p className="mt-3 text-[12.5px] leading-[1.5] text-white/80">
                   For businesses starting online: help new customers find you and message you on WhatsApp.
@@ -86,7 +86,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                   onClick={() =>
                     onSelectScope(
                       STARTER_PACKAGE_OPTION,
-                      "I'd like to discuss the Starter Website package (KSh 20,000 setup + KSh 2,000/month): a one-page website with my business details and a WhatsApp button."
+                      "I'd like to discuss the Starter Website package (KSh 20,000 setup + KSh 3,000/month): a one-page website with my business details and a WhatsApp button."
                     )
                   }
                   className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-white/[0.14] bg-[#060608]/90 px-5 text-[13.5px] font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
