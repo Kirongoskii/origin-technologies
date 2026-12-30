@@ -3,7 +3,7 @@ import { CONTACT, FLAGSHIP_DEMOS } from "@/data/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/[0.08] bg-[#020203] py-14 text-white">
+    <footer className="border-t border-white/[0.08] bg-[#020203] py-14 text-white art-section art-waves">
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-white/[0.12] pb-12 md:grid-cols-12">
           <div className="md:col-span-4">

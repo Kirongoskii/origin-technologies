@@ -174,7 +174,10 @@ export const PACKAGE_SELECT_OPTIONS = [
   "Full Operations & Revenue Automation (Setup KSh 150,000 – 300,000+)",
   "Free 5-Minute Site & WhatsApp Audit",
   "Not sure yet — recommend a scope",
+  "Starter Website (One-time KSh 20,000)",
 ];
+
+export const STARTER_PACKAGE_OPTION = PACKAGE_SELECT_OPTIONS[5];
 
 export interface FaqItem {
   id: string;
@@ -193,13 +196,19 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "launch-speed",
     question: "How fast can you launch my website or AI system?",
     answer:
-      "Timelines depend on the package. A Flagship Digital Presence website with its live operations desk typically launches within 2–3 weeks. For the 24/7 AI Lead & Booking Engine and Full Operations & Revenue Automation, we confirm the exact launch date during your free 5-minute site & WhatsApp audit.",
+      "Timelines depend on the package. For a Starter Website, we agree on the delivery date once we receive your deposit and your business details, photos and prices. A Flagship Digital Presence website with its live operations desk typically launches within 2–3 weeks. For the 24/7 AI Lead & Booking Engine and Full Operations & Revenue Automation, we confirm the exact launch date during your free 5-minute site & WhatsApp audit.",
+  },
+  {
+    id: "starter-website",
+    question: "What is included in the KSh 20,000 Starter Website?",
+    answer:
+      "Starter Website is a one-page website that works on phones and computers. It shows your business name, logo and photos, services or products with prices, location and contact details, plus a button that sends enquiries to your WhatsApp. One round of changes before launch and help getting the website online are included. It does not include AI, an admin panel, online ordering, M-Pesa payments or a database. The website can launch on a standard web address; if you want your own domain, you pay for it separately. It will be hosted on an account in your name, and you pay any hosting charges. We do not charge a monthly fee for this package.",
   },
   {
     id: "payments",
     question: "How do payments work?",
     answer:
-      "We keep it straightforward: 50% deposit to kick off design and engineering, and the remaining 50% on live launch once you have tested everything. Both M-Pesa and bank transfer are accepted.",
+      "We keep it straightforward: 50% deposit to kick off design and engineering, and the remaining 50% on live launch once you have tested everything. For the Starter Website, that is KSh 10,000 to start and KSh 10,000 on launch. Both M-Pesa and bank transfer are accepted.",
   },
   {
     id: "ownership",
@@ -217,7 +226,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "self-updates",
     question: "Can I update prices or products myself?",
     answer:
-      "Yes. Depending on how your team prefers to work, we can wire a simple Admin panel or Google Sheet so you update prices and stock yourself, or we can handle all text, image, and price updates for you under Monthly Care.",
+      "For packages that include an admin panel, yes. Depending on how your team prefers to work, we can wire a simple Admin panel or Google Sheet so you update prices and stock yourself, or we can handle all text, image, and price updates for you under Monthly Care.",
   },
 ];
 

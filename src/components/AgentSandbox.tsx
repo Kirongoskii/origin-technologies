@@ -240,7 +240,7 @@ export function AgentSandbox() {
   return (
     <section
       id="ai-sandbox"
-      className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20"
+      className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20 art-section art-light"
       aria-labelledby="ai-sandbox-title"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
@@ -332,7 +332,7 @@ export function AgentSandbox() {
               ref={scrollRef}
               data-testid="sandbox-chat"
               aria-live="polite"
-              className="sandbox-chat-bg flex h-[380px] flex-col gap-2.5 overflow-y-auto px-4 py-4 sm:h-[420px] sm:px-5"
+              className="sandbox-chat-bg flex h-[380px] flex-col gap-2.5 overflow-y-auto overscroll-y-auto px-4 py-4 sm:h-[420px] sm:px-5"
             >
               {messages.map((m) =>
                 m.from === "system" ? (

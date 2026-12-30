@@ -6,6 +6,7 @@ import {
   BUSINESS_TYPES,
   CONTACT,
   PACKAGE_SELECT_OPTIONS,
+  STARTER_PACKAGE_OPTION,
 } from "@/data/site";
 
 interface BriefFormProps {
@@ -152,7 +153,7 @@ export function BriefForm({
   };
 
   return (
-    <section id="brief" className="relative overflow-hidden bg-[#020203] py-16 sm:py-24">
+    <section id="brief" className="relative overflow-hidden bg-[#020203] py-16 sm:py-24 art-section art-contours-reverse">
       <div className="relative mx-auto max-w-[1160px] px-5 sm:px-8">
         <p
           aria-hidden="true"
@@ -301,7 +302,7 @@ export function BriefForm({
                       onChange={(e) => onPackageChange(e.target.value)}
                       className="mt-2 h-12 w-full rounded-2xl border border-white/[0.12] bg-white/[0.05] px-4 text-[14px] text-white focus:border-white/[0.12]"
                     >
-                      {PACKAGE_SELECT_OPTIONS.map((option) => (
+                      {[STARTER_PACKAGE_OPTION, ...PACKAGE_SELECT_OPTIONS.filter((option) => option !== STARTER_PACKAGE_OPTION)].map((option) => (
                         <option key={option} value={option}>
                           {option}
                         </option>

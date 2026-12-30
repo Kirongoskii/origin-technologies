@@ -22,8 +22,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-behavior: auto;
+  scroll-padding-top: 0;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -31,7 +31,7 @@ body {
   background-color: #020203;
   color: #ffffff;
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Purposeful, restrained editorial motion — intentionally active even under reduced motion */
@@ -312,4 +312,189 @@ body {
 
 @media (max-width: 1023px) {
   .ba-overlay { clip-path: none !important; }
+}
+
+/* Scrolled navigation: keep the pills, with an opaque surface behind them. */
+.site-nav {
+  isolation: isolate;
+}
+.site-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -12px;
+  z-index: -1;
+  background: #020203;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  opacity: 0;
+  pointer-events: none;
+}
+.site-nav[data-scrolled="true"] {
+  pointer-events: auto;
+}
+.site-nav[data-scrolled="true"]::before {
+  opacity: 1;
+}
+.site-nav[data-scrolled="true"] > div > a:first-child,
+.site-nav[data-scrolled="true"] > div > nav,
+.site-nav[data-scrolled="true"] button {
+  background-color: #0a0a0c;
+}
+.site-nav-drawer {
+  background-color: #0a0a0c;
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.mobile-audit {
+  background: #020203;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+body:has(.site-nav[data-open="true"]) .mobile-audit {
+  visibility: hidden;
+}
+
+/* Single, consistent offset for every anchor target. */
+main [id] {
+  scroll-margin-top: 92px !important;
+}
+@media (min-width: 640px) {
+  main [id] {
+    scroll-margin-top: 100px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  nav[aria-label="On this page"] {
+    top: 100px;
+    max-height: calc(100dvh - 116px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* Avoid repeated compositing and blur while scrolling on phones. */
+@media (max-width: 767px), (pointer: coarse) {
+  #main-content .glass-panel,
+  #packages article,
+  .site-nav *,
+  #main-content *,
+  footer * {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  #main-content .glass-panel {
+    background: linear-gradient(to bottom, #171719, #0b0b0d 42%, #050506);
+  }
+  #packages article {
+    background: linear-gradient(to bottom, #19191c, #0b0b0d 45%, #060607);
+  }
+  .site-nav > div > a:first-child,
+  .site-nav > div > nav,
+  .site-nav button {
+    background-color: rgba(10, 10, 12, 0.94);
+  }
+  .flow-arrow {
+    animation: none;
+  }
+  #main-content textarea,
+  [data-testid="sandbox-chat"] {
+    overscroll-behavior-y: auto;
+  }
+}
+
+/* Static monochrome artwork, painted behind each section's content. */
+.art-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.art-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(100%, 900px);
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+.art-section::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(100%, 900px);
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/artwork/grain.png");
+  background-size: 128px 128px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%);
+}
+.art-silk::before {
+  background-image:
+    url("/artwork/waves.svg"),
+    url("/artwork/silk.webp"),
+    radial-gradient(ellipse 65% 45% at 50% 18%, rgba(255,255,255,0.045), transparent 75%);
+  background-size: cover, cover, 100% 100%;
+}
+.art-silk-reverse::before {
+  background-image:
+    url("/artwork/contours.svg"),
+    url("/artwork/silk.webp"),
+    radial-gradient(ellipse 65% 45% at 50% 15%, rgba(255,255,255,0.04), transparent 75%);
+  background-size: cover, cover, 100% 100%;
+  transform: scaleX(-1);
+}
+.art-grid::before {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 95% at 85% 10%, #000, transparent 90%);
+  mask-image: radial-gradient(ellipse 90% 95% at 85% 10%, #000, transparent 90%);
+}
+.art-contours::before,
+.art-contours-reverse::before {
+  background-image: url("/artwork/contours.svg");
+}
+.art-waves::before {
+  background-image: url("/artwork/waves.svg");
+}
+.art-arcs::before,
+.art-arcs-reverse::before {
+  background-image: url("/artwork/arcs.svg");
+}
+.art-contours-reverse::before,
+.art-arcs-reverse::before {
+  transform: scaleX(-1);
+}
+.art-light::before {
+  background-image: radial-gradient(ellipse 60% 50% at 15% 15%, rgba(255,255,255,0.055), transparent 75%);
+  background-size: 100% 100%;
+}
+
+@media (max-width: 767px) {
+  .art-grid::before {
+    background-size: 40px 40px;
+  }
+  .art-section::before {
+    height: min(100%, 760px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav::before {
+    transition: none;
+  }
+  .reveal {
+    transition: none;
+    transform: none;
+  }
+}
+
+.art-section::after {
+  opacity: 0.55;
 }

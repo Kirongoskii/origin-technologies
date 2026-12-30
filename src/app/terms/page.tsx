@@ -78,8 +78,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Package prices on this website are shown in Kenyan Shillings (KSh) as
-          ranges. They are indicative estimates only. The final price depends on
+          Package prices on this website are shown in Kenyan Shillings (KSh),
+          as fixed prices or ranges. They are indicative estimates only. The final price depends on
           your requirements and is confirmed in a written proposal or agreement
           before any work starts.
         </p>

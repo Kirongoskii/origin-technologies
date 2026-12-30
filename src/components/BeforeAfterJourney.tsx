@@ -14,6 +14,8 @@ export function BeforeAfterJourney() {
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
     draggingRef.current = true;
     e.currentTarget.setPointerCapture(e.pointerId);
     updateFromClientX(e.clientX);
@@ -38,7 +40,7 @@ export function BeforeAfterJourney() {
       <section
         id="before-after"
         aria-labelledby="before-after-heading"
-        className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20"
+        className="border-b border-white/[0.12] bg-[#020203] py-14 sm:py-20 art-section art-waves"
       >
         <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
@@ -96,7 +98,7 @@ export function BeforeAfterJourney() {
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
-              className="relative flex flex-col select-none overflow-hidden rounded-[26px] border border-white/[0.11] bg-[#0A0A0C] touch-none cursor-ew-resize lg:block"
+              className="relative flex flex-col select-none overflow-hidden rounded-[26px] border border-white/[0.11] bg-[#0A0A0C] touch-auto lg:touch-pan-y lg:cursor-ew-resize lg:block"
             >
               {/* BASE LAYER (RIGHT SIDE — WITH ORIGIN) */}
               <div className="bg-[#0A0A0C] p-5 text-white sm:p-8 lg:p-10">

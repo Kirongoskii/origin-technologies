@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main id="main-content" className="mx-auto flex min-h-[70vh] max-w-[1240px] flex-col justify-center px-5 py-20 sm:px-8">
+      <main id="main-content" className="mx-auto flex min-h-[70vh] max-w-[1240px] flex-col justify-center px-5 py-20 sm:px-8 art-section art-silk">
         <p className="text-[13px] text-white/50">404</p>
         <h1 className="mt-4 max-w-[16ch] text-[44px] font-semibold leading-[0.98] tracking-[-0.04em] text-white sm:text-[72px]">
           This page could not be found.

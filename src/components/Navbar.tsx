@@ -16,6 +16,14 @@ export function Navbar() {
   const isHome = pathname === "/";
   const isAutomations = pathname === "/automations";
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Close the mobile menu with Escape and return focus to the menu button.
@@ -42,8 +50,12 @@ export function Navbar() {
   const auditHref = isHome ? "#brief" : "/?package=audit#brief";
 
   return (
-    <header className="pointer-events-none sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div className="pointer-events-auto mx-auto flex max-w-[1160px] items-center justify-between gap-3">
+    <header
+      className="site-nav pointer-events-none sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
+      data-scrolled={scrolled || open ? "true" : "false"}
+      data-open={open ? "true" : "false"}
+    >
+      <div className="pointer-events-auto relative mx-auto flex max-w-[1160px] items-center justify-between gap-3">
         <Link
           href="/"
           className="flex min-h-[44px] items-center gap-2.5 rounded-full border border-white/[0.14] bg-[#0A0A0C]/75 py-1.5 pl-1.5 pr-4 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-xl transition-colors hover:border-white/25"
@@ -106,7 +118,7 @@ export function Navbar() {
       {open && (
         <div
           id="mobile-nav-drawer"
-          className="pointer-events-auto mx-auto mt-2 max-w-[1160px] rounded-[24px] border border-white/[0.14] bg-[#0A0A0C]/95 px-5 py-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl md:hidden"
+          className="site-nav-drawer pointer-events-auto absolute inset-x-3 top-full mx-auto mt-3 max-w-[1160px] sm:inset-x-6 rounded-[24px] border border-white/[0.14] bg-[#0A0A0C]/95 px-5 py-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl md:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col divide-y divide-white/[0.08]">
             {navLinks.map((link) => {

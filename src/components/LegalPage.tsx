@@ -32,7 +32,7 @@ export function LegalPage({
     <div id="top" className="min-h-screen bg-[#020203] text-white">
       <Navbar />
       <main id="main-content" tabIndex={-1}>
-        <header className="border-b border-white/[0.12]">
+        <header className="border-b border-white/[0.12] art-section art-contours">
           <div className="mx-auto max-w-[1240px] px-5 pt-10 pb-12 sm:px-8 sm:pt-14 sm:pb-16">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 font-mono text-[12px] text-white/55 font-medium">
               <span>{eyebrow}</span>

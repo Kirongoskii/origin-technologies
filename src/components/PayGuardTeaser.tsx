@@ -7,7 +7,7 @@ export function PayGuardTeaser() {
     <section
       id="payguard"
       aria-labelledby="payguard-heading"
-      className="border-y border-white/[0.12] bg-[#0A0A0C] py-14 text-white sm:py-20"
+      className="border-y border-white/[0.12] bg-[#0A0A0C] py-14 text-white sm:py-20 art-section art-contours"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         {/* Header */}
