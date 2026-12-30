@@ -23,35 +23,35 @@ export const CONTACT = {
 export const CAPABILITIES = [
   {
     index: "01",
-    title: "Websites & 3D Product Showcases",
+    title: "Websites & 3D showcases",
     description:
-      "Fast, mobile-friendly websites designed to earn trust and convert Kenyan buyers. From crisp multi-page company sites to interactive 3D product showcases that load quickly anywhere.",
+      "Mobile-friendly company websites and interactive 3D showcases.",
     deliverables: [
-      "Custom editorial design built for mobile & desktop",
+      "Custom mobile and desktop design",
       "Interactive 3D product models",
-      "Google Maps, WhatsApp ordering and local Google search",
+      "Google Maps, local search and WhatsApp ordering",
     ],
   },
   {
     index: "02",
-    title: "Business Workflows & Live Databases",
+    title: "Workflows & databases",
     description:
-      "We connect your website directly to the tools that run your daily operations—eliminating manual copy-pasting between WhatsApp messages, notebooks, and spreadsheets.",
+      "Connect your website, customer records and daily operations.",
     deliverables: [
-      "Secure customer database & order tracker",
-      "Private Admin dashboard for managing orders & status",
-      "Automated workflows to Google Sheets, Gmail & run sheets",
+      "Customer database and order tracking",
+      "Private admin dashboard",
+      "Automatic updates to Google Sheets and Gmail",
     ],
   },
   {
     index: "03",
-    title: "24/7 AI Sales & Support Assistant",
+    title: "AI sales and support",
     description:
-      "Custom AI assistants trained on your exact products, prices, and delivery zones—replying naturally in English, Swahili, and Sheng while capturing real leads round the clock.",
+      "Answers customers 24/7 using your products, prices and delivery areas.",
     deliverables: [
-      "Fluent English, Swahili & Sheng customer replies",
-      "Live catalogue, pricing & delivery-area knowledge",
-      "Automated daily summaries & handoff to your team",
+      "English, Swahili and Sheng replies",
+      "Current products, prices and delivery areas",
+      "Daily summaries and handover to your team",
     ],
   },
 ];
@@ -128,31 +128,31 @@ export const CASE_STUDY_SCREENS: CaseStudyScreen[] = [
 export const PROCESS_STEPS = [
   {
     index: "01",
-    title: "Discovery & Free Demo",
+    title: "Discovery",
     duration: "Day 1",
     description:
-      "We review your business model, walk you through our live Meadowlay Farm system, and lock in exact scope and KSh pricing.",
+      "Live demo and agreed scope and price.",
   },
   {
     index: "02",
-    title: "Design & Engineering",
+    title: "Design and build",
     duration: "Days 2–6",
     description:
-      "We build your mobile-friendly website, product catalogue, and optional 3D showcase with real copy and crisp typography.",
+      "Mobile-friendly website and product catalogue.",
   },
   {
     index: "03",
-    title: "Workflows & AI Setup",
+    title: "Connect your tools",
     duration: "Days 7–12",
     description:
-      "We connect your customer database, your Admin dashboard, Google Sheets, Gmail alerts, and your 24/7 AI assistant through automated workflows.",
+      "Connect your database, dashboard, alerts and AI assistant.",
   },
   {
     index: "04",
-    title: "Launch & Handover",
-    duration: "Go Live",
+    title: "Launch",
+    duration: "Final step",
     description:
-      "End-to-end live order testing on desktop and mobile, staff walkthrough, and optional monthly care so everything stays fast.",
+      "Testing, staff training and optional monthly care.",
   },
 ];
 
@@ -187,46 +187,34 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: "why-website",
-    question: "I'm already on Instagram and WhatsApp. Why do I need a website?",
-    answer:
-      "Your website is yours: it doesn't depend on a social feed or an account that can be locked. It helps people who search on Google find you, gives new customers confidence before they pay a deposit, and answers common questions about prices, location and availability so your staff don't have to repeat them all day.",
-  },
-  {
-    id: "launch-speed",
-    question: "How fast can you launch my website or AI system?",
-    answer:
-      "Timelines depend on the package. For a Starter Website, we agree on the delivery date once we receive your deposit and your business details, photos and prices. A Flagship Digital Presence website with its live operations desk typically launches within 2–3 weeks. For the 24/7 AI Lead & Booking Engine and Full Operations & Revenue Automation, we confirm the exact launch date during your free 5-minute site & WhatsApp audit.",
-  },
-  {
     id: "starter-website",
-    question: "What is included in the KSh 20,000 Starter Website?",
-    answer:
-      "Starter Website costs KSh 20,000 for setup, plus KSh 2,000 per month. It is a one-page website that works on phones and computers. It shows your business name, logo and photos, services or products with prices, location and contact details, plus a button that sends enquiries to your WhatsApp. One round of changes before launch and help getting the website online are included. It does not include AI, an admin panel, online ordering, M-Pesa payments or a database. The monthly service fee covers keeping your site online, hosting, small text and price updates, and help when you need it. The website can launch on a standard web address; if you want your own domain, you pay for it separately.",
+    question: "What's included in the Starter Website?",
+    answer: "One page with your business details, products or services, prices and a WhatsApp button. It costs KSh 20,000 setup plus KSh 2,000/month for hosting, small text and price updates, and help when needed.",
   },
   {
     id: "payments",
     question: "How do payments work?",
-    answer:
-      "We keep it straightforward: 50% deposit to kick off design and engineering, and the remaining 50% on live launch once you have tested everything. For the Starter Website, that is KSh 10,000 to start and KSh 10,000 on launch, plus the separate KSh 2,000 monthly service fee. Both M-Pesa and bank transfer are accepted.",
+    answer: "You pay 50% to start and 50% on launch after testing, by M-Pesa or bank transfer. Starter Website is KSh 10,000 to start and KSh 10,000 on launch, plus KSh 2,000/month.",
+  },
+  {
+    id: "launch-speed",
+    question: "How long does it take?",
+    answer: "Flagship Digital Presence usually takes 2–3 weeks. For other packages, we agree the delivery date with you before building.",
   },
   {
     id: "ownership",
-    question: "Who owns the domain, website, and customer database?",
-    answer:
-      "You own 100% of your business assets—your domain name, your website files, and every record in your customer database and Google Sheets. There is zero lock-in.",
+    question: "What do I own?",
+    answer: "You own your domain, website files, customer database and Google Sheets, with no lock-in.",
   },
   {
     id: "ai-limits",
-    question: "How do AI chat limits and overages work?",
-    answer:
-      "AI usage is included in your monthly care retainer: KSh 10,000 – 15,000 / mo for Flagship Digital Presence (including the on-site AI assistant), KSh 25,000 – 45,000 / mo for the 24/7 AI Lead & Booking Engine, and KSh 50,000 – 85,000 / mo for Full Operations & Revenue Automation. We confirm your expected chat volume during the free audit, and high-volume teams can connect their own AI account.",
+    question: "Is AI usage included?",
+    answer: "Yes, AI usage is included in the monthly fees for Flagship Digital Presence, 24/7 AI Lead & Booking Engine and Full Operations & Revenue Automation. High-volume teams can use their own AI account.",
   },
   {
     id: "self-updates",
-    question: "Can I update prices or products myself?",
-    answer:
-      "Starter Website includes small text and price updates in its KSh 2,000 monthly service. For packages that include an admin panel, you can update prices and products yourself. Depending on how your team prefers to work, we can wire a simple Admin panel or Google Sheet so you update prices and stock yourself, or we can handle all text, image, and price updates for you under Monthly Care.",
+    question: "Can I update my website?",
+    answer: "Packages with an admin panel let you update prices and products yourself. With Starter Website, we make small text and price updates for KSh 2,000/month.",
   },
 ];
 
@@ -271,7 +259,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Meadowlay Farm & Kabudho Springs",
     tagline: "Kenyan Agribusiness & Spring Water Flagship",
     description:
-      "Pasture-raised egg storefront and commercial spring water store with multi-pack baskets, Nairobi delivery zones, and a private admin dashboard.",
+      "Egg and water ordering with Nairobi delivery zones.",
     image: "/previews/meadowlay-farm-hero.webp",
     imageAlt:
       "Meadowlay Farm homepage with pasture photography and egg ordering",
@@ -297,7 +285,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Karura Table",
     tagline: "Nairobi Restaurant & Cafe Flagship",
     description:
-      "A warm, photo-led site for a Karen dining room, with reservations, takeaway & delivery ordering, and a live kitchen desk.",
+      "Reservations, takeaway and delivery orders.",
     image: "/previews/karura-table-hero.webp",
     imageAlt:
       "Karura Table Nairobi restaurant flagship homepage with full-bleed garden dining room photography",
@@ -319,7 +307,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Meridian East Africa",
     tagline: "Kenyan Corporate SME & Advisory Flagship",
     description:
-      "A clean design for a regional advisory firm, with a KSh/USD project estimator, a client portal and a customer records desk.",
+      "Project estimates, client portal and customer records.",
     image: "/previews/meridian-east-africa-hero.webp",
     imageAlt:
       "Meridian East Africa advisory homepage with a map of its East African offices",
@@ -345,7 +333,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Sora Sanctuary Nairobi",
     tagline: "Holistic Spa, Hair Atelier & Botanical Wellness",
     description:
-      "A Gigiri salon and spa with a treatment menu, memberships and online bookings, managed from a live bookings desk.",
+      "Treatments, memberships and online bookings.",
     image: "/previews/sora-sanctuary-hero.webp",
     imageAlt:
       "Sora Sanctuary Nairobi spa homepage with limestone arches and warm botanical interior photography",
@@ -367,7 +355,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Kora Studio Nairobi",
     tagline: "Handcrafted Leather, Ceramics & Woven Objects",
     description:
-      "Online shop with studio product photography, a live shopping bag with Nairobi courier zones, M-Pesa checkout, and order tracking.",
+      "M-Pesa checkout, courier delivery and order tracking.",
     image: "/previews/kora-studio-hero.webp",
     imageAlt:
       "Kora Studio Nairobi e-commerce homepage with handcrafted leather weekender bag photography",
@@ -393,7 +381,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Kibo Residences",
     tagline: "Architectural Residences & Villas in Nairobi",
     description:
-      "Property developer site with a filterable listings portfolio, KSh mortgage calculator, and private viewing scheduler.",
+      "Property listings, mortgage calculator and viewings.",
     image: "/previews/kibo-residences-hero.webp",
     imageAlt:
       "Kibo Residences real estate homepage with dusk photography of a modern Nairobi residence",
@@ -415,7 +403,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Lavington Dental & Medical",
     tagline: "Private Dental, Aesthetics & Family Medicine",
     description:
-      "Calm clinic site with Kenyan insurance guidance, KSh treatment pricing, and online appointment booking.",
+      "Treatment prices, insurance information and appointments.",
     image: "/previews/lavington-clinic-hero.webp",
     imageAlt:
       "Lavington Dental & Medical clinic homepage with bright consultation room photography",
@@ -437,7 +425,7 @@ export const FLAGSHIP_DEMOS: FlagshipDemo[] = [
     name: "Mara & Rift Expeditions",
     tagline: "Bespoke Private Kenyan Safaris & Coast Retreats",
     description:
-      "Safari operator site with an interactive map of Kenya, instant itinerary quotes, and expedition booking.",
+      "Safari map, itinerary quotes and bookings.",
     image: "/previews/mara-rift-hero.webp",
     imageAlt:
       "Mara & Rift Expeditions safari homepage with golden-hour Maasai Mara landscape photography",
@@ -480,14 +468,14 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
     setupPrice: "KSh 65,000 – 120,000",
     retainerPrice: "KSh 10,000 – 15,000 / mo",
     includes: [
-      "Custom-branded industry website adapted from our flagship templates",
-      "Mobile-first booking or ordering flow",
-      "Private admin dashboard for your team",
-      "On-site AI assistant for visitor questions",
+      "Custom website from our flagship templates",
+      "Mobile bookings or orders",
+      "Private admin dashboard",
+      "Website AI assistant",
       "Hosting & monthly updates",
     ],
     bestFor:
-      "Restaurants, salons, clinics, farms, and SMEs upgrading their digital presence.",
+      "Restaurants, salons, clinics, farms and small businesses",
     cta: "Start a project",
     selectOption: "Flagship Digital Presence (Setup KSh 65,000 – 120,000)",
     goals:
@@ -503,15 +491,15 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
     setupPrice: "KSh 45,000 – 90,000",
     retainerPrice: "KSh 25,000 – 45,000 / mo",
     includes: [
-      "WhatsApp & Instagram AI assistant answering FAQs 24/7",
-      "Qualifies leads, books appointments, or takes orders",
-      "Every enquiry saved to your customer records",
-      "Instant owner alerts on new leads & bookings",
-      "Automatic follow-up on unbooked quotes after 24–48 hours",
+      "24/7 WhatsApp & Instagram AI replies",
+      "Lead screening, bookings and orders",
+      "Every enquiry saved to customer records",
+      "Instant lead and booking alerts",
+      "Quote follow-ups after 24–48 hours",
     ],
     bestFor:
-      "Clinics, real estate agencies, safari operators, salons, and online shops losing customers to slow WhatsApp replies.",
-    cta: "Book a free audit",
+      "Clinics, real estate, safaris, salons and online shops",
+    cta: "Start a project",
     selectOption: "24/7 AI Lead & Booking Engine (Setup KSh 45,000 – 90,000)",
     goals:
       "I'd like a free 5-minute site & WhatsApp audit and to discuss the 24/7 AI Lead & Booking Engine package.",
@@ -525,14 +513,14 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
     setupPrice: "KSh 150,000 – 300,000+",
     retainerPrice: "KSh 50,000 – 85,000 / mo",
     includes: [
-      "Everything in Flagship Digital Presence & AI Lead Engine",
-      "Invoices and receipts copied automatically into spreadsheets or accounting tools",
-      "M-Pesa confirmation workflows",
-      "Daily and weekly owner revenue summaries",
-      "Private internal AI assistant trained on your pricing and procedures",
+      "Everything in Flagship Digital Presence and 24/7 AI Lead & Booking Engine",
+      "Automatic invoice and receipt copying",
+      "M-Pesa payment confirmations",
+      "Daily and weekly revenue summaries",
+      "Private AI assistant for your pricing and procedures",
     ],
     bestFor:
-      "Multi-branch clinics, property developers, corporate SMEs, and high-ticket safari firms.",
+      "Multi-branch clinics, property developers, companies and safari firms",
     cta: "Start a project",
     selectOption:
       "Full Operations & Revenue Automation (Setup KSh 150,000 – 300,000+)",

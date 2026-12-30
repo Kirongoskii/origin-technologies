@@ -27,7 +27,6 @@ interface LeakFieldProps {
 
 function LeakField({
   label,
-  hint,
   value,
   min,
   max,
@@ -56,9 +55,7 @@ function LeakField({
           >
             {label}
           </label>
-          <p id={`${id}-hint`} className="mt-0.5 text-[12px] leading-[1.45] text-white/55">
-            {hint}
-          </p>
+
         </div>
         <div className="flex h-11 shrink-0 items-center rounded-full border border-white/[0.12] bg-white/[0.05] px-4 focus-within:border-white/[0.12]">
           {prefix && (
@@ -70,7 +67,6 @@ function LeakField({
             id={`${id}-num`}
             type="text"
             inputMode="decimal"
-            aria-describedby={`${id}-hint`}
             value={draft ?? ksh.format(value)}
             onFocus={(e) => {
               setDraft(String(value));
@@ -150,27 +146,18 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
               id="calculator-title"
               className="text-[32px] font-semibold leading-[1.06] tracking-[-0.035em] text-white sm:text-[46px]"
             >
-              What are missed enquiries{" "}
-              costing you each month?
+              The cost of missed enquiries.
             </h2>
           </div>
           <p className="max-w-[400px] text-[14.5px] leading-[1.6] text-white/55 lg:col-span-4">
-            Put in your own numbers. Nothing is sent or stored — the estimate
-            updates live in your browser.
+            Your figures stay in your browser.
           </p>
         </div>
 
-        <div className="reveal glass-panel mt-10 grid grid-cols-1 overflow-hidden lg:grid-cols-12">
+        <div className="reveal glass-panel mt-8 grid grid-cols-1 overflow-hidden lg:grid-cols-12">
           {/* Inputs */}
           <div className="bg-white/[0.05] p-6 sm:p-9 lg:col-span-5 lg:border-r lg:border-white/[0.12]">
-            <div className="flex items-baseline justify-between pb-1">
-              <p className="font-mono text-[12px] text-white/80 font-medium">
-                Your numbers
-              </p>
-              <p className="font-mono text-[12px] text-white/55 font-medium">
-                Drag or type
-              </p>
-            </div>
+
             <LeakField
               label="Monthly enquiries"
               hint="WhatsApp, Instagram, calls and website combined"
@@ -181,7 +168,7 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
               onChange={setInquiries}
             />
             <LeakField
-              label="Average client or booking value"
+              label="Average client value"
               hint="What one new client is typically worth to you"
               value={value}
               min={500}
@@ -212,17 +199,17 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-white/[0.12] pb-4">
               <p className="font-mono text-[12px] text-white/80 font-medium">
-                Estimated leak
+                Monthly estimate
               </p>
               <p className="font-mono text-[12px] text-white/85 font-medium">
-                Estimate based on your inputs — not a guaranteed result
+                Estimate only
               </p>
             </div>
 
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-12 sm:items-end">
               <div className="sm:col-span-7">
                 <p className="text-[13px] text-white/85">
-                  Revenue left on the table / month
+                  Lost revenue / month
                 </p>
                 <p
                   data-testid="leak-monthly"
@@ -248,7 +235,7 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
                 </div>
                 <div>
                   <dt className="text-[12px] leading-[1.4] text-white/85">
-                    Annualised leak
+                    Lost revenue / year
                   </dt>
                   <dd
                     data-testid="leak-annual"
@@ -261,34 +248,26 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
             </div>
 
             {/* Perspective anchor */}
-            <div className="mt-8 border-t border-white/[0.12] pt-6">
+            <div className="mt-6 border-t border-white/[0.12] pt-5">
               <p className="font-mono text-[12px] text-white/80 font-medium">
-                In perspective · 24/7 AI Lead &amp; Booking Engine
+                24/7 AI Lead &amp; Booking Engine
               </p>
               {value > 0 && coverHigh > 0 ? (
                 <p className="mt-3 max-w-[620px] text-[15px] leading-[1.6] text-white/85 sm:text-[16px]">
-                  The retainer is{" "}
+                  Monthly fee:{" "}
                   <span className="font-mono text-white">
                     KSh 25,000 – 45,000 / mo
                   </span>
-                  . At your average value, recovering about{" "}
+                  . Recovering {" "}
                   <span data-testid="leak-cover" className="text-[22px] text-white/80">
                     {coverLow === coverHigh ? coverLow : `${coverLow}–${coverHigh}`}
                   </span>{" "}
                   {coverHigh === 1 ? "booking" : "bookings"} a month would cover it.
-                  {lost > 0 && (
-                    <>
-                      {" "}
-                      Your estimate puts about{" "}
-                      <span className="font-mono text-white">{lostLabel}</span>{" "}
-                      enquiries going cold each month.
-                    </>
-                  )}
+
                 </p>
               ) : (
                 <p className="mt-3 text-[15px] leading-[1.6] text-white/85">
-                  Enter an average client value above to see how many recovered
-                  bookings would cover the KSh 25,000 – 45,000 / mo retainer.
+                  Enter a client value to compare with KSh 25,000 – 45,000 / mo.
                 </p>
               )}
               {lost > 0 && value > 0 && (
@@ -300,28 +279,25 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
                     />
                   </div>
                   <div className="mt-2 flex justify-between font-mono text-[12px] text-white/85">
-                    <span>Needed to cover retainer (upper end)</span>
-                    <span>Estimated cold enquiries</span>
+                    <span>Needed to cover monthly fee</span>
+                    <span>Missed enquiries</span>
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="mt-8 flex flex-col gap-3">
+            <div className="mt-6 flex flex-col gap-3">
               <button
                 type="button"
                 data-testid="leak-cta"
                 onClick={() => onSelectScope(AI_ENGINE_OPTION, goals)}
                 className="group inline-flex min-h-[52px] w-full items-center justify-center bg-white px-6 text-center text-[14px] font-semibold text-[#050506] transition-colors hover:bg-white/90 sm:w-auto sm:self-start rounded-full"
               >
-                Stop the leak — request a free 5-min audit
+                Discuss these figures
                 <span aria-hidden="true" className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </button>
-              <span className="text-[12.5px] text-white/85">
-                Pre-selects the 24/7 AI Lead &amp; Booking Engine.
-              </span>
             </div>
           </div>
         </div>

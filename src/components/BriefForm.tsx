@@ -166,44 +166,19 @@ export function BriefForm({
           <div className="flex flex-col justify-between border-b border-white/[0.08] bg-white/[0.025] p-7 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
             <div>
               <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[38px]">
-                Book your free 5-minute{" "}
-                site &amp; WhatsApp audit.
+                Book a free audit.
               </h2>
               <p className="mt-4 text-[14.5px] leading-[1.65] text-white">
-                Tell us what your business sells and how enquiries come in today.
-                We&apos;ll review your website and WhatsApp response flow, reply
-                with a clear KSh quote, and walk you through a live demo tailored
-                to your industry.
+                Tell us about your business and how customers reach you.
               </p>
             </div>
 
-            <div className="mt-8 border-t border-white/[0.12] pt-5">
-              <p className="font-mono text-[12px] text-white/80 font-medium">
-                What happens next · 3 steps
-              </p>
-              <ol className="mt-4 space-y-3.5">
-                {[
-                  "We review your site & WhatsApp flow.",
-                  "You get a short, specific KSh plan within 24 hours.",
-                  "You decide — zero obligation.",
-                ].map((step, i) => (
-                  <li key={step} className="flex items-start gap-3.5">
-                    <span
-                      aria-hidden="true"
-                      className="mt-[1px] flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/[0.14] font-mono text-[12px] text-white/80"
-                    >
-                      {i + 1}
-                    </span>
-                    <span className="text-[14px] leading-[1.55] text-white">{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <p className="mt-3 text-[14.5px] leading-[1.65] text-white/65">KSh plan within 24 hours. No obligation.</p>
 
             <dl className="mt-8 divide-y divide-white/[0.12] border-t border-white/[0.12]">
               <div className="py-4">
                 <dt className="font-mono text-[12px] text-white/55 font-medium">
-                  WhatsApp Direct
+                  WhatsApp
                 </dt>
                 <dd className="mt-1">
                   <a
@@ -218,7 +193,7 @@ export function BriefForm({
               </div>
               <div className="py-4">
                 <dt className="font-mono text-[12px] text-white/55 font-medium">
-                  Studio Email
+                  Email
                 </dt>
                 <dd className="mt-1">
                   <a
@@ -234,7 +209,7 @@ export function BriefForm({
                   Location
                 </dt>
                 <dd className="mt-1 text-[14px] text-white">
-                  Nairobi, Kenya · Serving SMEs nationwide
+                  Nairobi, Kenya
                 </dd>
               </div>
             </dl>
@@ -259,7 +234,7 @@ export function BriefForm({
                 </div>
                 <div className="pb-1">
                   <div className="flex items-center justify-between text-[12px] font-medium text-white/55">
-                    <span>Step {step} of 2 · {step === 1 ? "Your business & goals" : "Where to send your plan"}</span>
+                    <span>Step {step} of 2 · {step === 1 ? "Your business" : "Your details"}</span>
                   </div>
                   <div className="mt-2 h-1.5 w-full overflow-hidden bg-white/[0.05]" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={2} aria-valuetext={`Step ${step} of 2`}>
                     <div className="h-full bg-white transition-all duration-300" style={{ width: step === 1 ? "35%" : "80%" }} />
@@ -294,7 +269,7 @@ export function BriefForm({
                       htmlFor="package-select"
                       className="block font-mono text-[12px] text-white/55 font-medium"
                     >
-                      Desired Package
+                      Package
                     </label>
                     <select
                       id="package-select"
@@ -316,14 +291,14 @@ export function BriefForm({
                     htmlFor="project-goals"
                     className="block font-mono text-[12px] text-white/55 font-medium"
                   >
-                    Project Goals &amp; Notes
+                    Project details
                   </label>
                   <textarea
                     id="project-goals"
                     rows={3}
                     value={goals}
                     onChange={(e) => onGoalsChange(e.target.value)}
-                    placeholder="What do you want the website, workflow, or AI assistant to handle?"
+                    placeholder="What do you need?"
                     className="mt-2 w-full rounded-2xl border border-white/[0.12] bg-white/[0.05] p-4 text-[14px] text-white placeholder:text-white/55 focus:border-white/[0.12]"
                   />
                 </div>
@@ -333,7 +308,7 @@ export function BriefForm({
                   data-step-next
                   className="inline-flex min-h-[48px] w-full items-center justify-center bg-white px-6 text-[14.5px] font-semibold text-[#050506] transition-all hover:bg-white/90 active:scale-[0.98] cursor-pointer sm:w-auto rounded-full"
                 >
-                  Continue to contact details →
+                  Continue →
                 </button>
                 </div>
                 ) : (
@@ -383,7 +358,7 @@ export function BriefForm({
                     htmlFor="client-phone"
                     className="block font-mono text-[12px] text-white/55 font-medium"
                   >
-                    Phone / WhatsApp Number *
+                    Phone / WhatsApp *
                   </label>
                   <input
                     id="client-phone"
@@ -421,9 +396,7 @@ export function BriefForm({
                     id="brief-privacy-note"
                     className="text-[12.5px] leading-[1.65] text-white/55"
                   >
-                    We use the details you submit only to reply to your enquiry
-                    and to prepare the free audit, demo, or proposal you asked
-                    for. We never sell your data. Read our{" "}
+                    We use your details only to reply and prepare your audit, demo or proposal. We never sell your data. Read our{" "}
                     <Link
                       href="/privacy"
                       className="font-medium text-white/80 underline decoration-white/30 underline-offset-4 hover:decoration-white/30"
@@ -468,8 +441,7 @@ export function BriefForm({
                       role="alert"
                       className="mt-2 pl-[30px] text-[12.5px] text-white/75"
                     >
-                      Please tick the box to confirm we may use your details to
-                      reply to you.
+                      Please tick the consent box.
                     </p>
                   )}
                 </div>
@@ -503,7 +475,7 @@ export function BriefForm({
                   >
                     <div className="inline-flex items-center gap-2 bg-white/10 px-3 py-1 font-mono text-[12px] font-semibold text-white/80 rounded-full">
                       <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 10.5l3.5 3.5 7.5-8" /></svg>
-                      Brief Received · Saved
+                      Received
                     </div>
                     <h3 className="mt-3 text-[22px] font-semibold tracking-[-0.02em] text-white">
                       You&apos;re all set, {name}. Your audit request is in.
@@ -520,10 +492,10 @@ export function BriefForm({
                       </span>
                     </div>
                     <div className="mt-4 border-t border-white/[0.12] pt-3.5 text-[13.5px] leading-[1.6] text-white">
-                      <p className="font-semibold text-white">What happens next</p>
+                      <p className="font-semibold text-white">Next steps</p>
                       <ul className="mt-1.5 space-y-1">
-                        <li>1. We&apos;ll review your website and WhatsApp response flow.</li>
-                        <li>2. We&apos;ll reply with a clear KSh quote and walk you through a live demo tailored to your industry.</li>
+                        <li>1. We review your website and WhatsApp.</li>
+                        <li>2. We send a KSh quote and show you a demo.</li>
                         <li>3. Keep reference <strong className="font-mono text-white">{referenceCode}</strong> handy, or send the brief on WhatsApp below.</li>
                       </ul>
                     </div>
@@ -537,7 +509,7 @@ export function BriefForm({
                       Brief Not Saved Online
                     </p>
                     <h3 className="mt-1.5 text-[20px] font-semibold text-white">
-                      Thanks, {name}. Send your brief in one tap:
+                      Thanks, {name}. Send your brief below.
                     </h3>
                     <p className="mt-1 text-[13.5px] text-white/55">
                       {submitError}

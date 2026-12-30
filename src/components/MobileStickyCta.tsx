@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 export function MobileStickyCta({
   hidden = false,
-  label = "Book a free 5-minute audit →",
+  label = "Free audit →",
   targetId = "brief",
   onAction,
 }: {
@@ -22,7 +22,7 @@ export function MobileStickyCta({
 
     const otherAuditButtons = Array.from(
       document.querySelectorAll<HTMLElement>("#main-content a, #main-content button")
-    ).filter((el) => /book a free|free 5-minute audit/i.test(el.textContent || ""));
+    ).filter((el) => /book a free|free 5-minute audit|free audit/i.test(el.textContent || ""));
 
     const update = () => {
       frame = 0;

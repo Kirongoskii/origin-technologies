@@ -13,23 +13,16 @@ export function PayGuardTeaser() {
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-[700px]">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <p className="font-mono text-[12px] text-white/80 font-medium">
-                Origin PayGuard
-              </p>
-            </div>
+
             <h2
               id="payguard-heading"
-              className="mt-2 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]"
+              className=" text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]"
             >
-              Stop losing cash to{" "}
-              personal Paybills, fake SMS &amp; unlogged voids.
+              Protect payments with Origin PayGuard.
             </h2>
           </div>
           <p className="max-w-[420px] text-[14.5px] leading-[1.6] text-white/85">
-            An add-on for salons, restaurants, clinics and shops. Every M-Pesa
-            payment is confirmed directly by Safaricom, cancellations need
-            your approval, and stray payment numbers on WhatsApp are flagged.
+            Payment protection for salons, restaurants, clinics and shops.
           </p>
         </div>
 
@@ -38,17 +31,15 @@ export function PayGuardTeaser() {
           {/* Object 1: Rogue-Number WhatsApp Flag Card */}
           <article className="glass-panel flex flex-col justify-between p-6">
             <div>
-              <div className="flex items-center justify-between gap-2 font-mono text-[12px] font-medium">
-                <span className="text-white/80">WhatsApp protection</span>
+              <div className="flex items-center justify-end gap-2 font-mono text-[12px] font-medium">
+
                 <span className="text-white/50">Example</span>
               </div>
               <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-white">
-                Catches wrong payment numbers
+                Wrong payment numbers
               </h3>
               <p className="mt-2 text-[13.5px] leading-[1.6] text-white/85">
-                Routes client chats through one official business WhatsApp
-                number and flags any staff reply containing an unauthorized
-                phone, Till, Paybill, or &ldquo;lipa kwa&rdquo; prompt.
+                Flags unapproved payment details sent on your official WhatsApp.
               </p>
             </div>
 
@@ -74,12 +65,12 @@ export function PayGuardTeaser() {
           {/* Object 2: Printed-Style Verified Till Receipt Card (Isolation Effect: Crisp Ivory Paper) */}
           <article className="flex flex-col justify-between border-2 border-white/[0.12] bg-white/[0.05] p-6 text-white">
             <div>
-              <div className="flex items-center justify-between gap-2 font-mono text-[12px] font-medium">
-                <span className="text-white/80">Confirmed payments</span>
+              <div className="flex items-center justify-end gap-2 font-mono text-[12px] font-medium">
+
                 <span className="text-white/80">Example</span>
               </div>
               <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-white">
-                Verified Business Till Receipt
+                Confirmed M-Pesa payments
               </h3>
               <p className="mt-2 text-[13.5px] leading-[1.6] text-white">
                 Orders turn <span className="font-mono font-semibold">PAID</span>{" "}
@@ -125,17 +116,15 @@ export function PayGuardTeaser() {
           {/* Object 3: Locked Void Approval Queue */}
           <article className="glass-panel flex flex-col justify-between p-6">
             <div>
-              <div className="flex items-center justify-between gap-2 font-mono text-[12px] font-medium">
-                <span className="text-white/80">Owner approval</span>
+              <div className="flex items-center justify-end gap-2 font-mono text-[12px] font-medium">
+
                 <span className="text-white/50">Example</span>
               </div>
               <h3 className="mt-3 text-[19px] font-semibold tracking-[-0.02em] text-white">
-                Locked Void &amp; Mismatch Approval
+                Approved cancellations only
               </h3>
               <p className="mt-2 text-[13.5px] leading-[1.6] text-white/85">
-                Cashiers cannot silently delete receipts after payment. Every
-                cancellation is recorded permanently and needs your sign-off,
-                with a nightly check against your Till.
+                Every cancellation is recorded, needs your approval and is checked nightly against your Till.
               </p>
             </div>
 
@@ -163,15 +152,8 @@ export function PayGuardTeaser() {
         {/* Honest Boundaries + CTA Footer */}
         <div className="glass-panel mt-8 grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-8">
-            <p className="font-mono text-[12px] text-white/80 font-medium">
-              What to know
-            </p>
             <p className="mt-2 text-[13.5px] leading-[1.65] text-white/85">
-              Safaricom directly confirms payments reaching your business&apos;s own
-              Till or Paybill (not personal Pochi accounts). Cash-only theft
-              still needs physical receipts, stock counts, or CCTV. Your
-              business owns its Safaricom and Meta accounts directly—Origin
-              never holds client funds or takes a transaction cut.
+              For your own business Till or Paybill; excludes personal Pochi accounts and cash-only theft. You own your Safaricom and Meta accounts. Origin never holds funds or takes a transaction cut.
             </p>
           </div>
           <div className="flex flex-col items-start gap-2.5 lg:col-span-4 lg:items-end">
@@ -182,7 +164,7 @@ export function PayGuardTeaser() {
               Ask about PayGuard →
             </Link>
             <p className="font-mono text-[12px] text-white/50">
-              Available as an add-on or a custom setup
+              Add-on or custom setup
             </p>
           </div>
         </div>

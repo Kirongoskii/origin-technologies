@@ -17,6 +17,32 @@ export function Navbar() {
   const isAutomations = pathname === "/automations";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hideAudit, setHideAudit] = useState(isHome || isAutomations);
+
+  useEffect(() => {
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(
+      "#main-content [data-audit-cta], #brief"
+    ));
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      setHideAudit(visible.size > 0);
+    });
+    const frame = requestAnimationFrame(() => {
+      setHideAudit(targets.some((target) => {
+        const r = target.getBoundingClientRect();
+        return r.bottom > 0 && r.top < window.innerHeight;
+      }));
+    });
+    targets.forEach((target) => observer.observe(target));
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -97,6 +123,9 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href={auditHref}
+            aria-hidden={hideAudit || undefined}
+            tabIndex={hideAudit ? -1 : undefined}
+            style={{ visibility: hideAudit ? "hidden" : undefined }}
             className="hidden min-h-[44px] items-center rounded-full bg-white px-5 text-[13px] font-semibold text-[#050506] shadow-[0_0_20px_rgba(255,255,255,0.18)] transition-opacity hover:opacity-90 md:inline-flex"
           >
             Free audit
@@ -144,7 +173,7 @@ export function Navbar() {
               onClick={() => setOpen(false)}
               className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-white px-4 text-[14px] font-semibold text-[#050506]"
             >
-              Book a free 5-minute audit
+              Free 5-minute audit
             </Link>
             <a
               href={CONTACT.whatsappUrl}

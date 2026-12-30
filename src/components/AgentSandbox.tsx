@@ -250,14 +250,11 @@ export function AgentSandbox() {
               id="ai-sandbox-title"
               className="max-w-[720px] text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]"
             >
-              Message the AI employee yourself.{" "}
-              See what happens behind the chat.
+              Try the AI assistant.
             </h2>
           </div>
           <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-white">
-            Pick a business and send a message in English, Swahili or Sheng.
-            The panel beside the chat shows what gets saved, the alert you
-            receive and your evening summary.
+            Send a message in English, Swahili or Sheng.
           </p>
         </div>
 
@@ -301,7 +298,7 @@ export function AgentSandbox() {
             onClick={() => reset(verticalId)}
             className="self-start font-mono text-[12px] text-white/55 underline underline-offset-4 hover:text-white md:self-auto"
           >
-            Reset conversation
+            Reset
           </button>
         </div>
 
@@ -424,7 +421,7 @@ export function AgentSandbox() {
                   value={input}
                   maxLength={280}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Type a message… e.g. Habari, mna slots leo jioni?"
+                  placeholder="Type a message…"
                   autoComplete="off"
                   className="h-11 min-w-0 flex-1 rounded-full border border-white/[0.12] bg-white/[0.05] px-4 text-[13.5px] text-white placeholder:text-white/55 focus:border-white/[0.12]"
                 />
@@ -450,9 +447,6 @@ export function AgentSandbox() {
                 <p className="font-mono text-[12px] text-white/80 font-medium">
                   Behind the chat
                 </p>
-                <p className="mt-0.5 font-mono text-[12px] text-white/85">
-                  What your assistant does next
-                </p>
               </div>
               <span className="border border-white/[0.12] px-2 py-1 font-mono text-[12px] text-white/85">
                 {turn ? (stage >= 4 ? "All done" : "Working…") : "Waiting for a message"}
@@ -470,7 +464,7 @@ export function AgentSandbox() {
                 {leadRows && stage >= 1 ? (
                   <DetailCard rows={leadRows} />
                 ) : (
-                  <Placeholder text="Send a message to see the customer details." />
+                  <Placeholder text="No customer details yet." />
                 )}
               </InspectorBlock>
 
@@ -490,7 +484,7 @@ export function AgentSandbox() {
                     <DetailCard rows={recordRows} />
                   </div>
                 ) : (
-                  <Placeholder text="The customer record is saved to your database after the AI employee replies." />
+                  <Placeholder text="Saved after the assistant replies." />
                 )}
               </InspectorBlock>
 
@@ -517,7 +511,7 @@ export function AgentSandbox() {
                     </div>
                   </div>
                 ) : (
-                  <Placeholder text="The owner alert is sent right after each message." />
+                  <Placeholder text="Alert sent after each message." />
                 )}
               </InspectorBlock>
 
@@ -551,7 +545,7 @@ export function AgentSandbox() {
                     )}
                   </div>
                 ) : (
-                  <Placeholder text="Your 7:00 PM daily summary updates after each message." />
+                  <Placeholder text="Daily summary updates after each message." />
                 )}
               </InspectorBlock>
             </div>

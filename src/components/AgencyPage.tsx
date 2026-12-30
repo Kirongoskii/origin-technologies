@@ -141,21 +141,17 @@ export function AgencyPage() {
           <div className="relative z-10 mx-auto max-w-[1280px] px-5 pt-[176px] pb-16 sm:px-8 sm:pt-[236px] sm:pb-24 lg:pt-[276px]">
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-6">
-                <p className="mb-4 font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-white/80">
-                  Nairobi · Websites, workflows &amp; 24/7 AI assistants
-                </p>
                 <h1 className="anim-mask-1 text-[48px] font-semibold leading-[0.94] tracking-[-0.045em] text-white sm:text-[66px] lg:text-[78px]">
                   Stop losing clients to slow replies.
                 </h1>
 
                 <p className="anim-mask-2 mt-6 max-w-[500px] text-[17px] leading-[1.6] text-white">
-                  We build websites for Kenyan businesses with a 24/7 AI
-                  assistant that answers on WhatsApp in English, Swahili or
-                  Sheng and saves every enquiry.
+                  Websites and 24/7 WhatsApp AI for Kenyan businesses.
                 </p>
 
                 <div className="anim-mask-3 mt-9 flex flex-wrap items-center gap-5">
                   <button
+                    data-audit-cta
                     type="button"
                     onClick={() =>
                       handleSelectScope(
@@ -170,9 +166,6 @@ export function AgencyPage() {
                       →
                     </span>
                   </button>
-                  <p className="text-[13.5px] font-medium text-white/55">
-                    8 live demos · Published KSh prices
-                  </p>
                 </div>
               </div>
 
@@ -234,18 +227,16 @@ export function AgencyPage() {
         {/* 01 / CAPABILITIES */}
         <section
           id="services"
-          className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24"
+          className="mx-auto max-w-[1240px] px-5 py-14 sm:px-8 sm:py-20"
         >
           <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
             <div>
               <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
-                More than a website:{" "}
-                a system that runs your day.
+                Websites, workflows and AI.
               </h2>
             </div>
             <p className="max-w-[420px] text-[14.5px] leading-[1.6] text-white/55">
-              We connect your website to your customer database, spreadsheets,
-              alerts and AI assistant, so orders and enquiries don&apos;t get lost.
+              Keep every order and enquiry in one place.
             </p>
           </div>
 
@@ -311,10 +302,8 @@ export function AgencyPage() {
 
           {/* Industries strip */}
           <div className="reveal mt-8 flex flex-col gap-3 border-b border-white/[0.12] pb-6 sm:flex-row sm:items-baseline sm:justify-between">
-            <span className="shrink-0 font-mono text-[12px] text-white/55 font-medium">
-              Who we work with
-            </span>
-            <p className="text-[13.5px] leading-[1.6] text-white sm:text-right">
+
+            <p className="text-[13.5px] leading-[1.6] text-white sm:text-left">
               {INDUSTRIES.join("  ·  ")}
             </p>
           </div>
@@ -336,13 +325,12 @@ export function AgencyPage() {
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
             <div className="reveal flex flex-col justify-between gap-4 border-b border-white/[0.12] pb-8 md:flex-row md:items-end">
               <div>
-                <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[40px]">
-                  From first call to{" "}
-                  live orders.
+                <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[40px]">
+                  How we work.
                 </h2>
               </div>
               <p className="max-w-[380px] text-[14px] leading-[1.6] text-white/55">
-                You speak directly with the person building your system.
+                You speak directly with your developer.
               </p>
             </div>
 

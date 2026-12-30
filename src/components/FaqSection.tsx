@@ -16,22 +16,17 @@ export function FaqSection() {
       className="border-t border-white/[0.12] bg-[#020203] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div className="reveal grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="reveal grid grid-cols-1 gap-6 lg:gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left editorial heading */}
           <div className="lg:col-span-4">
             <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[38px]">
-              Straight answers{" "}
-              before we start.
+              Questions.
             </h2>
-            <p className="mt-4 text-[14.5px] leading-[1.6] text-white/55">
-              Clear timelines, M-Pesa &amp; bank payment terms, full ownership of
-              your website and customer data, and transparent AI chat pricing.
-            </p>
           </div>
 
           {/* Right editorial hairline accordion */}
           <div className="border-t border-white/[0.12] lg:col-span-8">
-            {FAQ_ITEMS.map((item, idx) => {
+            {FAQ_ITEMS.map((item) => {
               const isOpen = openId === item.id;
               const panelId = `faq-panel-${item.id}`;
               return (

@@ -54,20 +54,28 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
               </div>
 
               <div className="mt-5 lg:col-span-6 lg:mt-0">
-                <p className="text-[13.5px] leading-[1.6] text-white/80">
-                  One page that works on phones and computers, with your business name, logo and photos, services or products and their prices, location, contact details, and a WhatsApp button.
-                </p>
-                <p className="mt-2 text-[12px] leading-[1.6] text-white/60">
-                  Includes one round of changes before launch and help getting online. Does not include AI, an admin panel, online ordering, M-Pesa payments or a database.
-                </p>
-                <p className="mt-2 text-[12px] leading-[1.6] text-white/60">
-                  Monthly service, KSh 2,000: we keep your site online, including hosting, make small text and price updates, and help when you need it.</p>
-                <p className="mt-2 text-[12px] leading-[1.6] text-white/60">
-                  Launch on a standard web address, or pay separately if you want your own domain.
-                </p>
+                <ul className="grid grid-cols-1 gap-x-6 gap-y-2 text-[13px] leading-[1.5] text-white/80 sm:grid-cols-2">
+                  {[
+                    "One page for phones and computers",
+                    "Business name, logo and photos",
+                    "Services or products with prices",
+                    "Location, contacts and WhatsApp button",
+                    "One revision round and launch help",
+                    "Monthly: hosting, small updates and support",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span aria-hidden="true" className="text-white/55">✓</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-3 space-y-1 border-t border-white/[0.08] pt-3 text-[12px] leading-[1.5] text-white/60">
+                  <p>No AI, admin panel, online ordering, M-Pesa payments or database.</p>
+                  <p>Standard web address included · Custom domain paid separately by you</p>
+                </div>
               </div>
 
-              <div className="mt-5 lg:col-span-3 lg:mt-0">
+<div className="mt-5 lg:col-span-3 lg:mt-0">
                 <button
                   type="button"
                   onClick={() =>
@@ -94,7 +102,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                   : pkg.setupPrice;
                 const secondaryLabel = showRetainer
                   ? pkg.setupLabel + ": " + pkg.setupPrice
-                  : "Care retainer: " + pkg.retainerPrice;
+                    : "Monthly: " + pkg.retainerPrice;
 
                 const cardTone = pkg.recommended
                   ? "border-white/[0.18] bg-gradient-to-b from-white/[0.10] via-[#0B0B0D]/80 to-[#060607]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_28px_70px_-18px_rgba(0,0,0,0.9)]"
@@ -125,14 +133,14 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                         <p className="font-sans text-[24px] font-semibold leading-[1.15] tracking-[-0.035em] text-white sm:text-[26px] xl:text-[27px]">
                           {primaryPrice}
                         </p>
-                        <p className="mt-1.5 font-mono text-[11.5px] text-white/45">
+                        <p className="mt-1.5 font-mono text-[11.5px] text-white/60">
                           {secondaryLabel}
                         </p>
                       </div>
 
-                      <div className="my-6 h-px w-full bg-white/[0.09]" />
+                      <div className="my-5 h-px w-full bg-white/[0.09]" />
 
-                      <ul className="space-y-3.5">
+                      <ul className="space-y-2.5">
                         {pkg.includes.map((item) => (
                           <li
                             key={item}
@@ -149,9 +157,11 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                         ))}
                       </ul>
 
-                      <p className="mt-6 border-t border-white/[0.08] pt-4 text-[12px] leading-[1.55] text-white/45">
-                        Best for: {pkg.bestFor}
-                      </p>
+                      <div className="mt-auto pt-5 text-[12px] leading-[1.5] text-white/60"><div className="space-y-1 border-t border-white/[0.08] pt-4">
+                        <p>For: {pkg.bestFor}</p>
+                        <p>50% deposit · 50% on launch</p>
+                        <p>Monthly fee includes AI usage</p>
+                      </div></div>
                     </div>
 
                     <div className="px-6 pb-6 sm:px-7 sm:pb-7">
@@ -191,19 +201,13 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
               </span>
             </button>
 
-            <p className="text-[12.5px] text-white/45">
-              One-time setup + monthly service · Prices in Kenyan Shillings
+            <p className="text-[12.5px] text-white/60">
+              50% deposit · 50% on launch after testing · M-Pesa or bank transfer
             </p>
           </div>
-
-          {/* Centered hairline pill footer accent from Reference 4 */}
-          <div className="mt-8 flex items-center justify-center gap-4">
-            <span aria-hidden="true" className="h-px max-w-[180px] flex-1 bg-gradient-to-r from-transparent to-white/15" />
-            <span className="rounded-full border border-white/[0.14] bg-white/[0.04] px-4 py-1 text-[11.5px] text-white/55">
-              Plans
-            </span>
-            <span aria-hidden="true" className="h-px max-w-[180px] flex-1 bg-gradient-to-l from-transparent to-white/15" />
-          </div>
+<p className="mt-3 text-[12px] leading-[1.5] text-white/55">
+            Third-party costs, including domains, hosting, messaging or AI usage, are charged separately only where stated in your proposal.
+          </p>
         </div>
       </section>
     </>

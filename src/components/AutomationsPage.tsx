@@ -21,22 +21,22 @@ const ARCHITECTURE_FLOW = [
   {
     step: "01",
     layer: "A customer gets in touch",
-    detail: "On WhatsApp, Telegram, your website or email.",
+    detail: "WhatsApp, Telegram, website or email",
   },
   {
     step: "02",
     layer: "Your assistant replies",
-    detail: "In English, Swahili or Sheng, using your prices and availability.",
+    detail: "English, Swahili or Sheng, with your prices",
   },
   {
     step: "03",
     layer: "Everything is saved",
-    detail: "Bookings, orders and M-Pesa payments go into your database.",
+    detail: "Bookings, orders and M-Pesa payments",
   },
   {
     step: "04",
     layer: "You stay in control",
-    detail: "Urgent chats come to you, and a summary arrives at 7:00 PM.",
+    detail: "Urgent handovers and a 7:00 PM summary",
   },
 ];
 
@@ -92,14 +92,13 @@ export function AutomationsPage() {
               </h1>
 
               <p className="anim-mask-2 mt-5 max-w-[560px] text-[16px] leading-[1.6] text-white sm:text-[17px]">
-                Our AI assistant answers customers on WhatsApp day and night,
-                takes bookings, updates your records and sends you a summary
-                every evening.
+                AI replies and bookings on WhatsApp, day and night.
               </p>
 
               <div className="anim-mask-3 mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Link
                   href="/?package=audit#brief"
+                  data-audit-cta
                   className="inline-flex min-h-[50px] items-center justify-center bg-white px-6 text-[15px] font-semibold text-[#050506] transition-all hover:bg-white/90 active:scale-[0.98] rounded-full"
                 >
                   Book a free 5-minute audit
@@ -144,15 +143,9 @@ export function AutomationsPage() {
             <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
               <div>
                 <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
-                  Private AI employees trained on{" "}
-                  your exact business.
+                  An AI assistant that knows your business.
                 </h2>
               </div>
-              <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-white/85">
-                Your assistant is set up privately for your business. It replies
-                on WhatsApp and Telegram in English and Swahili, and passes the
-                chat to your team when needed.
-              </p>
             </div>
 
             {/* 4 Pillars Grid */}
@@ -177,7 +170,7 @@ export function AutomationsPage() {
               <div className="flex flex-col justify-between gap-4 border-b border-white/[0.12] pb-5 md:flex-row md:items-end">
                 <div>
                   <h3 className="mt-2 text-[22px] font-semibold tracking-[-0.02em] text-white sm:text-[26px]">
-                    See how it works in your industry
+                    By industry
                   </h3>
                 </div>
                 </div>
@@ -271,14 +264,12 @@ export function AutomationsPage() {
                       What happens next
                     </p>
                     <ul className="mt-4 space-y-3 border-b border-white/[0.12] pb-6">
-                      {currentPlaybook.systemActions.map((action, idx) => (
+                      {currentPlaybook.systemActions.map((action) => (
                         <li
                           key={action}
                           className="flex items-start gap-3 text-[13.5px] leading-[1.55] text-white/85"
                         >
-                          <span className="mt-0.5 font-mono text-[12px] text-white/80">
-                            0{idx + 1}
-                          </span>
+
                           <span>{action}</span>
                         </li>
                       ))}
@@ -325,15 +316,12 @@ export function AutomationsPage() {
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
             <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
               <div>
-                <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
-                  Automated workflows that{" "}
-                  take care of the busywork.
+                <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
+                  Less manual work.
                 </h2>
               </div>
               <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-white/55">
-                We connect your website, WhatsApp, customer database,
-                Google Sheets, and Gmail with reliable automated workflows so
-                your team stops copying rows by hand.
+                Connect your website, WhatsApp, Google Sheets and Gmail.
               </p>
             </div>
 
@@ -372,19 +360,12 @@ export function AutomationsPage() {
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12">
                     {/* Left description */}
-                    <div className="border-b border-white/[0.12] p-6 sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0">
-                      <div className="flex items-center justify-between font-mono text-[12px] font-medium">
-                        <span className="text-white/80">
-                          {wf.category}
-                        </span>
-                      </div>
-                      <h3 className="mt-3 text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-white">
+                    <div className="flex flex-col justify-center border-b border-white/[0.12] p-6 sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0">
+
+                      <h3 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-white">
                         {wf.title}
                       </h3>
-                      <p className="mt-1 text-[16px] text-white/80">
-                        {wf.subtitle}
-                      </p>
-                      <p className="mt-3 text-[14px] leading-[1.65] text-white/55">
+                      <p className="mt-3 text-[14px] leading-[1.65] text-white/70">
                         {wf.description}
                       </p>
                     </div>
@@ -392,12 +373,8 @@ export function AutomationsPage() {
                     {/* Right: Visual Pipeline Diagram + Outcomes */}
                     <div className="flex flex-col justify-between bg-white/[0.05] p-6 sm:p-8 lg:col-span-7">
                       <div>
-                        <p className="font-mono text-[12px] text-white/55 font-medium">
-                          How it works
-                        </p>
-
                         {/* 4-Stage Diagram */}
-                        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
                           {wf.stages.map((stage, sIdx) => (
                             <div
                               key={stage.step}
@@ -425,7 +402,7 @@ export function AutomationsPage() {
                       </div>
 
                       <div className="mt-6 grid grid-cols-1 gap-4 border-t border-white/[0.12] pt-5 sm:grid-cols-12 sm:items-end">
-                        <ul className="space-y-2 sm:col-span-8">
+                        <ul className="space-y-2 sm:col-span-12">
                           {wf.outcomes.map((outcome) => (
                             <li
                               key={outcome}
@@ -439,14 +416,7 @@ export function AutomationsPage() {
                             </li>
                           ))}
                         </ul>
-                        <div className="sm:col-span-4 sm:text-right">
-                          <p className="font-mono text-[12px] text-white/50 font-medium">
-                            Works with
-                          </p>
-                          <p className="mt-1 font-mono text-[12.5px] text-white">
-                            {wf.stack.join(" · ")}
-                          </p>
-                        </div>
+
                       </div>
                     </div>
                   </div>
@@ -467,14 +437,12 @@ export function AutomationsPage() {
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
             <div className="reveal flex flex-col justify-between gap-4 border-b border-white/[0.12] pb-8 md:flex-row md:items-end">
               <div>
-                <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
-                  Up and running in 48 hours to 14 days.
+                <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
+                  Launch in 48 hours to 14 days.
                 </h2>
               </div>
               <p className="max-w-[400px] text-[14px] leading-[1.6] text-white/55">
-                Your AI employee and automated workflows plug straight into the tools
-                your team already uses—WhatsApp, Gmail, Google Sheets, and your
-                website.
+                Works with WhatsApp, Gmail, Google Sheets and your website.
               </p>
             </div>
 
@@ -504,20 +472,19 @@ export function AutomationsPage() {
           <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
             <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
               <div>
-                <h2 className="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[40px]">
-                  Clear KSh pricing for{" "}
-                  workflows and AI assistants.
+                <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[40px]">
+                  Pricing.
                 </h2>
               </div>
               <p className="max-w-[420px] text-[14px] leading-[1.6] text-white/55">
-                Need a website too? See all four packages, starting with{" "}
+                Websites from{" "}
                 <Link
                   href="/#packages"
                   className="font-medium text-white/80 underline decoration-white/30 underline-offset-4 hover:decoration-white/30"
                 >
                   Starter Website
                 </Link>
-                for KSh 20,000 setup plus KSh 2,000 per month, on our pricing section.
+                : KSh 20,000 setup + KSh 2,000/month.
               </p>
             </div>
 
@@ -537,22 +504,9 @@ export function AutomationsPage() {
                     }`}
                   >
                     <div className="flex flex-1 flex-col p-6 sm:p-8">
-                      <div className="flex items-center justify-between gap-3 font-mono text-[12px] font-medium">
-                        <span className="text-white/55">
-                          Package {Number(pkg.index)}
-                        </span>
-                        <span
-                          className={
-                            pkg.recommended
-                              ? "text-white/80"
-                              : "text-white/55"
-                          }
-                        >
-                          {pkg.recommended ? "Recommended" : "Premium"}
-                        </span>
-                      </div>
 
-                      <h3 className="mt-5 text-[24px] font-semibold leading-[1.15] tracking-[-0.025em] text-white">
+
+                      <h3 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.025em] text-white">
                         {pkg.name}
                       </h3>
                       <p className="mt-1 text-[17px] text-white/80">
@@ -572,7 +526,7 @@ export function AutomationsPage() {
                         </div>
                         <div className="flex items-baseline justify-between gap-3 py-3">
                           <dt className="font-mono text-[12px] text-white/55 font-medium">
-                            Care retainer
+                            Monthly
                           </dt>
                           <dd className="whitespace-nowrap font-mono text-[14.5px] font-medium tracking-[-0.02em] text-white sm:text-[15.5px]">
                             {pkg.retainerPrice}
@@ -581,14 +535,12 @@ export function AutomationsPage() {
                       </dl>
 
                       <ul className="mt-6 space-y-2.5">
-                        {pkg.includes.map((item, idx) => (
+                        {pkg.includes.map((item) => (
                           <li
                             key={item}
                             className="flex gap-3 text-[13.5px] leading-[1.55] text-white"
                           >
-                            <span className="shrink-0 pt-[3px] font-mono text-[12px] text-white/55">
-                              {String(idx + 1).padStart(2, "0")}
-                            </span>
+                            <span aria-hidden="true" className="shrink-0 text-white/55">✓</span>
                             <span>{item}</span>
                           </li>
                         ))}
@@ -596,9 +548,13 @@ export function AutomationsPage() {
 
                       <p className="mt-6 border-t border-white/[0.12] pt-4 text-[13px] leading-[1.55] text-white/55">
                         <span className="font-mono text-[12px] text-white/80 font-medium">
-                          Best for —{" "}
+                          For: {" "}
                         </span>
                         {pkg.bestFor}
+                      </p>
+                      <p className="mt-2 text-[12px] leading-[1.5] text-white/60">
+                        50% deposit · 50% on launch after testing · M-Pesa or bank transfer<br />
+                        Monthly fee includes AI usage
                       </p>
                     </div>
 
@@ -619,25 +575,9 @@ export function AutomationsPage() {
               })}
             </div>
 
-            {/* Bottom Audit Callout */}
-            <div className="reveal glass-panel mt-8 flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8">
-              <div>
-                <p className="font-mono text-[12px] text-white/80 font-medium">
-                  Start Small · No Obligation
-                </p>
-                <p className="mt-1.5 max-w-[600px] text-[14.5px] leading-[1.6] text-white">
-                  Send us your website and WhatsApp flow for a free 5-minute
-                  automation audit—we&apos;ll show you the exact leads slipping
-                  through and which single workflow pays for itself first.
-                </p>
-              </div>
-              <Link
-                href="/?package=audit#brief"
-                className="inline-flex min-h-[46px] shrink-0 items-center justify-center bg-white px-6 text-[13.5px] font-medium text-[#050506] transition-colors hover:bg-white/90 rounded-full"
-              >
-                Book Free 5-Minute Audit →
-              </Link>
-            </div>
+            <p className="mt-3 text-[12px] leading-[1.5] text-white/55">
+              Third-party costs, including domains, hosting, messaging or AI usage, are charged separately only where stated in your proposal.
+            </p>
           </div>
         </section>
       </main>

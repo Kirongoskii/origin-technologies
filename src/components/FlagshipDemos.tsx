@@ -19,15 +19,14 @@ export function FlagshipDemos() {
   return (
     <div id="live-demos" className="scroll-mt-20">
       {/* Sub-header */}
-      <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
+      <div className="reveal flex flex-col justify-between gap-3 border-b border-white/[0.12] pb-6 lg:flex-row lg:items-end">
         <div>
           <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[38px]">
-            Live demos for eight industries.
+            Live demos.
           </h2>
         </div>
         <p className="max-w-[440px] text-[14.5px] leading-[1.6] text-white/85">
-          Each demo is a working site we can adapt for your business, with
-          an AI assistant, a customer database and a private staff dashboard.
+          Working websites we can adapt for your business.
         </p>
       </div>
 
@@ -40,10 +39,7 @@ export function FlagshipDemos() {
         >
           {DEMO_CATEGORIES.map((cat) => {
             const active = cat === category;
-            const count =
-              cat === "All"
-                ? FLAGSHIP_DEMOS.length
-                : FLAGSHIP_DEMOS.filter((d) => d.category === cat).length;
+
             return (
               <button
                 key={cat}
@@ -56,9 +52,7 @@ export function FlagshipDemos() {
                 }`}
               >
                 <span>{cat}</span>
-                <span className="font-mono text-[12px] text-white/50">
-                  {count}
-                </span>
+
                 <span
                   aria-hidden="true"
                   className={`absolute right-0 bottom-0 left-0 h-[2px] origin-left bg-white transition-transform duration-300 ${
@@ -98,20 +92,14 @@ export function FlagshipDemos() {
             </a>
 
             {/* Index row */}
-            <div className="mt-5 flex items-baseline justify-between gap-4">
-              <p className="min-w-0 font-mono text-[12px] text-white/50 font-medium">
-                {demo.sector}
-              </p>
+            <div className="mt-4">
             </div>
 
-            <h4 className="mt-2.5 text-[22px] font-semibold leading-[1.15] tracking-[-0.025em] text-white sm:text-[25px]">
+            <h4 className="mt-0 text-[22px] font-semibold leading-[1.15] tracking-[-0.025em] text-white sm:text-[25px]">
               {demo.name}
             </h4>
-            <p className="mt-3 max-w-[520px] text-[14px] leading-[1.6] text-white/85">
+            <p className="mt-2 max-w-[520px] text-[14px] leading-[1.6] text-white/85">
               {demo.description}
-            </p>
-            <p className="mt-3 font-mono text-[12px] leading-[1.6] text-white/50">
-              {demo.stack.join("  ·  ")}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
