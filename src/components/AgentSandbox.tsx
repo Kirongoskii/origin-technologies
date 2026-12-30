@@ -120,7 +120,7 @@ export function AgentSandbox() {
     reset(id);
   };
 
-  const send = (raw: string) => {
+  const send = async (raw: string) => {
     const text = raw.trim().slice(0, 280);
     if (!text || busy) return;
     setBusy(true);
@@ -130,15 +130,24 @@ export function AgentSandbox() {
     lastAnalysis.current = analysis;
     const seed = history.length + 1 + vertical.id.length;
     const bookingRef = makeBookingRef(vertical, seed);
-    const { text: reply, booked, handoff } = buildReply(
+    const { text: scriptedReply, booked, handoff } = buildReply(
       vertical,
       analysis,
       bookingRef
     );
-    const nextTurn: Turn = {
+
+    const conversationHistory = messages
+      .filter((m) => m.from === "customer" || m.from === "agent")
+      .slice(-8)
+      .map((m) => ({
+        role: m.from === "customer" ? ("user" as const) : ("assistant" as const),
+        content: m.text,
+      }));
+
+    const baseTurn: Turn = {
       input: text,
       analysis,
-      reply,
+      reply: scriptedReply,
       booked,
       handoff,
       bookingRef,
@@ -151,30 +160,61 @@ export function AgentSandbox() {
       ...m,
       { id: customerId, from: "customer", text, time: clockNow() },
     ]);
-    setStage(0);
+    setStage(1);
+    setTyping(true);
+    setTurn(baseTurn);
+
+    let finalReply = scriptedReply;
+    const startedAt = Date.now();
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: text,
+          verticalId: vertical.id,
+          history: conversationHistory,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        reply?: string;
+        error?: string;
+        rateLimited?: boolean;
+      };
+      if (res.ok && typeof data.reply === "string" && data.reply.trim()) {
+        finalReply = data.reply.trim();
+      } else if (res.status === 429 && typeof data.error === "string") {
+        finalReply = data.error;
+      }
+    } catch {
+      // Graceful fallback to scriptedReply
+    }
+
+    const nextTurn: Turn = { ...baseTurn, reply: finalReply };
     setTurn(nextTurn);
+
+    const elapsed = Date.now() - startedAt;
+    const minWait = Math.max(0, 650 - elapsed);
 
     const later = (fn: () => void, ms: number) => {
       timers.current.push(setTimeout(fn, ms));
     };
 
-    later(() => setStage(1), 350);
-    later(() => setTyping(true), 500);
     later(() => {
       setTyping(false);
       const agentId = counter.current++;
       setMessages((m) => [
         ...m,
-        { id: agentId, from: "agent", text: reply, time: clockNow() },
+        { id: agentId, from: "agent", text: finalReply, time: clockNow() },
       ]);
-    }, 1500);
-    later(() => setStage(2), 1900);
-    later(() => setStage(3), 2500);
+    }, minWait);
+    later(() => setStage(2), minWait + 350);
+    later(() => setStage(3), minWait + 850);
     later(() => {
       setStage(4);
       setHistory((h) => [...h, nextTurn]);
       setBusy(false);
-    }, 3100);
+    }, minWait + 1350);
   };
 
   const bookedCount =
