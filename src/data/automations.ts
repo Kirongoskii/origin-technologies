@@ -25,30 +25,30 @@ export const AI_PILLARS = [
   {
     index: "01",
     tag: "WhatsApp · Telegram",
-    title: "Replies day and night",
+    title: "Reply while the customer is interested",
     description:
-      "Prices, availability and bookings in English, Swahili and Sheng.",
+      "Answer price and availability questions and take bookings in English, Swahili and Sheng.",
   },
   {
     index: "02",
     tag: "19:00 EAT Daily",
-    title: "Daily summary at 7:00 PM",
+    title: "Catch up without scrolling through chats",
     description:
-      "New enquiries, bookings, follow-ups and open deals.",
+      "Get new enquiries, bookings, follow-ups and open deals in one summary at 7:00 PM.",
   },
   {
     index: "03",
     tag: "Only Your Real Prices",
-    title: "Uses only your prices and rules",
+    title: "Quote the prices you set",
     description:
-      "Answers based on your prices, services and delivery areas.",
+      "Customers get answers from your own prices, services and delivery areas.",
   },
   {
     index: "04",
     tag: "Your data stays yours",
-    title: "Private and under your control",
+    title: "Step in whenever you want",
     description:
-      "Your own assistant and database; your team can take over anytime.",
+      "Your assistant runs separately for your business. Your team can take over any chat.",
   },
 ];
 
@@ -213,10 +213,10 @@ export const AUTOMATION_WORKFLOWS: AutomationWorkflow[] = [
     id: "lead-booking-intake",
     index: "01",
     category: "New Enquiries",
-    title: "Save every new enquiry",
+    title: "Don't lose a new enquiry",
     subtitle: "Zero unlogged enquiries between your website and WhatsApp",
     description:
-      "Save form and WhatsApp enquiries, alert you and confirm to the customer.",
+      "Customers get an immediate confirmation, while their enquiry is saved and sent to you.",
     stages: [
       { step: "01", role: "Starts", label: "Web Form / WhatsApp" },
       { step: "02", role: "Handles", label: "Sort and remove duplicates" },
@@ -234,10 +234,10 @@ export const AUTOMATION_WORKFLOWS: AutomationWorkflow[] = [
     id: "followup-noshow-recovery",
     index: "02",
     category: "Follow-Up",
-    title: "Follow-ups and appointment reminders",
+    title: "Follow up before quotes go cold",
     subtitle: "Bring back quiet quotes and keep appointments filled",
     description:
-      "Follow up quotes after 24 and 72 hours, and remind customers of appointments.",
+      "Send quote reminders after 24 and 72 hours, and remind customers about their appointments.",
     stages: [
       { step: "01", role: "Starts", label: "Quiet quote or upcoming visit" },
       { step: "02", role: "Handles", label: "Personal follow-up" },
@@ -255,10 +255,10 @@ export const AUTOMATION_WORKFLOWS: AutomationWorkflow[] = [
     id: "invoice-receipt-orders",
     index: "03",
     category: "Orders & Finance",
-    title: "Orders, invoices and receipts",
+    title: "Spend less time matching payments",
     subtitle: "Track orders and match payments without manual entry",
     description:
-      "Record orders and M-Pesa payments automatically.",
+      "Orders, M-Pesa payments and receipts go into your records without retyping.",
     stages: [
       { step: "01", role: "Starts", label: "Order or M-Pesa payment" },
       { step: "02", role: "Handles", label: "Read & Check Details" },
@@ -276,10 +276,10 @@ export const AUTOMATION_WORKFLOWS: AutomationWorkflow[] = [
     id: "multichannel-inbox-crm",
     index: "04",
     category: "Customer Messages",
-    title: "All customer messages in one place",
+    title: "Keep customer chats from slipping through",
     subtitle: "One private dashboard for website, WhatsApp and email",
     description:
-      "Sort website, WhatsApp and Gmail enquiries in one private dashboard.",
+      "Bring website, WhatsApp and Gmail enquiries together and pass each one to the right person.",
     stages: [
       { step: "01", role: "Starts", label: "Website, WhatsApp or email" },
       { step: "02", role: "Handles", label: "Sort by need and urgency" },
@@ -301,21 +301,21 @@ export const ROLLOUT_STEPS = [
     duration: "Days 1–2",
     title: "Review and plan",
     description:
-      "Review your current process and agree scope and price.",
+      "We review how you handle customers and agree the scope and price before building.",
   },
   {
     index: "02",
     duration: "Days 3–10",
     title: "Build and test",
     description:
-      "Set up, connect and test your assistant.",
+      "We set up your assistant, connect your tools and test it with customer conversations.",
   },
   {
     index: "03",
     duration: "Days 11–14",
     title: "Launch and care",
     description:
-      "Train your team, launch and maintain the system.",
+      "Your team learns to use it and take over chats, then we keep it running each month.",
   },
 ];
 

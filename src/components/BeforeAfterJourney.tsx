@@ -49,7 +49,7 @@ export function BeforeAfterJourney() {
                 id="before-after-heading"
                 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]"
               >
-                One evening enquiry. Two outcomes.
+                Who wins the 9 PM WhatsApp enquiry?
               </h2>
             </div>
 
@@ -158,7 +158,7 @@ export function BeforeAfterJourney() {
                   {/* Outcome Summary — With Origin */}
                   <div className="space-y-4 lg:col-span-6">
                     <h3 className="text-[24px] font-semibold leading-[1.18] tracking-[-0.025em] text-white sm:text-[28px]">
-                      Booked in minutes.
+                      You win the booking.
                     </h3>
                     <ul className="space-y-2.5 border-t border-white/[0.12] pt-4 text-[13.5px] text-white/85">
                       <li className="flex items-start gap-2.5">
@@ -235,7 +235,7 @@ export function BeforeAfterJourney() {
                   {/* Outcome Summary — Without Origin */}
                   <div className="space-y-4 lg:col-span-6">
                     <h3 className="text-[24px] font-semibold leading-[1.18] tracking-[-0.025em] text-white sm:text-[28px]">
-                      The client books elsewhere.
+                      Your competitor wins the booking.
                     </h3>
                     <ul className="space-y-2.5 border-t border-white/[0.12] pt-4 text-[13.5px] text-white">
                       <li className="flex items-start gap-2.5">

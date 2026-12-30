@@ -22,11 +22,11 @@ export function FlagshipDemos() {
       <div className="reveal flex flex-col justify-between gap-3 border-b border-white/[0.12] pb-6 lg:flex-row lg:items-end">
         <div>
           <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[38px]">
-            Live demos.
+            See how customers could buy from you.
           </h2>
         </div>
         <p className="max-w-[440px] text-[14.5px] leading-[1.6] text-white/85">
-          Working websites we can adapt for your business.
+          Try these working websites, then have us adapt one for your business.
         </p>
       </div>
 

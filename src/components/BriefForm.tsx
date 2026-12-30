@@ -166,14 +166,14 @@ export function BriefForm({
           <div className="flex flex-col justify-between border-b border-white/[0.08] bg-white/[0.025] p-7 sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
             <div>
               <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[38px]">
-                Book a free audit.
+                Find out where you&apos;re losing customers.
               </h2>
               <p className="mt-4 text-[14.5px] leading-[1.65] text-white">
-                Tell us about your business and how customers reach you.
+                Get a free review of your website and how you reply to WhatsApp enquiries, plus a quote in KSh and a live demo.
               </p>
             </div>
 
-            <p className="mt-3 text-[14.5px] leading-[1.65] text-white/65">KSh plan within 24 hours. No obligation.</p>
+            <p className="mt-3 text-[14.5px] leading-[1.65] text-white/65">Get your free plan within 24 hours. No obligation.</p>
 
             <dl className="mt-8 divide-y divide-white/[0.12] border-t border-white/[0.12]">
               <div className="py-4">
@@ -308,7 +308,7 @@ export function BriefForm({
                   data-step-next
                   className="inline-flex min-h-[48px] w-full items-center justify-center bg-white px-6 text-[14.5px] font-semibold text-[#050506] transition-all hover:bg-white/90 active:scale-[0.98] cursor-pointer sm:w-auto rounded-full"
                 >
-                  Continue →
+                  Continue to get my free audit →
                 </button>
                 </div>
                 ) : (

@@ -250,11 +250,11 @@ export function AgentSandbox() {
               id="ai-sandbox-title"
               className="max-w-[720px] text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]"
             >
-              Try the AI assistant.
+              See how your customers would be answered.
             </h2>
           </div>
           <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-white">
-            Send a message in English, Swahili or Sheng.
+            Message it like a customer, in English, Swahili or Sheng. See the booking details and alert you would receive.
           </p>
         </div>
 

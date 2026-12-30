@@ -146,11 +146,11 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
               id="calculator-title"
               className="text-[32px] font-semibold leading-[1.06] tracking-[-0.035em] text-white sm:text-[46px]"
             >
-              The cost of missed enquiries.
+              How much are missed enquiries costing you?
             </h2>
           </div>
           <p className="max-w-[400px] text-[14.5px] leading-[1.6] text-white/55 lg:col-span-4">
-            Your figures stay in your browser.
+            Enter your numbers to estimate lost sales. Nothing you enter is sent or stored.
           </p>
         </div>
 
@@ -293,7 +293,7 @@ export function RevenueLeakCalculator({ onSelectScope }: RevenueLeakCalculatorPr
                 onClick={() => onSelectScope(AI_ENGINE_OPTION, goals)}
                 className="group inline-flex min-h-[52px] w-full items-center justify-center bg-white px-6 text-center text-[14px] font-semibold text-[#050506] transition-colors hover:bg-white/90 sm:w-auto sm:self-start rounded-full"
               >
-                Discuss these figures
+                See what I&apos;m missing
                 <span aria-hidden="true" className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>

@@ -7,6 +7,8 @@ interface PackagesSectionProps {
   onSelectScope: (packageLabel: string, prefillGoals: string) => void;
 }
 
+const PACKAGE_HOOKS: Record<string, string> = {"flagship-presence": "Take bookings and orders through a website built for your business.", "ai-lead-engine": "Reply to WhatsApp and Instagram customers before they go elsewhere.", "full-operations": "Spend less time on records and follow-ups, and keep track of payments."};
+
 export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
   const [showRetainer, setShowRetainer] = useState(false);
 
@@ -51,6 +53,9 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                     ? "Setup · one-time: KSh 20,000"
                     : "One-time setup + KSh 2,000 / mo"}
                 </p>
+                <p className="mt-3 text-[12.5px] leading-[1.5] text-white/80">
+                  For businesses starting online: help new customers find you and message you on WhatsApp.
+                </p>
               </div>
 
               <div className="mt-5 lg:col-span-6 lg:mt-0">
@@ -86,7 +91,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                   }
                   className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-white/[0.14] bg-[#060608]/90 px-5 text-[13.5px] font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
                 >
-                  Choose Starter Website
+                  Get my Starter Website quote
                 </button>
                 <p className="mt-3 text-center text-[12px] leading-[1.5] text-white/55">
                   KSh 10,000 deposit (50%)<br />
@@ -138,6 +143,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
                         </p>
                       </div>
 
+                      <p className="mt-3 text-[13px] leading-[1.5] text-white/85">{PACKAGE_HOOKS[pkg.id]}</p>
                       <div className="my-5 h-px w-full bg-white/[0.09]" />
 
                       <ul className="space-y-2.5">
@@ -202,7 +208,7 @@ export function PackagesSection({ onSelectScope }: PackagesSectionProps) {
             </button>
 
             <p className="text-[12.5px] text-white/60">
-              50% deposit · 50% on launch after testing · M-Pesa or bank transfer
+              Pay 50% to start · Test everything, then pay 50% on launch · M-Pesa or bank transfer
             </p>
           </div>
 <p className="mt-3 text-[12px] leading-[1.5] text-white/55">

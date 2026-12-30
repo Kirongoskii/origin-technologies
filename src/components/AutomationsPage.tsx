@@ -88,11 +88,11 @@ export function AutomationsPage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <div className="lg:col-span-7">
               <h1 className="anim-mask-1 text-[38px] font-semibold leading-[1.04] tracking-[-0.04em] text-white sm:text-[46px] lg:text-[50px] xl:text-[58px]">
-                Answer every customer, even after hours.
+                Close for the day. Keep taking bookings.
               </h1>
 
               <p className="anim-mask-2 mt-5 max-w-[560px] text-[16px] leading-[1.6] text-white sm:text-[17px]">
-                AI replies and bookings on WhatsApp, day and night.
+                When customers message after hours, your AI assistant answers on WhatsApp and saves their enquiry before they try another business.
               </p>
 
               <div className="anim-mask-3 mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -101,7 +101,7 @@ export function AutomationsPage() {
                   data-audit-cta
                   className="inline-flex min-h-[50px] items-center justify-center bg-white px-6 text-[15px] font-semibold text-[#050506] transition-all hover:bg-white/90 active:scale-[0.98] rounded-full"
                 >
-                  Book a free 5-minute audit
+                  Get my free 5-minute audit
                 </Link>
                 <a
                   href="#ai-sandbox"
@@ -127,7 +127,7 @@ export function AutomationsPage() {
                   ))}
                 </ol>
                 <a href="#workflows" className="mt-3 inline-block text-[14px] font-medium text-white/80 hover:underline">
-                  See the workflows
+                  See what you can stop doing by hand
                 </a>
               </div>
             </div>
@@ -143,7 +143,7 @@ export function AutomationsPage() {
             <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
               <div>
                 <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
-                  An AI assistant that knows your business.
+                  Stop answering the same questions all day.
                 </h2>
               </div>
             </div>
@@ -317,11 +317,11 @@ export function AutomationsPage() {
             <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
               <div>
                 <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
-                  Less manual work.
+                  Stop copying orders by hand.
                 </h2>
               </div>
               <p className="max-w-[440px] text-[14.5px] leading-[1.65] text-white/55">
-                Connect your website, WhatsApp, Google Sheets and Gmail.
+                Move enquiries, orders and payments between your website, WhatsApp, Google Sheets and Gmail automatically.
               </p>
             </div>
 
@@ -438,11 +438,11 @@ export function AutomationsPage() {
             <div className="reveal flex flex-col justify-between gap-4 border-b border-white/[0.12] pb-8 md:flex-row md:items-end">
               <div>
                 <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
-                  Launch in 48 hours to 14 days.
+                  Running in 48 hours to 14 days.
                 </h2>
               </div>
               <p className="max-w-[400px] text-[14px] leading-[1.6] text-white/55">
-                Works with WhatsApp, Gmail, Google Sheets and your website.
+                Your team keeps the tools it knows. We connect them and launch within 48 hours to 14 days.
               </p>
             </div>
 
@@ -473,7 +473,7 @@ export function AutomationsPage() {
             <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
               <div>
                 <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[40px]">
-                  Pricing.
+                  What would fewer missed enquiries be worth?
                 </h2>
               </div>
               <p className="max-w-[420px] text-[14px] leading-[1.6] text-white/55">
@@ -515,7 +515,12 @@ export function AutomationsPage() {
                           : pkg.subtitle}
                       </p>
 
-                      <dl className="mt-6 divide-y divide-white/[0.12] border-y border-white/[0.12]">
+                      <p className="mt-3 text-[13.5px] leading-[1.5] text-white/85">
+                        {pkg.id === "ai-lead-engine"
+                          ? "For businesses losing customers to slow replies: answer, take bookings and follow up automatically."
+                          : "For busy businesses with several moving parts: connect your website, customer enquiries and payments."}
+                      </p>
+                      <dl className="mt-4 divide-y divide-white/[0.12] border-y border-white/[0.12]">
                         <div className="flex items-baseline justify-between gap-3 py-3">
                           <dt className="font-mono text-[12px] text-white/55 font-medium">
                             {pkg.setupLabel}

@@ -146,7 +146,7 @@ export function AgencyPage() {
                 </h1>
 
                 <p className="anim-mask-2 mt-6 max-w-[500px] text-[17px] leading-[1.6] text-white">
-                  Websites and 24/7 WhatsApp AI for Kenyan businesses.
+                  Websites and WhatsApp AI for Kenyan businesses. Answer customers after hours and save every enquiry.
                 </p>
 
                 <div className="anim-mask-3 mt-9 flex flex-wrap items-center gap-5">
@@ -161,7 +161,7 @@ export function AgencyPage() {
                     }
                     className="group inline-flex min-h-[56px] items-center justify-center bg-white px-8 text-[15.5px] font-semibold text-[#050506] transition-all hover:bg-white/90 active:scale-[0.98] cursor-pointer rounded-full"
                   >
-                    Book a free 5-minute audit
+                    Get my free 5-minute audit
                     <span aria-hidden="true" className="ml-2 transition-transform duration-300 group-hover:translate-x-1">
                       →
                     </span>
@@ -232,11 +232,11 @@ export function AgencyPage() {
           <div className="reveal flex flex-col justify-between gap-6 border-b border-white/[0.12] pb-8 lg:flex-row lg:items-end">
             <div>
               <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]">
-                Websites, workflows and AI.
+                Stop chasing enquiries and orders.
               </h2>
             </div>
             <p className="max-w-[420px] text-[14.5px] leading-[1.6] text-white/55">
-              Keep every order and enquiry in one place.
+              Connect your website, customer records and AI assistant.
             </p>
           </div>
 
@@ -326,11 +326,11 @@ export function AgencyPage() {
             <div className="reveal flex flex-col justify-between gap-4 border-b border-white/[0.12] pb-8 md:flex-row md:items-end">
               <div>
                 <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[40px]">
-                  How we work.
+                  Test everything before you pay the balance.
                 </h2>
               </div>
               <p className="max-w-[380px] text-[14px] leading-[1.6] text-white/55">
-                You speak directly with your developer.
+                You work directly with the person building your website.
               </p>
             </div>
 

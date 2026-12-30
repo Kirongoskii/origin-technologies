@@ -20,7 +20,7 @@ export function FaqSection() {
           {/* Left editorial heading */}
           <div className="lg:col-span-4">
             <h2 className="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[38px]">
-              Questions.
+              What should you know before starting?
             </h2>
           </div>
 

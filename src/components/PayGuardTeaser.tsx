@@ -18,11 +18,11 @@ export function PayGuardTeaser() {
               id="payguard-heading"
               className=" text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-white sm:text-[42px]"
             >
-              Protect payments with Origin PayGuard.
+              Is that M-Pesa payment really in your Till?
             </h2>
           </div>
           <p className="max-w-[420px] text-[14.5px] leading-[1.6] text-white/85">
-            Payment protection for salons, restaurants, clinics and shops.
+            Origin PayGuard confirms payments directly with Safaricom for salons, restaurants, clinics and shops.
           </p>
         </div>
 
@@ -39,7 +39,7 @@ export function PayGuardTeaser() {
                 Wrong payment numbers
               </h3>
               <p className="mt-2 text-[13.5px] leading-[1.6] text-white/85">
-                Flags unapproved payment details sent on your official WhatsApp.
+                Get alerted when a staff reply on WhatsApp sends a customer an unapproved payment number.
               </p>
             </div>
 
@@ -124,7 +124,7 @@ export function PayGuardTeaser() {
                 Approved cancellations only
               </h3>
               <p className="mt-2 text-[13.5px] leading-[1.6] text-white/85">
-                Every cancellation is recorded, needs your approval and is checked nightly against your Till.
+                Staff can&apos;t quietly delete a receipt. Every cancellation is recorded, needs your approval and is checked nightly against your Till.
               </p>
             </div>
 
@@ -161,7 +161,7 @@ export function PayGuardTeaser() {
               href="/?package=payguard#brief"
               className="inline-flex min-h-[48px] w-full items-center justify-center bg-white px-6 text-[14px] font-medium text-[#050506] transition-colors hover:bg-white sm:w-auto rounded-full"
             >
-              Ask about PayGuard →
+              Ask how to protect my payments →
             </Link>
             <p className="font-mono text-[12px] text-white/50">
               Add-on or custom setup
